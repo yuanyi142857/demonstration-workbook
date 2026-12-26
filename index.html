@@ -106,18 +106,15 @@ kbd{font:11px ui-monospace,monospace;background:var(--chip);padding:1px 5px;bord
 .ltip{margin-top:10px!important}
 .chkrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 .fb{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
-.fb #fbtxt{font:17px/1.55 var(--serif);white-space:pre-wrap;margin-top:8px;overflow-x:auto}
-.verdict{display:inline-block;font:700 13px system-ui;padding:4px 10px;border-radius:99px;background:var(--prog);color:#14202e}
-.verdict[data-v=good]{background:var(--done);color:#fff}.verdict[data-v=bad]{background:var(--rev);color:#fff}
+.fb p{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.fb .pt{display:flex;justify-content:flex-start;align-items:flex-start;flex-wrap:nowrap;gap:10px;margin:0;padding:6px 0;font:17px/1.5 var(--serif);color:var(--ink)}
+.fb .pt input{flex:none;width:18px;height:18px;margin:4px 0 0}.fb .pt>span{min-width:0;overflow-x:auto}.fb .aibtns{margin-top:8px}
 .set{display:grid;gap:6px;font-size:13px;color:var(--mute);margin-top:4px}.set span{display:flex;align-items:center;gap:6px}
 .chk{display:flex;align-items:center;gap:8px;min-height:32px}.chk input{width:18px;height:18px}
 .mset{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.mset input[type=number]{padding:6px 8px!important}
 @media(max-width:760px){.mobilepick .mset input[type=checkbox]{width:18px}.app{grid-template-columns:minmax(0,1fr)}nav{display:none}.mobilepick{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:14px}.mobilepick select,.mobilepick input{grid-column:1/-1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:16px}main{padding-top:14px}.wshead h2{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.gx .run{animation:none}}
-.ask{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;gap:10px;font-size:14px}
-.ans .ask label{display:block;font:inherit;color:inherit;margin:0}.ask b{font-weight:600}.ask textarea{min-height:96px;background:var(--paper);font-size:14px}
 .outhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:600 13px system-ui,sans-serif;color:var(--mute);margin-bottom:6px}
-.outhead .btn{min-height:32px;font-size:13px}
 footer{max-width:980px;margin-top:28px;color:var(--mute);font-size:12px}footer a{color:inherit}
 </style>
 </head>
@@ -154,7 +151,7 @@ footer{max-width:980px;margin-top:28px;color:var(--mute);font-size:12px}footer a
       <div class="set mset"><label for="mDefLim">Default time</label><span><input id="mDefLim" type="number" min="0.25" max="180" step="0.25" value="1" inputmode="decimal"> min</span><label class="chk"><input type="checkbox" id="mAuto" checked> Auto-start</label></div>
     </div>
     <div id="view"><p class="empty">Loading worksheets…</p></div>
-    <footer>Exercises and book hints are from <a href="https://websites.umich.edu/~smdbackr/MATH/Mathematical_Writing_A_Primer.pdf" target="_blank" rel="noopener noreferrer">Demonstration: Proof Beyond the Possibility of Doubt</a> (PDF, 2023), © 2023 University of Michigan, adapted here under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. This is an unofficial study tool. The workbook follows a slightly different edition from the one online, so a few exercises and numbers don’t match it.</footer>
+    <footer>Exercises and book hints are from <a href="https://websites.umich.edu/~smdbackr/MATH/Mathematical_Writing_A_Primer.pdf" target="_blank" rel="noopener noreferrer">Demonstration: Proof Beyond the Possibility of Doubt</a> (PDF, 2023), © 2023 University of Michigan, adapted here under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. This is an unofficial study tool. The workbook follows a slightly different edition from the one online, so a few exercises and numbers don’t match it. The nudges, solutions and checklists aren’t from the book: an AI (Claude) wrote them, and they may contain mistakes.</footer>
   </main>
 </div>
 <script src="katex/katex.min.js"></script>

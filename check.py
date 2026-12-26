@@ -49,6 +49,28 @@ def content():
               <= {"br", "em", "strong", "blockquote", "ul", "li"})
 
 
+def answers():
+    """Every question has a nudge, a solution and a checklist, and nothing is left over."""
+    have = json.loads((HERE / "answers.json").read_text("utf-8"))
+    sheets = json.loads((HERE / "content.json").read_text("utf-8"))
+    want = [e["n"] + part for s in sheets for e in s["ex"]
+            for part in ("abcdefghijklmnop"[:len(e["p"])] if e.get("p") else [""])]
+    check("answers match the questions", list(have) == want, set(have) ^ set(want))
+    for n, a in have.items():
+        text = [a["nudge"], a["solution"]] + a["check"]
+        check("answers for " + n, set(a) == {"nudge", "solution", "check"} and 1 <= len(a["check"]) <= 8
+              and all(isinstance(t, str) and t.strip() and t.replace("$$", "").count("$") % 2 == 0 for t in text))
+
+
+def vercel():
+    """The website version must send the same page rules and must not publish private files."""
+    conf = json.loads((HERE / "vercel.json").read_text())
+    sent = {h["key"]: h["value"] for h in conf["headers"][0]["headers"]}
+    csp = re.search(r"CSP = \((.*?)\)\n", (HERE / "demonstration_workbook.py").read_text(), re.S)[1]
+    check("same page rules online", sent["Content-Security-Policy"] == "".join(re.findall(r'"([^"]*)"', csp)))
+    check("progress.json stays off the website", "progress*" in (HERE / ".vercelignore").read_text().split())
+
+
 FORMULAS = r"""
 const fs = require('fs'), vm = require('vm'), dir = process.argv[1];
 const box = vm.createContext({console: {warn() {}, error() {}}});
@@ -57,6 +79,7 @@ const guide = fs.readFileSync(dir + '/app.js', 'utf8').match(/^const LTX=(\[[\s\
 const strings = [], bad = [];
 for (const w of JSON.parse(fs.readFileSync(dir + '/content.json', 'utf8')))
   strings.push(w.note, ...w.ex.flatMap(e => [e.t, e.h, ...(e.p || [])]));
+for (const a of Object.values(JSON.parse(fs.readFileSync(dir + '/answers.json', 'utf8')))) strings.push(a.nudge, a.solution, ...a.check);
 let n = 0;
 const tryIt = tex => { n++; try { box.katex.renderToString(tex, {throwOnError: true, strict: 'ignore'}); } catch (e) { bad.push(tex); } };
 for (const s of strings) for (const m of (s || '').matchAll(/\$\$([\s\S]*?)\$\$|\$([^$]*)\$/g)) tryIt(m[1] || m[2]);
@@ -71,7 +94,7 @@ def formulas():
         return print("Skipped the formulas: Node.js isn't installed.")
     out = subprocess.run([node, "-e", FORMULAS, str(HERE)], capture_output=True, text=True, timeout=60)
     result = json.loads(out.stdout) if out.returncode == 0 else {"n": 0, "bad": [out.stderr[-400:]]}
-    check("%d formulas" % result["n"], result["n"] > 1000 and not result["bad"], result["bad"][:3])
+    check("%d formulas" % result["n"], result["n"] > 4000 and not result["bad"], result["bad"][:3])
 
 
 def ask(path, body=None, host=None, header=True, raw=None):
@@ -114,11 +137,11 @@ def server():
         try:
             css = (HERE / "katex" / "katex.min.css").read_text()
             fonts = set(re.findall(r"fonts/[\w-]+\.woff2", css))
-            for path in ["/", "/app.js", "/api/content", "/katex/katex.min.js", "/katex/katex.min.css"] + ["/katex/" + f for f in fonts]:
+            for path in ["/", "/app.js", "/content.json", "/answers.json", "/katex/katex.min.js", "/katex/katex.min.css"] + ["/katex/" + f for f in fonts]:
                 check("serves " + path, ask(path)[0] == 200)
             check("20 fonts", len(fonts) == 20, len(fonts))
             check("page rules are sent", "default-src 'none'" in ask("/")[2]["Content-Security-Policy"])
-            for path in ["/progress.json", "/demonstration_workbook.py", "/../content.json", "/katex/../progress.json", "/katex/LICENSE"]:
+            for path in ["/progress.json", "/demonstration_workbook.py", "/../AGENTS.md", "/katex/../progress.json", "/katex/LICENSE"]:
                 check("doesn't serve " + path, ask(path)[0] == 404)
             check("starts empty", json.loads(ask("/api/state")[1]) == {})
             check("refuses another host", ask("/api/state", host="evil.example")[0] == 403)
@@ -151,6 +174,8 @@ def server():
 
 
 content()
+answers()
+vercel()
 formulas()
 server()
 print("%d checks, %d failed  (Python %s)" % (passed + failed, failed, sys.version.split()[0]))

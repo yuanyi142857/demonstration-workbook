@@ -1,7 +1,13 @@
 (async()=>{
-let WS,SAVED;
-try{[WS,SAVED]=await Promise.all(['api/content','api/state'].map(u=>fetch(u).then(r=>r.json())))}
-catch(e){document.querySelector('#view .empty').textContent='The workbook isn’t running. Start it again, then reload this page.';document.getElementById('sync').textContent='';return}
+/* On your Mac, demonstration_workbook.py keeps progress.json. On a plain website (Vercel) there is no
+   api/state, so SAVED stays null and progress lives only in this browser. */
+let WS,ANS,SAVED=null;
+try{
+  const get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()};
+  [WS,ANS]=await Promise.all([get('content.json'),get('answers.json')]);
+  const r=await fetch('api/state');if(r.ok)SAVED=await r.json();else if(r.status!==404)throw new Error('api/state '+r.status);
+}catch(e){document.querySelector('#view .empty').textContent='The worksheets didn’t load. If you run the workbook on your Mac, start it again. Then reload this page.';document.getElementById('sync').textContent='';return}
+const ONLINE=!SAVED;
 const fixM=s=>s==null?s:String(s).replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g,m=>m.replace(/</g,'\\lt ').replace(/>/g,'\\gt '));
 WS.forEach(w=>{w.note=fixM(w.note);w.ex.forEach(e=>{e.t=fixM(e.t);e.h=fixM(e.h);if(e.p)e.p=e.p.map(fixM)})});
 const ALL=[];const L='abcdefghijklmnop';
@@ -13,9 +19,8 @@ const byKey=Object.fromEntries(ALL.map(e=>[e.key,e]));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/[\\$]/g,' ').toLowerCase();
-const plain=s=>String(s||'').replace(/<br>/g,'\n').replace(/<li>/g,'\n• ').replace(/<[^>]+>/g,'');
 
-/* state: key -> {status, flagged, answer, elapsed, startedAt, updated} */
+/* state: key -> {status, flagged, answer, elapsed, startedAt, showHint, showSol, showChk, ticks, updated} */
 let S={}, meta={last:null,limit:60};
 let cur=null, preview=false, filt='all', query='';
 try{const v=localStorage.getItem('demo-wb');if(v)S=JSON.parse(v)}catch(e){}
@@ -26,14 +31,17 @@ const limitOf=k=>(rec(k).limit||meta.limit||60)*1000;
 const spent=r=>(r.elapsed||0)+(r.startedAt?Math.max(0,Date.now()-r.startedAt):0);
 const fmt=ms=>{const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`};
 
-/* Progress lives in this browser and in progress.json on this computer. The newest version of each record wins. */
+/* Progress lives in this browser and, on your Mac, in progress.json too. The newest version of each record wins. */
 const SYNC=(()=>{
   const dirty=new Set();let timer=null,sending=false,offline=false;
   const get=k=>k==='_meta'?meta:S[k],put=(k,r)=>{if(k==='_meta')meta={...r};else S[k]={...r}};
-  const keep=()=>{try{localStorage.setItem('demo-wb',JSON.stringify(S));localStorage.setItem('demo-wb-meta',JSON.stringify(meta))}catch(e){}};
+  const keep=()=>{try{localStorage.setItem('demo-wb',JSON.stringify(S));localStorage.setItem('demo-wb-meta',JSON.stringify(meta));return true}catch(e){return false}};
+  const stored=()=>{try{return{...JSON.parse(localStorage.getItem('demo-wb')||'{}'),_meta:JSON.parse(localStorage.getItem('demo-wb-meta')||'{}')}}catch(e){return{}}};
   const later=ms=>{clearTimeout(timer);timer=setTimeout(send,ms)};
   function show(ok){offline=!ok;setSync(ok?'Saved on this computer':'The workbook has stopped. Your work is kept in this browser and will be saved when you start it again.')}
-  function changed(k){dirty.add(k);keep();if(!offline)setSync('Saving…');later(500)}
+  function changed(k){
+    if(ONLINE){adopt(stored());return setSync(keep()?'Saved in this browser':'This browser isn’t letting the page save. Your work will be lost when you close it.')}
+    dirty.add(k);keep();if(!offline)setSync('Saving…');later(500)}
   async function send(leaving){
     clearTimeout(timer);
     if(!dirty.size||(sending&&leaving!==true))return;
@@ -44,15 +52,20 @@ const SYNC=(()=>{
       sending=false;if(dirty.size)later(0);else show(true);
     }catch(e){sending=false;keys.forEach(k=>dirty.add(k));show(false);later(4000)}
   }
-  /* Take anything newer from progress.json; send back anything newer here. */
-  function merge(saved){
+  function adopt(saved){
     let news=false;
     for(const [k,r] of Object.entries(saved))if((k==='_meta'||byKey[k])&&r.updated>(get(k)?.updated||0)){put(k,r);dirty.delete(k);news=true}
+    return news;
+  }
+  /* Take anything newer from progress.json; send back anything newer here. */
+  function merge(saved){
+    const news=adopt(saved);
     for(const k of ['_meta',...Object.keys(S)])if((k==='_meta'||byKey[k])&&(get(k).updated||0)>(saved[k]?.updated||0))dirty.add(k);
     keep();if(dirty.size)later(0);else show(true);
     return news;
   }
   async function pull(){
+    if(ONLINE){if(adopt(stored())){syncSet();renderAll()}return}  /* another tab may have saved something */
     try{if(merge(await(await fetch('api/state')).json())){syncSet();renderAll()}}catch(e){show(false);later(4000)}
   }
   return{changed,send,merge,pull};
@@ -117,7 +130,7 @@ function renderGrid(){
 const svg={play:'<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg>',flag:'<svg viewBox="0 0 16 16"><path d="M3 1v14M3 2h9l-2 3 2 3H3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>'};
 const triFig=`<svg class="fig" viewBox="0 0 240 190" role="img" aria-label="Triangle ABC with D on AB and E on BC"><g stroke="currentColor" fill="none" stroke-width="1.5"><path d="M70 15 L30 170 L225 150 Z"/><path d="M46 105 L225 150"/><path d="M70 15 L150 158"/></g><g font-family="Georgia" font-style="italic" font-size="15" fill="currentColor"><text x="64" y="11">A</text><text x="16" y="182">B</text><text x="228" y="156">C</text><text x="30" y="104">D</text><text x="147" y="178">E</text></g></svg>`;
 
-/* Math: $...$, $$...$$, and the \\(...\\), \\[...\\] and \\begin{align} forms that AI chats often use. */
+/* Math: $...$, $$...$$, \\(...\\), \\[...\\] and \\begin{align}. */
 const MATH=/\\\$|\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$((?:\\[\s\S]|[^$\\])+?)\$|(\\begin\{(align\*?|equation\*?|gather\*?)\}[\s\S]+?\\end\{\6\})/g;
 function typeset(el){
   const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
@@ -136,7 +149,7 @@ function typeset(el){
 }
 
 function renderView(){
-  const w=WS[cur.ws-1],e=cur,r=rec(e.key);
+  const w=WS[cur.ws-1],e=cur,r=rec(e.key),a=ANS[e.n];
   const lim=limitOf(e.key),sp=spent(r),over=sp>=lim;
   $('view').innerHTML=`
   <div class="wshead"><h2>${esc(w.title)}</h2><div class="meta">Worksheet ${w.id} · ${esc(w.part)} · book page ${w.page} · ${w.items.length} questions</div>${w.note?`<div class="note" id="wnote">${w.note}</div>`:''}</div>
@@ -155,87 +168,41 @@ function renderView(){
     <div class="timesup" id="tup" ${over?'':'hidden'}>Time’s up — keep going if you like. Nothing has been revealed.</div>
     <div class="help">
       ${e.h?`<details class="hint" id="hint"><summary>Book hint</summary><div>${e.h}</div></details>`:''}
-      <div class="aibox"><div class="aibtns"><button class="btn" id="aiHint">${r.aiHint?(r.hideHint?'Show nudge':'Hide nudge'):'Get a nudge'}</button><button class="btn" id="aiSol">${r.sol?(r.showSol?'Hide solution':'Show solution'):'Get a solution'}</button></div>
-      ${askHTML('hint')}${askHTML('sol')}
-      <div class="aiout" id="aiHintOut" ${r.aiHint&&!r.hideHint?'':'hidden'}><div class="outhead">Nudge, written by an AI<button class="btn" data-ask="hint">Ask again</button></div><div class="aitxt"></div></div>
-      <div class="aiout sol" id="aiSolOut" ${r.sol&&r.showSol?'':'hidden'}><div class="outhead">Model solution, written by an AI. Check it critically.<button class="btn" data-ask="sol">Ask again</button></div><div class="aitxt"></div></div></div>
+      <div class="aibox"><div class="aibtns"><button class="btn" id="hintBtn" aria-expanded="${!!r.showHint}">${r.showHint?'Hide nudge':'Get a nudge'}</button><button class="btn" id="solBtn" aria-expanded="${!!r.showSol}">${r.showSol?'Hide solution':'Show solution'}</button></div>
+      ${r.showHint?`<div class="aiout" id="hintOut"><div class="outhead">Nudge</div><div class="aitxt">${esc(a.nudge)}</div></div>`:''}
+      ${r.showSol?`<div class="aiout sol" id="solOut"><div class="outhead">Model solution, written in advance by an AI (Claude). Read it critically.</div><div class="aitxt">${esc(a.solution)}</div></div>`:''}</div>
     </div>
     <div class="status" role="group" aria-label="Status">${[['','Not started'],['progress','In progress'],['review','Needs review'],['done','Done']].map(([v,l])=>`<button data-v="${v}" aria-pressed="${r.status===v}">${l}</button>`).join('')}</div>
     <div class="ans"><label for="answer">Your proof / answer <span><span class="saved" id="saved"></span> <button class="btn" id="pv" type="button">${preview?'Edit':'Preview math'}</button></span></label>
       <details class="ltx" id="ltx"><summary>LaTeX guide — click a symbol to insert it</summary><div id="ltxBody"></div></details>
       <textarea id="answer" placeholder="Write in complete sentences. Use $...$ for math, e.g. Fix $n\\in\\mathbb{Z}$." ${preview?'hidden':''}>${esc(r.answer)}</textarea>
       <div class="preview" id="prev" ${preview?'':'hidden'}></div>
-      <div class="chkrow"><button class="btn pri" id="chk">Check my answer</button><span class="aist" id="chkst">${note.key===e.key?esc(note.text):''}</span></div>
-      ${askHTML('check')}
-      <div class="fb" id="fb" ${r.fb?'':'hidden'}><span class="verdict" id="verdict"></span><div id="fbtxt"></div></div></div>
+      <div class="chkrow"><button class="btn pri" id="chk" aria-expanded="${!!r.showChk}">${r.showChk?'Hide checklist':'Check my answer'}</button><span class="aist" id="chkst" role="status"></span></div>
+      ${r.showChk?`<div class="fb" id="fb"><p>Compare your answer with each point and tick the ones it covers. A different correct proof is fine too.</p>
+        ${a.check.map((c,i)=>`<label class="pt"><input type="checkbox" data-i="${i}"${ticks(r).includes(i)?' checked':''}><span>${esc(c)}</span></label>`).join('')}
+        <div class="aibtns"><span class="aist" id="tally"></span><button class="btn" id="chkDone">Mark done</button></div></div>`:''}</div>
     <div class="nav2"><button class="btn" id="prevEx" ${prevOf(e)?'':'disabled'}>← Previous</button><button class="btn pri" id="nextEx" ${nextOf(e)?'':'disabled'}>Next →</button></div>
     <div class="keys"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>Space</kbd> start/pause · <kbd>F</kbd> flag · <kbd>D</kbd> done · <kbd>H</kbd> book hint (when not typing)</div>
   </article>`;
   renderGrid();
   if(preview)fillPreview();
-  fillAI();
-  ['stmt','hint','wnote'].forEach(id=>{const el=$(id);if(el)typeset(el)});
+  if(r.showChk)tally();
+  ['stmt','hint','wnote','hintOut','solOut','fb'].forEach(id=>{const el=$(id);if(el)typeset(el)});
   bindView();
 }
 function clockText(k){const lim=limitOf(k),sp=spent(rec(k));return sp<lim?fmt(lim-sp):'+'+fmt(sp-lim)}
-function fillAI(){const r=rec(cur.key);
-  const fb=$('fb');if(fb&&r.fb){const v=(r.fbv||'').toLowerCase();const vd=$('verdict');vd.textContent=r.fbv||'Feedback';vd.dataset.v=v.includes('incorrect')?'bad':v.startsWith('correct')?'good':'mid';const t=$('fbtxt');t.textContent=r.fb+(r.fbFor&&r.fbFor!==(r.answer||'').trim()?'\n\n(You’ve edited your answer since this check.)':'');typeset(t)}
-  for(const [id,text,on] of [['aiHintOut',r.aiHint,!r.hideHint],['aiSolOut',r.sol,r.showSol]])if(text&&on){const t=$(id).querySelector('.aitxt');t.textContent=text;typeset(t)}}
-function qText(e){return 'Worksheet: '+WS[e.ws-1].title+'\nExercise '+e.lab+':\n'+plain(e.t)+(e.pt!=null?'\nPart ('+L[e.pi]+'): '+plain(e.pt):'')+(e.h?'\nBook hint: '+plain(e.h):'')}
-/* Nudges, solutions and grading come from any AI chat: copy a prompt out, paste the reply back in.
-   ask = the open panel: {key, kind, prompt, mine, copied, draft}. note = a one-off message beside "Check my answer". */
-let ask=null,note={};
-const PROMPTS={
-hint:(e,mine)=>`You are tutoring a first-year university student working through an intro-to-proofs workbook. Give ONE short nudge (1–3 sentences) for the question below that points toward the key idea or first step WITHOUT giving the solution or any final answer. ${mine?'Their work so far is included; react to it briefly if useful, without finishing it.':''} Use $...$ for math (LaTeX). Plain text only, no markdown headings.\n\n${qText(e)}${mine?'\n\nStudent work so far:\n'+mine:''}`,
-sol:e=>`Write a complete, rigorous model solution for the question below, in the style of a careful intro-to-proofs course: complete sentences, state the proof technique up front, fix arbitrary elements, justify each step, conclude clearly. For true/false or "which are true" items, give the answer and a justification. Use $...$ for inline math and $$...$$ for displayed math (LaTeX). Plain text, short paragraphs, no markdown headings or bold.\n\n${qText(e)}`,
-check:(e,mine)=>`You are grading a first-year student's answer in an intro-to-proofs course (University of Michigan "Demonstration" worksheets). Judge mathematical correctness AND proof writing (complete sentences, fixing arbitrary elements, justified steps, correct use of quantifiers, clear conclusion).
-Reply in this exact format:
-Line 1: exactly one of: Correct | Mostly correct | Incomplete | Incorrect
-Then a blank line, then at most 6 short sentences of feedback: say what is right, name each error or gap precisely (quote the student's step), and suggest how to fix it. Do NOT write out a full correct solution or the final answer they haven't reached. Use $...$ for math (LaTeX). Plain text, no markdown.
-
-${qText(e)}
-
-Student answer:
-${mine}`};
-const ASKS={hint:['nudge','Save nudge'],sol:['solution','Save solution'],check:['feedback','Save feedback']};
-function askHTML(kind){
-  if(!ask||ask.key!==cur.key||ask.kind!==kind)return'';
-  return `<div class="ask" id="ask"><div><b>1.</b> ${ask.copied?'Copied. Paste it into Claude, Kimi or any AI chat.':'The browser didn’t allow copying. Press ⌘C to copy this text, then paste it into Claude, Kimi or any AI chat.'} <button class="btn" id="askCopy">Copy again</button></div>
-    ${ask.copied?'':`<textarea id="askText" readonly aria-label="Text to copy">${esc(ask.prompt)}</textarea>`}
-    <label for="askReply"><b>2.</b> Paste its ${ASKS[kind][0]} here</label><textarea id="askReply" placeholder="Paste the AI’s reply">${esc(ask.draft)}</textarea>
-    <div class="aibtns"><button class="btn pri" id="askSave">${ASKS[kind][1]}</button><button class="btn" id="askClose">Cancel</button></div></div>`;
+/* Nudges, solutions and checklists are in answers.json, written in advance. */
+const ticks=r=>r.ticks||[];
+function tally(){const n=ticks(rec(cur.key)).length,m=ANS[cur.n].check.length;$('tally').textContent=n===m?'All '+m+' points covered':n+' of '+m+' points covered'}
+function toggleCheck(){
+  flushAnswer();const r=rec(cur.key);
+  if(!r.showChk&&!(r.answer||'').trim()){$('chkst').textContent='Write an answer first.';$('answer').focus();return}
+  document.activeElement.blur();
+  patch(cur.key,{showChk:!r.showChk});
 }
-async function copyPrompt(){
-  const a=ask;
-  try{await navigator.clipboard.writeText(a.prompt);a.copied=true}catch(e){a.copied=false}
-  if(ask!==a||cur.key!==a.key)return;
-  renderView();
-  const t=$(a.copied?'askReply':'askText');t.focus({preventScroll:true});if(!a.copied)t.select();
-  $('ask').scrollIntoView({block:'nearest'});
-}
-function openAsk(kind){
-  flushAnswer();note={};const k=cur.key,mine=(rec(k).answer||'').trim();
-  if(kind==='check'&&!mine){$('chkst').textContent='Write an answer first.';return}
-  ask={key:k,kind,mine,prompt:PROMPTS[kind](cur,mine),copied:true,draft:''};
-  copyPrompt();
-}
-function saveReply(){
-  const {key:k,kind,mine}=ask,txt=$('askReply').value.trim();
-  if(!txt){$('askReply').focus();return}
-  document.activeElement.blur();ask=null;
-  if(kind==='hint')return patch(k,{aiHint:txt,hideHint:false});
-  if(kind==='sol')return patch(k,{sol:txt,showSol:true});
-  const nl=txt.indexOf('\n'),first=(nl<0?txt:txt.slice(0,nl)).match(/^\W*(?:(?:line 1|verdict)\W+)?(correct|mostly correct|incomplete|incorrect)\W*$/i);
-  const v=first?first[1][0].toUpperCase()+first[1].slice(1).toLowerCase():'Feedback',body=first?(nl<0?'':txt.slice(nl).trim()):txt;
-  const ch={fb:body||'(No further comments.)',fbv:v,fbFor:mine,fbAt:Date.now()},r=rec(k);
-  if(v==='Correct'&&mine===(r.answer||'').trim()){Object.assign(ch,{status:'done',elapsed:spent(r),startedAt:null});note={key:k,text:'Marked done. Switch the status back any time to review it.'}}
-  patch(k,ch);
-}
-function aiButton(kind){
-  const r=rec(cur.key);
-  if(kind==='hint'&&r.aiHint)patch(cur.key,{hideHint:!r.hideHint});
-  else if(kind==='sol'&&r.sol)patch(cur.key,{showSol:!r.showSol});
-  else openAsk(kind);
+function tick(i,on){
+  flushAnswer();const k=cur.key,r=rec(k),t=ticks(r).filter(x=>x!==i);if(on)t.push(i);
+  S[k]={...r,ticks:t};save(k);tally();
 }
 const LTX=[
 ['Basics','Wrap math in $...$ for inline, $$...$$ for its own line. Braces group: x^{n+1}, not x^n+1.',[
@@ -266,7 +233,7 @@ function fillPreview(){const p=$('prev');p.textContent=rec(cur.key).answer||'Not
 function prevOf(e){const i=ALL.indexOf(e);for(let j=i-1;j>=0;j--)if(visible(ALL[j]))return ALL[j];return null}
 function nextOf(e){const i=ALL.indexOf(e);for(let j=i+1;j<ALL.length;j++)if(visible(ALL[j]))return ALL[j];return null}
 
-function go(e){if(!e)return;note={};cur=e;meta.last=e.key;saveMeta();if(meta.auto!==false&&rec(e.key).status!=='done'&&spent(rec(e.key))<limitOf(e.key))startTimer(e.key);else for(const [kk,r] of Object.entries(S))if(r.startedAt){S[kk]={...r,elapsed:spent(r),startedAt:null};save(kk)}renderNav();renderView();window.scrollTo({top:0})}
+function go(e){if(!e)return;cur=e;meta.last=e.key;saveMeta();if(meta.auto!==false&&rec(e.key).status!=='done'&&spent(rec(e.key))<limitOf(e.key))startTimer(e.key);else for(const [kk,r] of Object.entries(S))if(r.startedAt){S[kk]={...r,elapsed:spent(r),startedAt:null};save(kk)}renderNav();renderView();window.scrollTo({top:0})}
 
 let ansT;
 function bindView(){
@@ -277,9 +244,11 @@ function bindView(){
   $('ltx').ontoggle=()=>{if($('ltx').open)fillLtx()};
   $('ltxBody').onmousedown=ev=>{if(ev.target.closest('.lx'))ev.preventDefault()};
   $('ltxBody').onclick=ev=>{const b=ev.target.closest('.lx');if(b)insertLtx(b.dataset.c)};
-  $('aiHint').onclick=()=>aiButton('hint');$('aiSol').onclick=()=>aiButton('sol');$('chk').onclick=()=>openAsk('check');
-  document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>openAsk(b.dataset.ask));
-  if($('ask')){$('askCopy').onclick=copyPrompt;$('askReply').oninput=ev=>{ask.draft=ev.target.value};$('askSave').onclick=saveReply;$('askClose').onclick=()=>{ask=null;renderView()}}
+  $('hintBtn').onclick=()=>patch(cur.key,{showHint:!rec(cur.key).showHint});
+  $('solBtn').onclick=()=>patch(cur.key,{showSol:!rec(cur.key).showSol});
+  $('chk').onclick=toggleCheck;
+  document.querySelectorAll('#fb input').forEach(b=>b.onchange=()=>tick(+b.dataset.i,b.checked));
+  if($('chkDone'))$('chkDone').onclick=()=>{document.activeElement.blur();patch(cur.key,{status:'done',elapsed:spent(rec(cur.key)),startedAt:null})};
   document.querySelectorAll('.status button').forEach(b=>b.onclick=()=>{const ch={status:b.dataset.v};if(b.dataset.v==='done'&&rec(cur.key).startedAt)Object.assign(ch,{elapsed:spent(rec(cur.key)),startedAt:null});patch(cur.key,ch)});
   $('pv').onclick=()=>{preview=!preview;flushAnswer();renderView()};
   const ta=$('answer');
@@ -337,7 +306,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){flushAnswe
 setInterval(()=>{if(settle())renderAll();const c=$('clock');if(c){c.textContent=clockText(cur.key);const ov=spent(rec(cur.key))>=limitOf(cur.key);$('tbox').classList.toggle('over',ov);$('tup').hidden=!ov}if(Object.values(S).some(r=>r.startedAt))$('sTime').textContent=fmt(ALL.reduce((a,e)=>a+spent(rec(e.key)),0))},1000);
 
 /* boot */
-SYNC.merge(SAVED);settle();
+if(ONLINE)setSync('Saved in this browser');else SYNC.merge(SAVED);
+settle();
 cur=byKey[meta.last]||ALL[0];
 syncSet();renderStats();renderNav();renderView();
 })();

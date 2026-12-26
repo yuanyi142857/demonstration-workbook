@@ -7,8 +7,9 @@
 
 Needs Python 3.9 or newer and nothing else. Works offline. Press Ctrl+C to stop.
 
-Files: content.json (the 18 worksheets), index.html + app.js (the page),
-katex/ (draws the math), progress.json (your answers and progress - back this up).
+Files: content.json (the 18 worksheets), answers.json (nudges, solutions and
+checklists), index.html + app.js (the page), katex/ (draws the math),
+progress.json (your answers and progress - back this up).
 
 The server answers this computer only.
 """
@@ -74,7 +75,8 @@ def no_constants(name):
 
 
 FILES = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
-         "/api/content": ("content.json", "application/json"),
+         "/content.json": ("content.json", "application/json"),
+         "/answers.json": ("answers.json", "application/json"),
          "/katex/katex.min.js": ("katex/katex.min.js", "text/javascript"),
          "/katex/katex.min.css": ("katex/katex.min.css", "text/css")}
 FILES.update({"/katex/fonts/" + f.name: ("katex/fonts/" + f.name, "font/woff2")

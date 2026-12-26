@@ -1,0 +1,6 @@
+# The website needs only the page and its data
+*.py
+*.command
+AGENTS.md
+progress*
+__pycache__

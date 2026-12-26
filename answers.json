@@ -1,0 +1,2208 @@
+{
+ "1.1a": {
+  "nudge": "Read the bar $\\mid$ as “such that,” and describe the numbers without using the letter $n$.",
+  "solution": "This is the set of integers whose square is greater than 5.\n\nSince $2^2=4$ and $3^2=9$, these are exactly the integers that are at least 3 or at most $-3$.",
+  "check": [
+   "You said the elements are integers, not real numbers.",
+   "Your sentence makes sense without the letter $n$."
+  ]
+ },
+ "1.1b": {
+  "nudge": "Try $k=-1,0,1,2$. What kind of integers do you get?",
+  "solution": "This is the set of odd integers.\n\nAn integer $n$ is odd exactly when $n=2k+1$ for some integer $k$, and that is the condition in the set.",
+  "check": [
+   "You named the odd integers, including the negative ones."
+  ]
+ },
+ "1.1c": {
+  "nudge": "The elements are ordered pairs. Where does each entry come from?",
+  "solution": "This is the set of all ordered pairs whose first and second entries both belong to $S$. It is the Cartesian product $S\\times S$.",
+  "check": [
+   "You said “ordered pairs.”",
+   "You did not require $x\\ne y$: pairs such as $(s,s)$ are included."
+  ]
+ },
+ "1.1d": {
+  "nudge": "Think of $(x,y)$ as a point in the plane. Which familiar curve has equation $y=x^2$?",
+  "solution": "This is the set of points in the plane whose second coordinate is the square of the first. In other words, it is the parabola $y=x^2$, the graph of the squaring function.",
+  "check": [
+   "You described points in the plane, not just numbers."
+  ]
+ },
+ "1.2": {
+  "nudge": "Which two inequalities must $x$ satisfy, and which one allows equality?",
+  "solution": "$$[a,b)=\\{x\\in\\mathbb R\\mid a\\le x<b\\}.$$\n\nWe require $a<b$ so that the set really is an interval with endpoints $a$ and $b$. If $a\\ge b$, then no real number satisfies $a\\le x<b$, because that would force $a<b$. The set would be empty.",
+  "check": [
+   "You used $\\le$ at $a$ and $<$ at $b$.",
+   "You said that $x$ is a real number.",
+   "You explained what goes wrong when $a\\ge b$."
+  ]
+ },
+ "1.3": {
+  "nudge": "Each element of $J\\times K$ is an ordered pair. How many choices are there for each entry?",
+  "solution": "$$J\\times K=\\{(j,k)\\mid j\\in J\\text{ and }k\\in K\\}.$$\n\nThere are 2 choices for $j$ and 3 for $k$, so there are 6 elements:\n$$(\\star,a),\\ (\\star,b),\\ (\\star,c),\\ (☽,a),\\ (☽,b),\\ (☽,c).$$",
+  "check": [
+   "You wrote ordered pairs with the element of $J$ first.",
+   "You listed all 6 pairs."
+  ]
+ },
+ "1.4": {
+  "nudge": "An element of $A\\setminus B$ is in $A$ and not in $B$. What do we call a real number that is not in $\\mathbb Q$?",
+  "solution": "$$[0,1]\\setminus\\mathbb Q=\\{x\\in\\mathbb R\\mid 0\\le x\\le 1\\text{ and }x\\notin\\mathbb Q\\}.$$\n\nThis is the set of irrational numbers between 0 and 1. As an intersection,\n$$[0,1]\\setminus\\mathbb Q=[0,1]\\cap(\\mathbb R\\setminus\\mathbb Q),$$\nbecause an element of $[0,1]$ is a real number, so for it “not in $\\mathbb Q$” means the same as “in $\\mathbb R\\setminus\\mathbb Q$.”",
+  "check": [
+   "Your set-builder form has both conditions: in $[0,1]$ and not rational.",
+   "Your second set is the set of irrational numbers, not $\\mathbb Q$."
+  ]
+ },
+ "1.5": {
+  "nudge": "The set $\\mathcal A$ has four elements: 79, 42, $\\{67\\}$ and $\\{79\\}$. For $\\in$, look for the object in that list. For $\\subset$, check that every element of the left side is in the list.",
+  "solution": "The elements of $\\mathcal A$ are the numbers 79 and 42 and the sets $\\{67\\}$ and $\\{79\\}$.\n\nFor 67:\n$67\\in\\mathcal A$ is false, since the number 67 is not one of the four elements.\n$\\{67\\}\\in\\mathcal A$ is true, since the set $\\{67\\}$ is one of them.\n$67\\subset\\mathcal A$ is false, since 67 is not a set.\n$\\{67\\}\\subset\\mathcal A$ is false, since it would require $67\\in\\mathcal A$.\n\nFor 42:\n$42\\in\\mathcal A$ is true.\n$\\{42\\}\\in\\mathcal A$ is false, since the set $\\{42\\}$ is not one of the four elements.\n$42\\subset\\mathcal A$ is false, since 42 is not a set.\n$\\{42\\}\\subset\\mathcal A$ is true, since its only element, 42, is in $\\mathcal A$.\n\nFor 79:\n$79\\in\\mathcal A$ is true.\n$\\{79\\}\\in\\mathcal A$ is true, since the set $\\{79\\}$ is listed as an element.\n$79\\subset\\mathcal A$ is false, since 79 is not a set.\n$\\{79\\}\\subset\\mathcal A$ is true, since its only element, 79, is in $\\mathcal A$.",
+  "check": [
+   "You found exactly 6 true statements: $\\{67\\}\\in\\mathcal A$, $42\\in\\mathcal A$, $\\{42\\}\\subset\\mathcal A$, $79\\in\\mathcal A$, $\\{79\\}\\in\\mathcal A$ and $\\{79\\}\\subset\\mathcal A$.",
+   "You used the difference between a number and the set containing it."
+  ]
+ },
+ "1.6": {
+  "nudge": "Start with “Let $\\ell\\in L$ be arbitrary” and follow $\\ell$ from set to set. For the second question, try very small sets.",
+  "solution": "Suppose $L\\subset M$. We show $L\\subset N$. Let $\\ell\\in L$ be arbitrary. Since $L\\subset M$, we have $\\ell\\in M$. Since $M\\subset N$, we have $\\ell\\in N$. Because $\\ell$ was an arbitrary element of $L$, we conclude that $L\\subset N$.\n\nIf $O\\subset N$, it does not have to be true that $O\\subset M$. For example, let $M=\\{1\\}$, $N=\\{1,2\\}$ and $O=\\{2\\}$. Then $M\\subset N$ and $O\\subset N$, but $2\\in O$ and $2\\notin M$, so $O\\not\\subset M$.",
+  "check": [
+   "You began by fixing an arbitrary element of $L$.",
+   "You used both $L\\subset M$ and $M\\subset N$, and said where.",
+   "You gave specific sets for the second question and checked them."
+  ]
+ },
+ "1.7": {
+  "nudge": "Fix $n\\in C$, so $n=18k$ for some integer $k$. Can you see both a factor of 9 and a factor of 2?",
+  "solution": "Let $n\\in C$ be arbitrary. Then $n=18k$ for some $k\\in\\mathbb Z$.\n\nSince $n=9(2k)$ and $2k\\in\\mathbb Z$, the number $n$ is a multiple of 9, so $n\\in D$. Since $n=2(9k)$ and $9k\\in\\mathbb Z$, the number $n$ is even, so $n\\in E$. Therefore $n\\in D\\cap E$.\n\nBecause $n\\in C$ was arbitrary, $C\\subset D\\cap E$.",
+  "check": [
+   "You wrote $n=18k$ and said $k$ is an integer.",
+   "You showed both $n\\in D$ and $n\\in E$."
+  ]
+ },
+ "1.8": {
+  "nudge": "Prove two containments. In this problem, $x\\in I^{\\complement}$ means $x\\in X$ and $x\\notin I$.",
+  "solution": "Here $I^{\\complement}=\\{x\\in X\\mid x\\notin I\\}$.\n\n$J\\setminus I\\subseteq J\\cap I^{\\complement}$: Let $x\\in J\\setminus I$ be arbitrary. Then $x\\in J$ and $x\\notin I$. Since $J\\subset X$, we have $x\\in X$. So $x\\in X$ and $x\\notin I$, which means $x\\in I^{\\complement}$. Thus $x\\in J\\cap I^{\\complement}$.\n\n$J\\cap I^{\\complement}\\subseteq J\\setminus I$: Let $x\\in J\\cap I^{\\complement}$ be arbitrary. Then $x\\in J$, and $x\\in I^{\\complement}$ gives $x\\notin I$. Thus $x\\in J\\setminus I$.\n\nSince each set is contained in the other, $J\\setminus I=J\\cap I^{\\complement}$.",
+  "check": [
+   "You proved both containments, each with its own arbitrary element.",
+   "You used $J\\subset X$ to know that $x\\in X$."
+  ]
+ },
+ "1.9": {
+  "nudge": "Set $5k-7$ equal to $5\\ell+13$ and solve for $\\ell$ in terms of $k$. Is $\\ell$ an integer?",
+  "solution": "$F\\subseteq G$: Let $x\\in F$ be arbitrary. Then $x=5k-7$ for some $k\\in\\mathbb Z$. Let $\\ell=k-4$, which is an integer. Then\n$$5\\ell+13=5(k-4)+13=5k-7=x,$$\nso $x\\in G$.\n\n$G\\subseteq F$: Let $x\\in G$ be arbitrary. Then $x=5\\ell+13$ for some $\\ell\\in\\mathbb Z$. Let $k=\\ell+4$, which is an integer. Then\n$$5k-7=5(\\ell+4)-7=5\\ell+13=x,$$\nso $x\\in F$.\n\nTherefore $F=G$.",
+  "check": [
+   "You proved both containments.",
+   "You used different letters for the two integers and gave the relation $\\ell=k-4$.",
+   "You noted that the new number is an integer."
+  ]
+ },
+ "1.10": {
+  "nudge": "One containment is quick. For the other, take any $(x,y)$ and check that the $a$ and $b$ in the book hint work.",
+  "solution": "$H\\subseteq\\mathbb R^2$: Let $h\\in H$. Then $h=a(1,2)+b(3,5)=(a+3b,\\,2a+5b)$ for some $a,b\\in\\mathbb R$. Both entries are real numbers, so $h\\in\\mathbb R^2$.\n\n$\\mathbb R^2\\subseteq H$: Let $(x,y)\\in\\mathbb R^2$ be arbitrary. Set $a=-5x+3y$ and $b=2x-y$, which are real numbers. Then\n$$a+3b=-5x+3y+6x-3y=x,\\qquad 2a+5b=-10x+6y+10x-5y=y.$$\nSo $(x,y)=a(1,2)+b(3,5)$, and $(x,y)\\in H$.\n\nTherefore $\\mathbb R^2=H$.",
+  "check": [
+   "You proved both containments, even the easy one.",
+   "You checked both coordinates."
+  ]
+ },
+ "1.11": {
+  "nudge": "Combine the conditions $x^2+y^2<1$ and $x^2+y^2=1$ into one inequality. Name that set $D$ and prove $D=C\\cup B$.",
+  "solution": "Let $D=\\{(x,y)\\in\\mathbb R^2\\mid x^2+y^2\\le 1\\}$, the closed unit disk centered at the origin. We claim $C\\cup B=D$.\n\n$C\\cup B\\subseteq D$: Let $(x,y)\\in C\\cup B$. Then $(x,y)\\in C$ or $(x,y)\\in B$. In the first case $x^2+y^2=1$, and in the second $x^2+y^2<1$. In both cases $x^2+y^2\\le1$, so $(x,y)\\in D$.\n\n$D\\subseteq C\\cup B$: Let $(x,y)\\in D$. Then $x^2+y^2\\le 1$, so either $x^2+y^2=1$ or $x^2+y^2<1$. In the first case $(x,y)\\in C$, and in the second $(x,y)\\in B$. In both cases $(x,y)\\in C\\cup B$.\n\nTherefore $C\\cup B=D$.",
+  "check": [
+   "You stated what the union is before proving it.",
+   "You proved both containments and handled two cases in each."
+  ]
+ },
+ "1.12": {
+  "nudge": "What is the definition of an even integer? Check whether zero fits it.",
+  "solution": "True. An integer $n$ is even provided that $n=2k$ for some $k\\in\\mathbb Z$. Since $0=2\\cdot 0$ and $0\\in\\mathbb Z$, zero is even.",
+  "check": [
+   "You used the definition of even, not a pattern such as “it sits between two odd numbers.”"
+  ]
+ },
+ "2.1": {
+  "nudge": "A function gives exactly one output for each input. Look at the vertical line through the center of the ellipse.",
+  "solution": "A function from $\\mathbb R$ to $\\mathbb R$ must assign exactly one real number to each real number. This rule fails in two ways.\n\nSome inputs get two outputs. Take $x=-\\ln 2$. The equation becomes $\\pi^2(y-23/57)^2=2\\pi^2$, so $(y-23/57)^2=2$ and $y=23/57+\\sqrt2$ or $y=23/57-\\sqrt2$. The rule assigns two different values to $-\\ln2$.\n\nSome inputs get no output. Take $x=10$. Then $2(10+\\ln2)^2>200$, while $2\\pi^2<20$. Since $\\pi^2(y-23/57)^2\\ge0$, no real $y$ satisfies the equation.\n\nEither problem alone shows that the rule does not define a function from $\\mathbb R$ to $\\mathbb R$.",
+  "check": [
+   "You gave a specific $x$ and showed what goes wrong there.",
+   "You connected it to the definition: exactly one output for every input."
+  ]
+ },
+ "2.2a": {
+  "nudge": "There is one input and one possible output. How many choices do you have?",
+  "solution": "There is exactly 1 function. The single element of $S$ must be sent to the single element of $T$, so there is only one choice.",
+  "check": [
+   "You answered 1 and said why."
+  ]
+ },
+ "2.2b": {
+  "nudge": "Choose an output for the first element of $S$, then for the second. Are the choices independent?",
+  "solution": "There are 9 functions. A function is determined by where it sends each of the 2 elements of $S$. There are 3 choices for the first element and, independently, 3 choices for the second, for a total of $3\\cdot 3=9$.",
+  "check": [
+   "You answered $3^2=9$, not $2^3=8$.",
+   "You allowed both elements to go to the same place."
+  ]
+ },
+ "2.2c": {
+  "nudge": "Repeat the counting from part (b): there are $m$ choices for each of the $n$ elements.",
+  "solution": "There are $m^n$ functions. Write $S=\\{s_1,\\dots,s_n\\}$. A function $f:S\\to T$ is determined by the values $f(s_1),\\dots,f(s_n)$. Each value can be any of the $m$ elements of $T$, and the choices are independent. So the number of functions is\n$$\\underbrace{m\\cdot m\\cdots m}_{n\\text{ factors}}=m^n.$$",
+  "check": [
+   "The base is $|T|$ and the exponent is $|S|$.",
+   "You explained why the choices multiply."
+  ]
+ },
+ "2.3": {
+  "nudge": "Draw $y=x+1$ only for $x\\ge0$ and $y=-x^2-2$ only for $x<0$. Which piece owns the point at $x=0$?",
+  "solution": "For $x\\ge0$, draw the ray of the line $y=x+1$. It starts at $(0,1)$ with a filled dot, since $f(0)=1$, and rises with slope 1 through $(1,2)$ and $(2,3)$.\n\nFor $x<0$, draw the left half of the downward parabola $y=-x^2-2$. It passes through $(-1,-3)$ and $(-2,-6)$ and approaches $(0,-2)$. Put an open dot at $(0,-2)$, since this piece does not include $x=0$.\n\nThe graph jumps at $x=0$, and every vertical line meets it exactly once.",
+  "check": [
+   "There is a filled dot at $(0,1)$ and an open dot at $(0,-2)$.",
+   "The parabola opens downward and appears only on the left."
+  ]
+ },
+ "2.4a": {
+  "nudge": "The two rules overlap at one input. Do they agree there?",
+  "solution": "This is not a function. The input $x=0$ satisfies both $x\\ge0$ and $x\\le0$. The first rule gives $0^2+1=1$ and the second gives $0-1=-1$. Since $1\\ne-1$, the input 0 is assigned two different outputs.",
+  "check": [
+   "You found the overlap at $x=0$ and computed both values."
+  ]
+ },
+ "2.4b": {
+  "nudge": "Compute both rules at the overlap point $x=1$.",
+  "solution": "This is a function. Every real number satisfies $x\\ge1$ or $x\\le1$, so every input gets an output. The only input covered by both rules is $x=1$, where the first gives $1+1-4=-2$ and the second gives $1-3=-2$. They agree, so every real number gets exactly one real output.",
+  "check": [
+   "You checked that the rules agree at $x=1$.",
+   "You noted that every real number is covered."
+  ]
+ },
+ "2.4c": {
+  "nudge": "Can a real number be both rational and irrational? Can it be neither?",
+  "solution": "This is a function. Every real number is either rational or irrational, and never both. So exactly one rule applies to each $x$, and it gives a single real number, 0 or 1.",
+  "check": [
+   "You said that every input is covered and that no input is covered twice."
+  ]
+ },
+ "2.4d": {
+  "nudge": "The outputs must lie in the codomain $\\mathbb Q$. Try $x=2$.",
+  "solution": "This is not a function from $\\mathbb N$ to $\\mathbb Q$. For $x=2$ the rule gives $\\sqrt2$, which is not rational, so it is not in the codomain $\\mathbb Q$.",
+  "check": [
+   "You gave a specific input whose output is outside $\\mathbb Q$."
+  ]
+ },
+ "2.5a": {
+  "nudge": "For a fixed $a\\in A$, how many values does $f(a)g(a)$ have, and what kind of number is it?",
+  "solution": "Yes. For each $a\\in A$, the numbers $f(a)$ and $g(a)$ are uniquely determined real numbers, so their product is a uniquely determined real number. The domain is $A$ and the codomain is $\\mathbb R$.",
+  "check": [
+   "You stated the domain $A$ and the codomain $\\mathbb R$."
+  ]
+ },
+ "2.5b": {
+  "nudge": "Use the same reasoning as in part (a), with a sum.",
+  "solution": "Yes, this is also a function with domain $A$ and codomain $\\mathbb R$. For each $a\\in A$, the sum $f(a)+g(a)$ of two uniquely determined real numbers is a uniquely determined real number.",
+  "check": [
+   "You justified it for each $a\\in A$ and gave the domain and codomain."
+  ]
+ },
+ "2.5c": {
+  "nudge": "Which arithmetic operation is not always allowed with real numbers?",
+  "solution": "Not in general. If there is some $a\\in A$ with $g(a)=0$, then $f(a)/g(a)$ is undefined, and the rule gives no output for that $a$.\n\nIf $g(a)\\ne0$ for all $a\\in A$, then it does define a function from $A$ to $\\mathbb R$. In general it defines a function on the smaller domain $\\{a\\in A\\mid g(a)\\ne0\\}$.",
+  "check": [
+   "You named division by zero as the problem.",
+   "You said when it does work."
+  ]
+ },
+ "2.6a": {
+  "nudge": "Replace every $x$ in $f(x)$ by $2x+3$, then expand.",
+  "solution": "$$(f\\circ g)(x)=f(2x+3)=(2x+3)^2+5(2x+3)+1$$\n$$=4x^2+12x+9+10x+15+1=4x^2+22x+25.$$",
+  "check": [
+   "You put $g(x)$ into $f$, not the other way around.",
+   "Your answer is $4x^2+22x+25$."
+  ]
+ },
+ "2.6b": {
+  "nudge": "The function $g$ sends everything to 3. What does $f$ do to 3?",
+  "solution": "For every $x\\in\\mathbb R$, $(f\\circ g)(x)=f(g(x))=f(3)=3+5=8$. So $f\\circ g$ is the constant function 8.",
+  "check": [
+   "You found a constant function, not $x+5$."
+  ]
+ },
+ "2.6c": {
+  "nudge": "Simplify $\\sqrt{|x^2|}$. Is it $x$ for every real $x$?",
+  "solution": "Since $x^2\\ge0$, we have $|x^2|=x^2$. So\n$$(f\\circ g)(x)=\\sqrt{|x^2|}=\\sqrt{x^2}=|x|=\\begin{cases}x&\\text{if }x\\ge0;\\\\-x&\\text{if }x<0.\\end{cases}$$",
+  "check": [
+   "Your answer is $|x|$, not $x$."
+  ]
+ },
+ "2.6d": {
+  "nudge": "There are only two possible values of $g(x)$. Square both.",
+  "solution": "If $x\\in\\mathbb Q$, then $(f\\circ g)(x)=f(-1)=(-1)^2=1$. If $x\\in\\mathbb R\\setminus\\mathbb Q$, then $(f\\circ g)(x)=f(1)=1^2=1$. Every real number falls in one of these cases, so $f\\circ g$ is the constant function 1.",
+  "check": [
+   "You handled both cases and simplified to one rule."
+  ]
+ },
+ "2.7a": {
+  "nudge": "The domains and codomains already match. Fix $x\\in X$ and compute each composition at $x$.",
+  "solution": "All of these functions have domain and codomain $X$, so we only need to show that they agree at each point. Fix $x\\in X$, so $x\\ne0$ and $x\\ne1$.\n\n$$(g_1\\circ g_1)(x)=\\frac1{1/x}=x,$$\n$$(g_2\\circ g_2)(x)=1-(1-x)=x,$$\n$$(g_3\\circ g_3)(x)=\\frac{\\frac{x}{x-1}}{\\frac{x}{x-1}-1}=\\frac{\\frac{x}{x-1}}{\\frac{1}{x-1}}=x.$$\n\nThe denominators are not zero because $x\\ne0$ and $x\\ne1$. Each result equals $\\mathrm{Id}_X(x)$. Since $x\\in X$ was arbitrary, $g_1\\circ g_1=g_2\\circ g_2=g_3\\circ g_3=\\mathrm{Id}_X$.",
+  "check": [
+   "You fixed an arbitrary $x\\in X$.",
+   "You mentioned that the domains and codomains agree.",
+   "You computed all three compositions."
+  ]
+ },
+ "2.7b": {
+  "nudge": "Simplify $1-f_2(x)$ first, then take the reciprocal.",
+  "solution": "All the functions have domain and codomain $X$. Fix $x\\in X$. Then\n$$(f_1\\circ f_2)(x)=\\frac{1}{1-\\left(1-\\frac1x\\right)}=\\frac{1}{1/x}=x,$$\n$$(f_2\\circ f_1)(x)=1-\\frac{1}{1/(1-x)}=1-(1-x)=x.$$\n\nBoth equal $\\mathrm{Id}_X(x)$. Since $x\\in X$ was arbitrary, $f_1\\circ f_2=f_2\\circ f_1=\\mathrm{Id}_X$.",
+  "check": [
+   "You computed both orders of composition.",
+   "You fixed an arbitrary $x\\in X$."
+  ]
+ },
+ "2.7c": {
+  "nudge": "For $f_1\\ne f_2$, you only need one input where the values differ. Try $x=2$.",
+  "solution": "All the functions have domain and codomain $X$. Fix $x\\in X$. Then\n$$(g_1\\circ g_2)(x)=g_1(1-x)=\\frac{1}{1-x}=f_1(x),$$\n$$(g_2\\circ g_1)(x)=g_2\\left(\\frac1x\\right)=1-\\frac1x=f_2(x).$$\nSince $x$ was arbitrary, $g_1\\circ g_2=f_1$ and $g_2\\circ g_1=f_2$.\n\nTo see that $f_1\\ne f_2$, note that $2\\in X$, $f_1(2)=\\frac1{1-2}=-1$ and $f_2(2)=1-\\frac12=\\frac12$. Since $f_1(2)\\ne f_2(2)$, the functions are different.",
+  "check": [
+   "You showed $f_1\\ne f_2$ with one specific input.",
+   "You applied the inside function first."
+  ]
+ },
+ "2.8": {
+  "nudge": "Write out what it means to be in $\\mathbb R\\setminus(-\\infty,0)$. For a real number, what is the opposite of $x<0$?",
+  "solution": "In set-builder notation, $[0,\\infty)=\\{x\\in\\mathbb R\\mid x\\ge0\\}$. Also $(-\\infty,0)=\\{x\\in\\mathbb R\\mid x<0\\}$.\n\n$[0,\\infty)\\subseteq\\mathbb R\\setminus(-\\infty,0)$: Let $x\\in[0,\\infty)$. Then $x\\in\\mathbb R$ and $x\\ge0$. So $x<0$ is false, which means $x\\notin(-\\infty,0)$. Hence $x\\in\\mathbb R\\setminus(-\\infty,0)$.\n\n$\\mathbb R\\setminus(-\\infty,0)\\subseteq[0,\\infty)$: Let $x\\in\\mathbb R\\setminus(-\\infty,0)$. Then $x\\in\\mathbb R$ and $x<0$ is false. Therefore $x\\ge0$, so $x\\in[0,\\infty)$.\n\nTherefore the two sets are equal.",
+  "check": [
+   "You gave the set-builder form and proved both containments.",
+   "You included 0 in the set."
+  ]
+ },
+ "3.1a": {
+  "nudge": "Read $\\exists$ as “there is.” Then say it without the letter $n$.",
+  "solution": "There is a natural number whose square is 9.",
+  "check": [
+   "You said “natural number” and avoided the symbol $\\exists$."
+  ]
+ },
+ "3.1b": {
+  "nudge": "Say what kind of number exists and what it is less than.",
+  "solution": "There is an integer that is less than $-\\sqrt2$.",
+  "check": [
+   "You said “integer.”"
+  ]
+ },
+ "3.1c": {
+  "nudge": "One sentence can cover both variables: a multiple of 3 plus a multiple of 5.",
+  "solution": "There are natural numbers $\\ell$ and $m$ for which three times $\\ell$ plus five times $m$ equals 13. Said another way, 13 is the sum of a positive multiple of 3 and a positive multiple of 5.",
+  "check": [
+   "You said that both numbers are natural numbers."
+  ]
+ },
+ "3.1d": {
+  "nudge": "Which three numbers may $j$ be?",
+  "solution": "At least one of the numbers 3, 4 and 7 has a cube that is divisible by 8.",
+  "check": [
+   "Your sentence says “at least one,” not “all.”"
+  ]
+ },
+ "3.2a": {
+  "nudge": "Try small values of $m$ and see whether $13-5m$ is a positive multiple of 3.",
+  "solution": "True. Take $\\ell=1$ and $m=2$, which are natural numbers. Then $3\\cdot1+5\\cdot2=3+10=13$.",
+  "check": [
+   "You gave specific values and checked them."
+  ]
+ },
+ "3.2b": {
+  "nudge": "Which real number squares to 0?",
+  "solution": "True. Take $x=0$, which is a real number. Then $x^2=0^2=0$.",
+  "check": [
+   "You gave the example and checked it."
+  ]
+ },
+ "3.2c": {
+  "nudge": "Any composite number works.",
+  "solution": "True. Take $k=4$. Then $k\\in\\mathbb N$ and $k>1$. The positive factors of 4 are 1, 2 and 4, so 4 has three positive factors, not exactly two, and is not prime.",
+  "check": [
+   "You explained why your number is not prime."
+  ]
+ },
+ "3.2d": {
+  "nudge": "Factor the quadratic.",
+  "solution": "True. Take $\\ell=2$, which is a natural number. Then $2^2-5\\cdot2+6=4-10+6=0$. (The value $\\ell=3$ also works.)",
+  "check": [
+   "You checked your value in the equation."
+  ]
+ },
+ "3.2e": {
+  "nudge": "Which real numbers solve $q^2=2$? Are they rational?",
+  "solution": "False. If $q$ is a real number with $q^2-2=0$, then $q=\\sqrt2$ or $q=-\\sqrt2$. The number $\\sqrt2$ is irrational, and so is $-\\sqrt2$, because the negative of a rational number is rational. So no rational number satisfies the equation.",
+  "check": [
+   "You ruled out both square roots of 2, not only the positive one."
+  ]
+ },
+ "3.3": {
+  "nudge": "A root of $p$ is a number $x$ with $p(x)=0$. Say that one exists.",
+  "solution": "$$\\exists x\\in\\mathbb R\\text{ such that }x^2-2x-3=0.$$",
+  "check": [
+   "You said where $x$ lives, namely $\\mathbb R$.",
+   "You wrote an equation, not just the polynomial."
+  ]
+ },
+ "3.4": {
+  "nudge": "Divide $3^2+4^2=5^2$ by $5^2$.",
+  "solution": "We give an example. Let $x=\\frac35$ and $y=\\frac45$. Both are rational, and\n$$x^2+y^2=\\frac{9}{25}+\\frac{16}{25}=\\frac{25}{25}=1.$$\nNeither $x$ nor $y$ is 0, so $(x,y)$ is none of $(0,\\pm1)$ and $(\\pm1,0)$. Therefore a non-trivial rational solution exists.",
+  "check": [
+   "You checked the equation.",
+   "You said that the solution is rational and that it is not trivial."
+  ]
+ },
+ "3.5": {
+  "nudge": "The function is zero when every element goes to 0. What must happen for that to fail?",
+  "solution": "The function $\\ell$ is nonzero provided that\n$$\\exists a\\in A\\text{ such that }\\ell(a)\\ne0.$$",
+  "check": [
+   "You wrote $\\exists$, not $\\forall$: a nonzero function may still take the value 0 at some points."
+  ]
+ },
+ "3.6": {
+  "nudge": "Find a root by factoring, then substitute it.",
+  "solution": "We must show there is $x\\in\\mathbb R$ with $x^2-2x-3=0$. Let $x=3$, which is a real number. Then\n$$x^2-2x-3=9-6-3=0.$$\nSo $x^2-2x-3$ has a real root. (The value $x=-1$ also works.)",
+  "check": [
+   "You gave one specific real number and checked it. Showing how you found it is optional."
+  ]
+ },
+ "3.7": {
+  "nudge": "Which functions have a derivative that is a constant multiple of themselves?",
+  "solution": "Let $f:\\mathbb R\\to\\mathbb R$ be given by $f(x)=e^{cx}$. It is differentiable, and by the chain rule $f'(x)=ce^{cx}$. So for all $x\\in\\mathbb R$,\n$$f'(x)-cf(x)=ce^{cx}-ce^{cx}=0.$$\nThe function is nonzero because $f(0)=e^0=1\\ne0$.\n\nIt also works when $c=0$. Then $f(x)=e^0=1$ for all $x$, so $f'=0$ and $f'-0\\cdot f=0$, and $f$ is still nonzero.\n\nFor $c=-\\ln 2$ we get $f(x)=e^{-x\\ln2}=2^{-x}$. The graph is a decreasing exponential that is always above the $x$-axis. It passes through $(-1,2)$, $(0,1)$ and $(1,\\frac12)$, and it approaches 0 as $x\\to\\infty$.",
+  "check": [
+   "You checked the equation for all $x$.",
+   "You showed that $f$ is nonzero.",
+   "You answered the question about $c=0$ and described the graph of $2^{-x}$."
+  ]
+ },
+ "3.8a": {
+  "nudge": "What is $36\\cdot1+35\\cdot(-1)$? Scale that up.",
+  "solution": "Let $x=11$ and $y=-11$, which are integers. Then\n$$36\\cdot11+35\\cdot(-11)=11(36-35)=11.$$\nSo the equation has a solution.",
+  "check": [
+   "Your values are integers and you checked them."
+  ]
+ },
+ "3.8b": {
+  "nudge": "How small can $x^2+y^2+1$ be when $x$ and $y$ are integers?",
+  "solution": "Let $x,y\\in\\mathbb Z$ be arbitrary. Since squares of integers are not negative, $x^2\\ge0$ and $y^2\\ge0$. So\n$$x^2+y^2+1\\ge1>0.$$\nIn particular $x^2+y^2+1\\ne0$. Since $x$ and $y$ were arbitrary, the equation has no integer solution.",
+  "check": [
+   "You fixed arbitrary integers. Testing some values does not prove that no solution exists."
+  ]
+ },
+ "3.8c": {
+  "nudge": "If $x^2-2y^2=1$, then $x/y$ is close to $\\sqrt2$. The book hint suggests a fraction.",
+  "solution": "Let $x=17$ and $y=12$, which are integers. Then\n$$17^2-2\\cdot12^2=289-288=1.$$\nSince $y=12\\ne0$, this solution is not trivial. Since $x=17\\ne\\pm3$, it is different from $x=\\pm3$, $y=\\pm2$. So such a solution exists.",
+  "check": [
+   "You checked the equation.",
+   "You said why the solution is new and not trivial."
+  ]
+ },
+ "3.9": {
+  "nudge": "Fix an element of $A$, call it $t(1,0,-1)$, and use the $r$ and $s$ from the book hint.",
+  "solution": "Let $a\\in A$ be arbitrary. Then $a=t(1,0,-1)=(t,0,-t)$ for some $t\\in\\mathbb R$. Let $r=-2t$ and $s=t$, which are real numbers. Then\n$$r(1,1,1)+s(3,2,1)=(-2t+3t,\\ -2t+2t,\\ -2t+t)=(t,0,-t)=a.$$\nSo $a\\in B$. Since $a\\in A$ was arbitrary, $A\\subset B$.",
+  "check": [
+   "You fixed an arbitrary element of $A$.",
+   "You checked all three coordinates."
+  ]
+ },
+ "3.10": {
+  "nudge": "You need three elements of $H$. What else must you say about them?",
+  "solution": "The set $H$ has at least three elements provided that\n$$\\exists a,b,c\\in H\\text{ such that }a\\ne b,\\ a\\ne c\\text{ and }b\\ne c.$$",
+  "check": [
+   "You required all three pairs to be different. Without this, $a$, $b$ and $c$ could be the same element."
+  ]
+ },
+ "3.11": {
+  "nudge": "Look at sums of two of the cubes $1, 8, 27, 64, 125, 216, 343, 512, 729, 1000, 1331, 1728$.",
+  "solution": "The number 1729 works:\n$$1^3+12^3=1+1728=1729\\qquad\\text{and}\\qquad 9^3+10^3=729+1000=1729.$$\nThe numbers 1, 12, 9 and 10 are positive integers, and the pairs $\\{1,12\\}$ and $\\{9,10\\}$ are different. So these are two different ways, even ignoring order.",
+  "check": [
+   "You checked both sums.",
+   "You noted that the two ways differ by more than order."
+  ]
+ },
+ "4.1a": {
+  "nudge": "Read $\\forall$ as “every.” Say it without the letter $n$.",
+  "solution": "The square of every even integer is divisible by 4.",
+  "check": [
+   "Your sentence is about all even integers."
+  ]
+ },
+ "4.1b": {
+  "nudge": "“At least 0” has a short name.",
+  "solution": "The square of every integer is nonnegative.",
+  "check": [
+   "You said “nonnegative” or “at least zero,” not “positive.”"
+  ]
+ },
+ "4.1c": {
+  "nudge": "What does $|x|>1$ say in words?",
+  "solution": "Every real number whose absolute value is greater than 1 is smaller than its own square.",
+  "check": [
+   "You kept the condition on the absolute value."
+  ]
+ },
+ "4.1d": {
+  "nudge": "Integers with $a^2+b^2=c^2$ can be described as the sides of a right triangle, but zero and negative values are allowed too.",
+  "solution": "Whenever the sum of the squares of two integers is the square of an integer, at least one of the two integers is even.",
+  "check": [
+   "You said “at least one,” since “or” allows both to be even."
+  ]
+ },
+ "4.2": {
+  "nudge": "Name the set the variable comes from, then say what is true for all of its members.",
+  "solution": "$$\\forall\\text{ primes }p,\\ p+7\\text{ is composite.}$$",
+  "check": [
+   "The word “any” became $\\forall$."
+  ]
+ },
+ "4.3a": {
+  "nudge": "Double a few primes and add 1. Do you always get a prime?",
+  "solution": "False. The number 7 is prime, but $2\\cdot7+1=15=3\\cdot5$ is not prime. So 7 is a prime that is not a Sophie Germain prime.",
+  "check": [
+   "You gave a specific prime and showed why it fails."
+  ]
+ },
+ "4.3b": {
+  "nudge": "What can you say about the product of an integer with itself?",
+  "solution": "True. Let $n\\in\\mathbb Z$. If $n\\ge0$, then $n^2=n\\cdot n$ is a product of two nonnegative numbers. If $n<0$, then $n^2=(-n)(-n)$ is a product of two positive numbers. In both cases $n^2\\ge0$.",
+  "check": [
+   "Your reason covers negative integers."
+  ]
+ },
+ "4.3c": {
+  "nudge": "Think of the number sets you use every day.",
+  "solution": "False. The set $\\mathbb N$ of natural numbers is a set with infinitely many elements.",
+  "check": [
+   "You named a specific infinite set."
+  ]
+ },
+ "4.3d": {
+  "nudge": "“$m$ divides $n$” means $km=n$ for some integer $k$. No division is needed.",
+  "solution": "True. Let $m\\in\\mathbb Z$ be arbitrary. Then $0\\cdot m=0$ and $0\\in\\mathbb Z$, so $m$ divides 0. This includes $m=0$.",
+  "check": [
+   "You used the definition of “divides” instead of dividing by $m$."
+  ]
+ },
+ "4.3e": {
+  "nudge": "Look at negative numbers.",
+  "solution": "False. The real number $-1$ has no real square root, because $y^2\\ge0>-1$ for every $y\\in\\mathbb R$.",
+  "check": [
+   "You gave a specific number and a reason."
+  ]
+ },
+ "4.3f": {
+  "nudge": "Is $\\frac ab$ always defined?",
+  "solution": "False. If $b=0$, then $\\frac ab$ is not defined, so it is not in $\\mathbb Q$. For example, take $a=1$ and $b=0$. (The statement is true if we also require $b\\ne0$.)",
+  "check": [
+   "You spotted $b=0$."
+  ]
+ },
+ "4.4": {
+  "nudge": "The only even prime is 2. If $p$ is odd, is $p+7$ even or odd?",
+  "solution": "Fix a prime number $p$. We consider two cases.\n\nCase 1: $p$ is even. The only even prime is 2, so $p=2$ and $p+7=9=3\\cdot3$, which is composite.\n\nCase 2: $p$ is odd. Then $p=2k+1$ for some $k\\in\\mathbb Z$, so $p+7=2k+8=2(k+4)$. Since $p\\ge3$, we have $p+7\\ge10$, so $k+4\\ge5$. Thus $p+7$ is a product of two integers that are both greater than 1, and it is composite.\n\nIn both cases $p+7$ is composite. Since $p$ was an arbitrary prime, the claim holds for all primes.",
+  "check": [
+   "You began by fixing a prime $p$.",
+   "You treated $p=2$ separately.",
+   "You said why an even number bigger than 2 is composite."
+  ]
+ },
+ "4.5": {
+  "nudge": "Move everything to one side. Does $x^2-2xy+y^2$ look familiar?",
+  "solution": "Fix $x,y\\in\\mathbb R$. The square of a real number is nonnegative, so\n$$0\\le(x-y)^2=x^2-2xy+y^2.$$\nAdding $2xy$ to both sides gives $x^2+y^2\\ge2xy$. Since $x$ and $y$ were arbitrary, this holds for all real $x$ and $y$.",
+  "check": [
+   "Your proof starts from something known, $(x-y)^2\\ge0$, and ends with the claim. It does not start by assuming the claim.",
+   "You fixed $x$ and $y$."
+  ]
+ },
+ "4.6": {
+  "nudge": "Say what $A$ ranges over, then what is true of $A^2$.",
+  "solution": "$$\\forall\\text{ upper triangular }2\\times2\\text{ matrices }A,\\ A^2\\text{ is upper triangular.}$$\n\nWith entries written out: $\\forall a,b,d\\in\\mathbb R$, the matrix $\\begin{bmatrix}a&b\\\\0&d\\end{bmatrix}^2$ is upper triangular.",
+  "check": [
+   "Your quantifier covers all upper triangular $2\\times2$ matrices."
+  ]
+ },
+ "4.7": {
+  "nudge": "Write a general upper triangular matrix with letters and multiply it by itself. Which entry matters?",
+  "solution": "Fix an upper triangular $2\\times2$ matrix $A$. Then $A=\\begin{bmatrix}a&b\\\\0&d\\end{bmatrix}$ for some $a,b,d\\in\\mathbb R$. We compute\n$$A^2=\\begin{bmatrix}a&b\\\\0&d\\end{bmatrix}\\begin{bmatrix}a&b\\\\0&d\\end{bmatrix}=\\begin{bmatrix}a^2&ab+bd\\\\0&d^2\\end{bmatrix}.$$\nThe lower-left entry is $0\\cdot a+d\\cdot0=0$, so $A^2$ is upper triangular. Since $A$ was arbitrary, the claim holds for all such matrices.",
+  "check": [
+   "You used letters, not a numerical example.",
+   "You pointed out that the lower-left entry is 0."
+  ]
+ },
+ "4.8a": {
+  "nudge": "How many days does June have? How could a statement about all such people be false?",
+  "solution": "True. June has only 30 days, so nobody was born on June 31. The statement could only be false if there were a person born on June 31 who cannot leap tall buildings, and there is no such person. The statement is vacuously true.",
+  "check": [
+   "You explained that no counterexample can exist."
+  ]
+ },
+ "4.8b": {
+  "nudge": "Are there any negative natural numbers?",
+  "solution": "True. No natural number is negative, so there is no negative natural number that could fail to be irrational. The statement is vacuously true.",
+  "check": [
+   "You said that the set in question is empty."
+  ]
+ },
+ "4.8c": {
+  "nudge": "Does $x^2+1=0$ have a real solution?",
+  "solution": "True. For every $x\\in\\mathbb R$, $x^2+1\\ge1>0$, so the equation has no real solution. There is no solution that fails to be blue, so the statement is vacuously true.",
+  "check": [
+   "You showed that there are no real solutions."
+  ]
+ },
+ "4.8d": {
+  "nudge": "This is the negation of part (c).",
+  "solution": "False. The statement claims that some real solution of $x^2+1=0$ is not blue. That requires a real solution to exist, and none does. Equivalently, it is the negation of the true statement in part (c).",
+  "check": [
+   "You recognized “not every” as an existence claim."
+  ]
+ },
+ "4.9": {
+  "nudge": "Suppose $\\sqrt2=\\frac ab$ in lowest terms, square both sides, and look at whether $a$ and $b$ are even.",
+  "solution": "False. We show that $\\sqrt2$ is irrational by contradiction.\n\nSuppose $\\sqrt2$ is rational. Then $\\sqrt2=\\frac ab$ with $a,b\\in\\mathbb N$ and the fraction in lowest terms. Squaring gives $a^2=2b^2$, so $a^2$ is even. The square of an odd number is odd, so $a$ must be even. Write $a=2k$ with $k\\in\\mathbb N$. Then $4k^2=2b^2$, so $b^2=2k^2$ is even, and therefore $b$ is even too.\n\nNow 2 divides both $a$ and $b$, which contradicts that $\\frac ab$ is in lowest terms. Hence $\\sqrt2$ is not rational.",
+  "check": [
+   "You assumed lowest terms at the start and used it at the end.",
+   "You justified why $a^2$ even gives $a$ even."
+  ]
+ },
+ "4.10": {
+  "nudge": "Fix $a\\in A$ and evaluate both functions at $a$ using $(g\\circ f)(a)=g(f(a))$.",
+  "solution": "Both functions have domain $A$ and codomain $D$, so it remains to show that they agree at each element of $A$. Fix $a\\in A$. Then\n$$\\bigl(h\\circ(g\\circ f)\\bigr)(a)=h\\bigl((g\\circ f)(a)\\bigr)=h\\bigl(g(f(a))\\bigr),$$\n$$\\bigl((h\\circ g)\\circ f\\bigr)(a)=(h\\circ g)(f(a))=h\\bigl(g(f(a))\\bigr).$$\nThe two values are equal. Since $a\\in A$ was arbitrary, $h\\circ(g\\circ f)=(h\\circ g)\\circ f$.",
+  "check": [
+   "You fixed $a\\in A$ and expanded one composition at a time.",
+   "You mentioned that the domains and codomains match."
+  ]
+ },
+ "4.11": {
+  "nudge": "Prove two containments. If $6m=15n$, divide by 3 and look at whether $n$ is even.",
+  "solution": "$C\\subseteq A\\cap B$: Let $x\\in C$. Then $x=30\\ell$ for some $\\ell\\in\\mathbb Z$. Since $x=6(5\\ell)$ and $x=15(2\\ell)$ with $5\\ell,2\\ell\\in\\mathbb Z$, we have $x\\in A$ and $x\\in B$. So $x\\in A\\cap B$.\n\n$A\\cap B\\subseteq C$: Let $x\\in A\\cap B$. Then $x=6m$ and $x=15n$ for some $m,n\\in\\mathbb Z$. So $x$ is a multiple of both 6 and 15, and by the fact in the book hint it is a multiple of their least common multiple, 30. Thus $x=30\\ell$ for some $\\ell\\in\\mathbb Z$, and $x\\in C$.\n\n(The second part can also be done by hand. From $6m=15n$ we get $2m=5n$, so $5n$ is even. A product of two odd numbers is odd, so $n$ is even. Write $n=2\\ell$; then $x=15n=30\\ell$.)\n\nTherefore $A\\cap B=C$.",
+  "check": [
+   "You proved both containments.",
+   "You used different letters $m$ and $n$ for the two multiples."
+  ]
+ },
+ "5.1a": {
+  "nudge": "Keep the order: first a positive number is given, then a natural number is found for it.",
+  "solution": "For every positive real number, there is a natural number whose reciprocal is smaller than it.",
+  "check": [
+   "You kept the order: the natural number may depend on the real number."
+  ]
+ },
+ "5.1b": {
+  "nudge": "The symbols say that something lies between $p$ and $q$. What kind of number is it?",
+  "solution": "Between any two different rational numbers there is an irrational number.",
+  "check": [
+   "You said “irrational.”"
+  ]
+ },
+ "5.1c": {
+  "nudge": "Translate exactly what is written. It does not have to be true.",
+  "solution": "For every real number, there is a natural number that is smaller than its absolute value.\n\n(This statement is false. For $x=0$ it would need a natural number less than 0.)",
+  "check": [
+   "The natural number is smaller than $|x|$, not larger."
+  ]
+ },
+ "5.1d": {
+  "nudge": "One number works for all $m$. What is such a number called?",
+  "solution": "There is a natural number that is less than or equal to every natural number. In other words, there is a smallest natural number.",
+  "check": [
+   "You said that one number works for all the others."
+  ]
+ },
+ "5.1e": {
+  "nudge": "Solving $m+\\ell=n$ gives a difference of natural numbers.",
+  "solution": "For any two natural numbers, there is an integer that you can add to the first to get the second.",
+  "check": [
+   "You said that the number added is an integer."
+  ]
+ },
+ "5.1f": {
+  "nudge": "Compare with part (b).",
+  "solution": "Between any two different real numbers there is a rational number.",
+  "check": [
+   "You said “rational,” and that the two given numbers are real."
+  ]
+ },
+ "5.1g": {
+  "nudge": "Is there a smallest positive rational number?",
+  "solution": "For every positive rational number, there is a smaller positive rational number. In other words, there is no smallest positive rational number.",
+  "check": [
+   "The new number is both positive and smaller."
+  ]
+ },
+ "5.2": {
+  "nudge": "“$y$ is a square root of $x$” means $y^2=x$. You need two quantifiers.",
+  "solution": "$$\\forall x\\in\\mathbb R_{>0}\\ \\exists y\\in\\mathbb R\\text{ such that }y^2=x.$$",
+  "check": [
+   "$\\forall$ comes first, then $\\exists$.",
+   "You wrote an equation for “square root.”"
+  ]
+ },
+ "5.3": {
+  "nudge": "Give the period a name, say $p$. What must $p$ satisfy, and for which $x$?",
+  "solution": "The function $f$ is periodic provided that\n$$\\exists p\\in\\mathbb R_{>0}\\text{ such that }\\forall x\\in\\mathbb R,\\ f(x+p)=f(x).$$",
+  "check": [
+   "$\\exists p$ comes before $\\forall x$: one period works for all $x$.",
+   "You required $p\\ne0$ (or $p>0$). With $p=0$ every function would qualify."
+  ]
+ },
+ "5.4": {
+  "nudge": "Solve for $y$, and notice when you would be dividing by zero. Treat that value of $x$ separately.",
+  "solution": "Fix $x\\in\\mathbb R$. We consider two cases.\n\nCase 1: $x\\ne0$. Let $y=-\\frac1x$, which is a real number because $x\\ne0$. Then\n$$x^2y+2x=x^2\\left(-\\frac1x\\right)+2x=-x+2x=x.$$\n\nCase 2: $x=0$. Let $y=0$. Then $x^2y+2x=0+0=0=x$.\n\nIn both cases there is a $y\\in\\mathbb R$ with $x^2y+2x=x$. Since $x$ was arbitrary, the statement is proved.",
+  "check": [
+   "You handled $x=0$ separately.",
+   "You checked your $y$ in the equation."
+  ]
+ },
+ "5.5": {
+  "nudge": "Which integer divides everything?",
+  "solution": "Let $n=1$, which is an integer. Fix an arbitrary $m\\in\\mathbb Z$. Then $m\\cdot1=m$ and $m\\in\\mathbb Z$, so 1 divides $m$. Since $m$ was arbitrary, $n=1$ divides every integer.",
+  "check": [
+   "You chose $n$ before fixing $m$.",
+   "You used the definition of “divides.”"
+  ]
+ },
+ "5.6": {
+  "nudge": "Given $p>0$, what do you get when you cut it in half?",
+  "solution": "Fix $p\\in\\mathbb Q_{>0}$. Let $q=\\frac p2$. Since $p$ is rational, so is $q$. Since $p>0$, we have $q=\\frac p2>0$, and $q=\\frac p2<\\frac p2+\\frac p2=p$. So $q\\in\\mathbb Q$ and $0<q<p$. Since $p$ was arbitrary, the statement holds.",
+  "check": [
+   "You showed three things: $q$ is rational, $q>0$ and $q<p$."
+  ]
+ },
+ "5.7": {
+  "nudge": "Rewrite $|q-y|<\\varepsilon$ as $y-\\varepsilon<q<y+\\varepsilon$. What does density of $\\mathbb Q$ give you?",
+  "solution": "Fix $y\\in\\mathbb R$ and $\\varepsilon\\in\\mathbb R_{>0}$. Since $\\varepsilon>0$, the real numbers $y-\\varepsilon$ and $y+\\varepsilon$ satisfy $y-\\varepsilon<y+\\varepsilon$. Because $\\mathbb Q$ is dense in $\\mathbb R$, there is a $q\\in\\mathbb Q$ with\n$$y-\\varepsilon<q<y+\\varepsilon.$$\nSubtracting $y$ gives $-\\varepsilon<q-y<\\varepsilon$, which means $|q-y|<\\varepsilon$. Since $y$ and $\\varepsilon$ were arbitrary, the statement is proved.",
+  "check": [
+   "You fixed both $y$ and $\\varepsilon$ before choosing $q$.",
+   "You named the density of $\\mathbb Q$ where you used it."
+  ]
+ },
+ "5.8": {
+  "nudge": "Try the vector you get by rotating $\\vec v$ by a quarter turn.",
+  "solution": "Fix a nonzero vector $\\vec v=(p,q)\\in\\mathbb R^2$. Let $\\vec w=(-q,p)$. We show that $\\vec v$ and $\\vec w$ are linearly independent.\n\nSuppose $a,b\\in\\mathbb R$ and $a\\vec v+b\\vec w=\\vec0$. Then\n$$ap-bq=0\\qquad\\text{and}\\qquad aq+bp=0.$$\nMultiply the first equation by $p$ and the second by $q$, and add them. The terms with $b$ cancel, leaving $a(p^2+q^2)=0$. Multiply the first by $-q$ and the second by $p$, and add them. This gives $b(q^2+p^2)=0$.\n\nSince $\\vec v\\ne\\vec0$, at least one of $p$ and $q$ is not zero, so $p^2+q^2>0$. Therefore $a=0$ and $b=0$. So $\\vec v$ and $\\vec w$ are linearly independent. Since $\\vec v$ was arbitrary, the statement holds.",
+  "check": [
+   "Your $\\vec w$ works for every nonzero $\\vec v$, including $(1,0)$ and $(0,1)$.",
+   "You used $\\vec v\\ne\\vec0$ and said where."
+  ]
+ },
+ "5.9": {
+  "nudge": "Which numbers multiply $a$ and $b$ to give 1? Put them on the diagonal.",
+  "solution": "Fix $a,b\\in\\mathbb R\\setminus\\{0\\}$. Since $a$ and $b$ are not zero, $\\frac1a$ and $\\frac1b$ are real numbers. Let $M=\\begin{pmatrix}1/a&0\\\\0&1/b\\end{pmatrix}$. Then\n$$\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix}\\begin{pmatrix}1/a&0\\\\0&1/b\\end{pmatrix}=\\begin{pmatrix}a\\cdot\\frac1a&0\\\\0&b\\cdot\\frac1b\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}.$$\nSince $a$ and $b$ were arbitrary nonzero real numbers, such an $M$ always exists.",
+  "check": [
+   "You used that $a$ and $b$ are not zero.",
+   "You multiplied out the product."
+  ]
+ },
+ "5.10": {
+  "nudge": "Take $n=1$. Prove $1\\le m$ for all $m\\in\\mathbb N$ by induction on $m$.",
+  "solution": "Let $n=1\\in\\mathbb N$. We prove by induction that $1\\le m$ for all $m\\in\\mathbb N$.\n\nBase case: for $m=1$ we have $1\\le1$, which is true.\n\nInductive step: Suppose $m\\in\\mathbb N$ and $1\\le m$. Then $m+1>m\\ge1$, so $1\\le m+1$.\n\nBy induction, $1\\le m$ for all $m\\in\\mathbb N$. So $n=1$ is a natural number with $n\\le m$ for all $m\\in\\mathbb N$.\n\n(Here $\\mathbb N=\\{1,2,3,\\dots\\}$. If your course includes 0 in $\\mathbb N$, use $n=0$ and start at 0.)",
+  "check": [
+   "You named $n$ first, then handled all $m$.",
+   "Your induction has a base case and an inductive step."
+  ]
+ },
+ "5.11": {
+  "nudge": "For one direction, factor out a 2. For the other, first write 2 itself as $6a+10b$.",
+  "solution": "Let $X=\\{2n\\mid n\\in\\mathbb Z\\}$ and $Y=\\{6a+10b\\mid a,b\\in\\mathbb Z\\}$.\n\n$X\\subseteq Y$: Let $x\\in X$. Then $x=2n$ for some $n\\in\\mathbb Z$. Let $a=2n$ and $b=-n$, which are integers. Then $6a+10b=12n-10n=2n=x$, so $x\\in Y$.\n\n$Y\\subseteq X$: Let $y\\in Y$. Then $y=6a+10b$ for some $a,b\\in\\mathbb Z$. So $y=2(3a+5b)$, and $3a+5b\\in\\mathbb Z$. Hence $y\\in X$.\n\nTherefore $X=Y$.",
+  "check": [
+   "You proved both containments.",
+   "You gave explicit integers $a$ and $b$ in terms of $n$."
+  ]
+ },
+ "5.12a": {
+  "nudge": "Fix $x\\in X$ and simplify the compound fraction by multiplying top and bottom by $1-x$ (or by $x$).",
+  "solution": "All the functions have domain and codomain $X$. Fix $x\\in X$, so $x\\ne0$ and $x\\ne1$. Then\n$$(f_1\\circ f_1)(x)=\\frac{1}{1-\\frac1{1-x}}=\\frac{1-x}{(1-x)-1}=\\frac{1-x}{-x}=1-\\frac1x=f_2(x),$$\n$$(f_2\\circ f_2)(x)=1-\\frac{1}{1-\\frac1x}=1-\\frac{x}{x-1}=\\frac{-1}{x-1}=\\frac1{1-x}=f_1(x).$$\nSince $x\\in X$ was arbitrary, $f_1\\circ f_1=f_2$ and $f_2\\circ f_2=f_1$.",
+  "check": [
+   "You fixed $x\\in X$, so no denominator is zero.",
+   "You simplified both compositions fully."
+  ]
+ },
+ "5.12b": {
+  "nudge": "Use part (a) and the result $f_1\\circ f_2=f_2\\circ f_1=\\mathrm{Id}_X$ from Exercise 2.7(b).",
+  "solution": "By part (a) and Exercise 2.7(b),\n$$f_1\\circ f_1\\circ f_1=(f_1\\circ f_1)\\circ f_1=f_2\\circ f_1=\\mathrm{Id}_X,$$\n$$f_2\\circ f_2\\circ f_2=(f_2\\circ f_2)\\circ f_2=f_1\\circ f_2=\\mathrm{Id}_X.$$\nBoth triple compositions are the identity function on $X$.",
+  "check": [
+   "You reused earlier results instead of computing again."
+  ]
+ },
+ "6.1": {
+  "nudge": "Injective means that $f(a)=f(b)$ always forces $a=b$. What would break that rule?",
+  "solution": "A function $f:S\\to T$ is not injective provided that there exist $a,b\\in S$ such that $f(a)=f(b)$ and $a\\ne b$.\n\nIn words, two different inputs have the same output.",
+  "check": [
+   "You wrote “there exist,” not “for all.”",
+   "You have both conditions: $f(a)=f(b)$ and $a\\ne b$."
+  ]
+ },
+ "6.2": {
+  "nudge": "Suppose $w(s)=w(t)$. Two pairs are equal when both coordinates are equal. Which coordinate is easier to use?",
+  "solution": "Let $s,t\\in\\mathbb R$ and suppose $w(s)=w(t)$. Then the first coordinates are equal, so $2as=2at$. Since $a>0$, we have $2a\\ne0$, and dividing by $2a$ gives $s=t$. Since $s$ and $t$ were arbitrary, $w$ is injective.",
+  "check": [
+   "You started from $w(s)=w(t)$ and ended with $s=t$.",
+   "You said why dividing by $2a$ is allowed."
+  ]
+ },
+ "6.3": {
+  "nudge": "Begin with “Suppose $x,y\\in\\mathbb Z$ and $d(x)=d(y)$.”",
+  "solution": "Let $x,y\\in\\mathbb Z$ and suppose $d(x)=d(y)$. Then $2x=2y$. Dividing both sides by 2 gives $x=y$. Therefore $d$ is injective.",
+  "check": [
+   "You assumed $d(x)=d(y)$ and concluded $x=y$, not the reverse."
+  ]
+ },
+ "6.4": {
+  "nudge": "Find two different integers with the same square.",
+  "solution": "We have $1,-1\\in\\mathbb Z$ and $1\\ne-1$, but $s(1)=1=s(-1)$. So $s$ is not injective.",
+  "check": [
+   "You gave two specific, different integers."
+  ]
+ },
+ "6.5": {
+  "nudge": "Suppose $2^m3^n=2^{k}3^{\\ell}$. If $m\\ne k$, collect the powers of 2 on one side and the powers of 3 on the other.",
+  "solution": "Let $q,r\\in\\mathbb Q_{>0}$ and suppose $j(q)=j(r)$. Write $q=m/n$ and $r=k/\\ell$ in lowest terms, with $m,n,k,\\ell\\in\\mathbb N$. Then $2^m3^n=2^k3^\\ell$. Without loss of generality, assume $m\\ge k$. Dividing by $2^k3^n$ gives\n$$2^{m-k}=3^{\\ell-n}.$$\nHere $m-k\\ge0$, so the left side is an integer that is at least 1. So $3^{\\ell-n}\\ge1$, which means $\\ell-n\\ge0$, and $3^{\\ell-n}$ is an odd integer.\n\nIf $m-k>0$, then $2^{m-k}$ is even, and an even number would equal an odd number, which is impossible. So $m-k=0$, that is, $m=k$. Then $3^{\\ell-n}=2^0=1$, so $\\ell=n$.\n\nTherefore $q=m/n=k/\\ell=r$, and $j$ is injective.",
+  "check": [
+   "You used that no integer is both even and odd.",
+   "You showed that both exponents match, not just one."
+  ]
+ },
+ "6.6": {
+  "nudge": "Surjective means every element of $B$ is hit. What does it take for that to fail?",
+  "solution": "A function $g:A\\to B$ is not surjective provided that there exists $b\\in B$ such that for all $a\\in A$, $g(a)\\ne b$.\n\nIn words, some element of the codomain is not the output of any input.",
+  "check": [
+   "You wrote $\\exists b$ first, then $\\forall a$."
+  ]
+ },
+ "6.7": {
+  "nudge": "Name a real number that is never an absolute value.",
+  "solution": "The number $-1$ is in the codomain $\\mathbb R$. For every $x\\in\\mathbb R$ we have $\\ell(x)=|x|\\ge0>-1$, so $\\ell(x)\\ne-1$. Thus no element of the domain is sent to $-1$, and $\\ell$ is not surjective.",
+  "check": [
+   "You chose one specific element of the codomain.",
+   "You ruled out every $x$, not just some."
+  ]
+ },
+ "6.8": {
+  "nudge": "Given $n\\in\\mathbb N$, find a fraction with denominator $n$ that is already in lowest terms.",
+  "solution": "Fix $n\\in\\mathbb N$. Let $q=\\frac1n\\in\\mathbb Q$. The only natural number that divides 1 is 1, so the only natural number that divides both 1 and $n$ is 1. Thus $\\frac1n$ is in lowest terms, and $g(q)=n$. Since $n\\in\\mathbb N$ was arbitrary, $g$ is surjective.",
+  "check": [
+   "You said why $\\frac1n$ is in lowest terms.",
+   "You started with an arbitrary element of the codomain."
+  ]
+ },
+ "6.9": {
+  "nudge": "Since $f$ is nonzero, some $\\vec v$ has $f(\\vec v)\\ne0$. Scale $\\vec v$ to hit any target.",
+  "solution": "Let $f:\\mathbb R^{79}\\to\\mathbb R$ be linear and nonzero. Then there is $\\vec v\\in\\mathbb R^{79}$ with $f(\\vec v)\\ne0$. Fix $t\\in\\mathbb R$. Let $c=\\frac{t}{f(\\vec v)}$, which is a real number because $f(\\vec v)\\ne0$. By linearity,\n$$f(c\\vec v)=c\\,f(\\vec v)=\\frac{t}{f(\\vec v)}\\,f(\\vec v)=t.$$\nSince $t$ was arbitrary, $f$ is surjective.\n\nYes, it is necessary to assume $f$ is nonzero. The zero function is linear, but its only output is 0, so it never takes the value 1 and is not surjective.",
+  "check": [
+   "You used “nonzero” to get one vector $\\vec v$ with $f(\\vec v)\\ne0$. It does not say that $f$ is never 0.",
+   "You answered the second question with a reason."
+  ]
+ },
+ "6.10": {
+  "nudge": "Fix a target $d\\in\\mathbb R$. Use the two limits to find $a$ and $b$ with $f(a)<d<f(b)$.",
+  "solution": "Fix $d\\in\\mathbb R$. Since $\\lim_{x\\to\\infty}f(x)=\\infty$, there is $b>0$ with $f(b)>d$. Since $\\lim_{x\\to-\\infty}f(x)=-\\infty$, there is $a<0$ with $f(a)<d$. So $a<b$ and $f(a)<d<f(b)$.\n\nSince $f$ is continuous on $\\mathbb R$, it is continuous on $[a,b]$. By the Intermediate Value Theorem there is $c\\in[a,b]$ with $f(c)=d$. Since $d$ was arbitrary, $f$ is surjective.",
+  "check": [
+   "You fixed $d$ first, and chose $a$ and $b$ after that.",
+   "You checked what the theorem needs: continuity on $[a,b]$ and $d$ between $f(a)$ and $f(b)$."
+  ]
+ },
+ "6.11": {
+  "nudge": "The formulas in the book hint give surjectivity once you check them. For injectivity, start from $f(x,y)=f(u,v)$.",
+  "solution": "Fix $k\\in\\mathbb Z$. Since $k$ is an integer, $k\\ne\\frac16$, so $1-6k\\ne0$.\n\nInjective: Suppose $f(x,y)=f(u,v)$. Then $x+2ky=u+2kv$ and $3x+y=3u+v$. Let $p=x-u$ and $r=y-v$. The equations become $p+2kr=0$ and $3p+r=0$. The second gives $r=-3p$, and then the first gives $p-6kp=(1-6k)p=0$. Since $1-6k\\ne0$, $p=0$, and so $r=0$. Thus $(x,y)=(u,v)$.\n\nSurjective: Fix $(a,b)\\in\\mathbb R^2$. Let\n$$x=\\frac{a-2kb}{1-6k},\\qquad y=\\frac{b-3a}{1-6k},$$\nwhich are real numbers because $1-6k\\ne0$. Then\n$$x+2ky=\\frac{a-2kb+2kb-6ka}{1-6k}=\\frac{(1-6k)a}{1-6k}=a,$$\n$$3x+y=\\frac{3a-6kb+b-3a}{1-6k}=\\frac{(1-6k)b}{1-6k}=b.$$\nSo $f(x,y)=(a,b)$.\n\nTherefore $f$ is bijective.",
+  "check": [
+   "You proved injectivity and surjectivity separately.",
+   "You said why $1-6k\\ne0$."
+  ]
+ },
+ "6.12": {
+  "nudge": "For injectivity, factor $a^3-b^3$. For surjectivity, use the Intermediate Value Theorem result from Exercise 6.10.",
+  "solution": "Injective: Let $a,b\\in\\mathbb R$ and suppose $a^3=b^3$. Then\n$$0=a^3-b^3=(a-b)(a^2+ab+b^2).$$\nSo $a-b=0$ or $a^2+ab+b^2=0$. In the first case $a=b$. In the second case, by Exercise 12.6, $a=b=0$, so again $a=b$. Thus $g$ is injective.\n\nSurjective: The function $g$ is a polynomial, so it is continuous. Also $\\lim_{x\\to\\infty}x^3=\\infty$ and $\\lim_{x\\to-\\infty}x^3=-\\infty$. By Exercise 6.10, $g$ is surjective.\n\nTherefore $g$ is bijective.",
+  "check": [
+   "You did not take a cube root anywhere.",
+   "You handled both factors in the factorization."
+  ]
+ },
+ "7.1a": {
+  "nudge": "The negation of “for all” starts with “there exists.”",
+  "solution": "There exists a prime that is not odd.",
+  "check": [
+   "You did not write “all primes are even” or “no primes are odd.”"
+  ]
+ },
+ "7.1b": {
+  "nudge": "You do not need to know what “normal” means. Change “every … is” to “some … is not.”",
+  "solution": "There exists a subgroup of $S_5$ that is not a normal subgroup of $S_5$.",
+  "check": [
+   "You changed the quantifier and negated only the property."
+  ]
+ },
+ "7.1c": {
+  "nudge": "Change the quantifier and negate the equation.",
+  "solution": "$$\\exists x\\in\\mathbb R\\text{ such that }x^2\\ne1.$$",
+  "check": [
+   "You kept $x\\in\\mathbb R$ as it was."
+  ]
+ },
+ "7.1d": {
+  "nudge": "What is the negation of “less than”?",
+  "solution": "$$\\exists x\\in\\mathbb R\\text{ such that }x^2\\ge0.$$",
+  "check": [
+   "You wrote $\\ge$, not $>$."
+  ]
+ },
+ "7.2a": {
+  "nudge": "Look for one nonnegative number with fewer than two real square roots.",
+  "solution": "False.\n\nNegation: There exists a nonnegative real number that does not have two distinct real square roots.\n\nProof of the negation: Consider 0, which is a nonnegative real number. If $y\\in\\mathbb R$ and $y^2=0$, then $y=0$. So 0 has only one real square root, namely 0.",
+  "check": [
+   "You used 0. Every positive number does have two square roots."
+  ]
+ },
+ "7.2b": {
+  "nudge": "Test the first few values of $n$.",
+  "solution": "False.\n\nNegation: $\\exists n\\in\\mathbb N$ such that $2^n>n!$.\n\nProof of the negation: Let $n=1$. Then $2^1=2$ and $1!=1$, and $2>1$. (The values $n=2$ and $n=3$ also work.)",
+  "check": [
+   "You wrote the negation of $\\le$ as $>$.",
+   "You gave a specific $n$."
+  ]
+ },
+ "7.2c": {
+  "nudge": "Factor the left side.",
+  "solution": "True. Fix $x\\in\\mathbb R$. Then $x^2-2x+1=(x-1)^2$. The square of a real number is nonnegative, so $x^2-2x+1\\ge0$. Since $x$ was arbitrary, the statement holds.",
+  "check": [
+   "You fixed an arbitrary $x$."
+  ]
+ },
+ "7.2d": {
+  "nudge": "The interval $[0,1)$ includes its left endpoint.",
+  "solution": "False.\n\nNegation: $\\exists x\\in[0,1)$ such that $x^2\\ge x$.\n\nProof of the negation: Let $x=0$. Then $0\\in[0,1)$ and $0^2=0\\ge0$.",
+  "check": [
+   "You used $x=0$. For $0<x<1$ the inequality $x^2<x$ is true."
+  ]
+ },
+ "7.2e": {
+  "nudge": "If two primes add up to an odd number, one of them must be even. Which prime is that? Now test odd numbers.",
+  "solution": "False.\n\nNegation: There exists an odd number greater than 4 that is not the sum of two primes.\n\nProof of the negation: Consider 11, which is odd and greater than 4. Suppose $11=p+q$ with $p$ and $q$ prime. The sum of two odd numbers is even, and 11 is odd, so one of the primes is even. The only even prime is 2, so the other one is $11-2=9$. But $9=3\\cdot3$ is not prime, a contradiction. So 11 is not the sum of two primes.",
+  "check": [
+   "You proved that no pair of primes works, not just that some pairs fail."
+  ]
+ },
+ "7.3": {
+  "nudge": "Try letting $x$ and $y$ be the same irrational number.",
+  "solution": "The statement is false.\n\nNegation: There exist irrational numbers $x$ and $y$ such that $xy$ is rational.\n\nProof of the negation: Let $x=\\sqrt2$ and $y=\\sqrt2$. Both are irrational, and $xy=\\sqrt2\\cdot\\sqrt2=2$, which is rational.",
+  "check": [
+   "You stated the negation with “there exist.”",
+   "You gave specific irrational numbers."
+  ]
+ },
+ "7.4": {
+  "nudge": "Write $m=2k+1$ and $n=2\\ell+1$ and multiply.",
+  "solution": "The statement is true.\n\nProof: Fix odd integers $m$ and $n$. Then $m=2k+1$ and $n=2\\ell+1$ for some $k,\\ell\\in\\mathbb Z$. So\n$$mn=(2k+1)(2\\ell+1)=4k\\ell+2k+2\\ell+1=2(2k\\ell+k+\\ell)+1.$$\nSince $2k\\ell+k+\\ell\\in\\mathbb Z$, the product $mn$ is odd. Since $m$ and $n$ were arbitrary odd integers, the statement holds.",
+  "check": [
+   "You used two different letters, $k$ and $\\ell$.",
+   "You wrote the product as 2 times an integer plus 1."
+  ]
+ },
+ "7.5": {
+  "nudge": "Two vectors in $\\mathbb R^2$ are dependent when one is a multiple of the other. Can you choose $m$ and $n$ so the second vector is a multiple of $(2,3)$?",
+  "solution": "The statement is false.\n\nNegation: There exist $m,n\\in\\mathbb N$ such that $\\begin{bmatrix}2\\\\3\\end{bmatrix}$ and $\\begin{bmatrix}5m+7\\\\n+2\\end{bmatrix}$ are linearly dependent.\n\nProof of the negation: Let $m=1$ and $n=16$, which are natural numbers. Then\n$$\\begin{bmatrix}5m+7\\\\n+2\\end{bmatrix}=\\begin{bmatrix}12\\\\18\\end{bmatrix}=6\\begin{bmatrix}2\\\\3\\end{bmatrix}.$$\nSo $6\\begin{bmatrix}2\\\\3\\end{bmatrix}-1\\begin{bmatrix}12\\\\18\\end{bmatrix}=\\vec0$ with coefficients that are not both zero. The vectors are linearly dependent.",
+  "check": [
+   "You gave specific natural numbers $m$ and $n$.",
+   "You showed a nontrivial relation between the vectors."
+  ]
+ },
+ "7.6": {
+  "nudge": "For which $k$ does the matrix have a row of zeros?",
+  "solution": "Negation: There exists $k\\in\\mathbb Z$ such that the matrix $\\begin{bmatrix}1&2k\\\\0&k\\end{bmatrix}$ is not invertible.\n\nProof: Let $k=0$. The matrix is $A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$. For any $2\\times2$ matrix $B=\\begin{bmatrix}p&q\\\\r&s\\end{bmatrix}$ we have\n$$AB=\\begin{bmatrix}p&q\\\\0&0\\end{bmatrix}.$$\nThe lower-right entry of $AB$ is 0, but the lower-right entry of $\\mathrm{Id}_2$ is 1. So $AB\\ne\\mathrm{Id}_2$ for every $B$, and $A$ is not invertible.",
+  "check": [
+   "You stated the negation before proving it.",
+   "You showed that no matrix $B$ works, or used that the determinant is $k=0$."
+  ]
+ },
+ "7.7a": {
+  "nudge": "Here the domain is $\\mathbb N$, so there are no negative inputs. Is every integer a perfect square?",
+  "solution": "It is injective, not surjective, and so not bijective.\n\nInjective: Let $m,n\\in\\mathbb N$ with $m^2=n^2$. Then $(m-n)(m+n)=0$. Since $m,n>0$, $m+n\\ne0$, so $m=n$.\n\nNot surjective: $-1\\in\\mathbb Z$, but $n^2\\ge0$ for all $n\\in\\mathbb N$, so $-1$ is never an output.",
+  "check": [
+   "You used that the inputs are natural numbers. On $\\mathbb Z$ this function would not be injective."
+  ]
+ },
+ "7.7b": {
+  "nudge": "Compute $\\lceil 0.5\\rceil$ and $\\lceil 1\\rceil$. What is $\\lceil n\\rceil$ when $n$ is an integer?",
+  "solution": "It is surjective, not injective, and so not bijective.\n\nSurjective: Fix $n\\in\\mathbb Z$. Then $n\\in\\mathbb R$ and $n-1<n\\le n$, so $\\lceil n\\rceil=n$.\n\nNot injective: $\\lceil\\frac12\\rceil=1=\\lceil1\\rceil$, but $\\frac12\\ne1$.",
+  "check": [
+   "You gave two different inputs with the same output.",
+   "You proved surjectivity for an arbitrary integer."
+  ]
+ },
+ "7.7c": {
+  "nudge": "List $t(1),t(2),\\dots,t(6)$. Which outputs come from even inputs, and which from odd inputs?",
+  "solution": "It is bijective.\n\nIf $n$ is even, then $n\\ge2$, so $t(n)=n/2-1\\ge0$. If $n$ is odd, then $n\\ge1$, so $t(n)=-(n+1)/2\\le-1$. So even inputs give nonnegative outputs and odd inputs give negative outputs.\n\nInjective: Suppose $t(m)=t(n)$. By the remark above, $m$ and $n$ are both even or both odd. If both are even, $m/2-1=n/2-1$ gives $m=n$. If both are odd, $-(m+1)/2=-(n+1)/2$ gives $m=n$.\n\nSurjective: Fix $z\\in\\mathbb Z$.\nCase 1: $z\\ge0$. Let $n=2z+2$, an even natural number. Then $t(n)=(z+1)-1=z$.\nCase 2: $z<0$. Let $n=-2z-1$, which is odd and at least 1. Then $t(n)=-(-2z)/2=z$.\n\nSo $t$ is injective and surjective, hence bijective.",
+  "check": [
+   "In the injectivity proof you ruled out one input being even and the other odd.",
+   "You gave a formula for the input in both cases of surjectivity."
+  ]
+ },
+ "7.8a": {
+  "nudge": "Given $x$ and $y$, what must $z$ be?",
+  "solution": "True. Fix $x,y\\in\\mathbb R$. Let $z=x+y$, which is a real number. Then $x+y=z$. Since $x$ and $y$ were arbitrary, the statement holds.",
+  "check": [
+   "You chose $z$ after $x$ and $y$ were fixed."
+  ]
+ },
+ "7.8b": {
+  "nudge": "Here $z$ must be chosen before $y$. Can one $z$ equal $x+y$ for every $y$?",
+  "solution": "False. The negation is: $\\exists x\\in\\mathbb R$ such that $\\forall z\\in\\mathbb R$ $\\exists y\\in\\mathbb R$ with $x+y\\ne z$.\n\nTo see this, let $x=0$ and fix any $z\\in\\mathbb R$. Let $y=z+1$. Then $x+y=z+1\\ne z$. So no single $z$ works for all $y$.",
+  "check": [
+   "You noticed that the order of the quantifiers is different from part (a)."
+  ]
+ },
+ "8.1a": {
+  "nudge": "“One day it rained” says that such a day exists. What if there is no such day?",
+  "solution": "It never rained. In other words, on every day it did not rain.",
+  "check": [
+   "You did not write “one day it did not rain.”"
+  ]
+ },
+ "8.1b": {
+  "nudge": "$\\exists$ becomes $\\forall$. How do you say that $x^2$ is not rational?",
+  "solution": "$$\\forall x\\in\\mathbb R\\setminus\\mathbb Q,\\ x^2\\notin\\mathbb Q.$$",
+  "check": [
+   "You kept $x\\in\\mathbb R\\setminus\\mathbb Q$ and negated only the claim about $x^2$."
+  ]
+ },
+ "8.1c": {
+  "nudge": "You do not need to know what a Cauchy sequence is. Negate “there is one that doesn't converge.”",
+  "solution": "Every Cauchy sequence in $\\mathbb R$ converges.",
+  "check": [
+   "Two negatives cancel: “doesn't converge” becomes “converges.”"
+  ]
+ },
+ "8.1d": {
+  "nudge": "$\\exists$ becomes $\\forall$, and $=$ becomes $\\ne$.",
+  "solution": "$$\\forall x\\in\\mathbb Q,\\ x^2+4x+2\\ne0.$$",
+  "check": [
+   "You kept $x\\in\\mathbb Q$."
+  ]
+ },
+ "8.1e": {
+  "nudge": "Negate the quantifier for all three variables at once.",
+  "solution": "$$\\forall a,b,c\\in\\mathbb N,\\ a^3+b^3\\ne c^3.$$",
+  "check": [
+   "One $\\forall$ covers all three variables."
+  ]
+ },
+ "8.1f": {
+  "nudge": "“Some days are better” says that at least one better day exists.",
+  "solution": "No day is better than today. In other words, every day is no better than today.",
+  "check": [
+   "You did not write “some days are not better than today.”"
+  ]
+ },
+ "8.1g": {
+  "nudge": "Negate “scalene” with the definition: all three sides have different lengths.",
+  "solution": "No triangle is scalene. In other words, every triangle has at least two sides of the same length.",
+  "check": [
+   "You wrote “at least two sides equal,” not “all three sides equal.”"
+  ]
+ },
+ "8.2a": {
+  "nudge": "Factors usually come in pairs. When is a factor paired with itself?",
+  "solution": "True. The integer 4 is greater than 1, and its positive factors are 1, 2 and 4. That is 3 factors, an odd number.",
+  "check": [
+   "You listed all the factors of your example."
+  ]
+ },
+ "8.2b": {
+  "nudge": "What is the square of $2k+1$?",
+  "solution": "False.\n\nNegation: For all odd $n\\in\\mathbb Z$, $n^2$ is odd (not even).\n\nProof of the negation: Fix an odd integer $n$. Then $n=2k+1$ for some $k\\in\\mathbb Z$, and $n^2=4k^2+4k+1=2(2k^2+2k)+1$. Since $2k^2+2k\\in\\mathbb Z$, $n^2$ is odd, so it is not even.",
+  "check": [
+   "You fixed an arbitrary odd integer."
+  ]
+ },
+ "8.2c": {
+  "nudge": "Think of a right triangle with whole-number sides.",
+  "solution": "True. Take $a=3$, $b=4$ and $c=5$. Then $3^2+4^2=9+16=25=5^2$.",
+  "check": [
+   "You gave the values and checked them."
+  ]
+ },
+ "8.2d": {
+  "nudge": "What are the real solutions of $q^2=2$?",
+  "solution": "False.\n\nNegation: For all $q\\in\\mathbb Q$, $q^2-2\\ne0$.\n\nProof of the negation: Fix $q\\in\\mathbb Q$ and suppose $q^2-2=0$. Then $q=\\sqrt2$ or $q=-\\sqrt2$. Both are irrational, by Exercise 4.9 and because the negative of an irrational number is irrational. This contradicts $q\\in\\mathbb Q$. So $q^2-2\\ne0$.",
+  "check": [
+   "You used the irrationality of $\\sqrt2$ and covered $-\\sqrt2$."
+  ]
+ },
+ "8.2e": {
+  "nudge": "Try even numbers around 10.",
+  "solution": "True. Take $n=10$, which is even. Then $10=3+7$ and $10=5+5$. Since 3, 5 and 7 are prime, these are two different ways.",
+  "check": [
+   "Your two ways are not just the same primes in a different order."
+  ]
+ },
+ "8.2f": {
+  "nudge": "Add $2k+1$ and $2\\ell+1$.",
+  "solution": "False.\n\nNegation: For all odd $n,m\\in\\mathbb Z$, $n+m$ is even (not odd).\n\nProof of the negation: Fix odd integers $n$ and $m$. Then $n=2k+1$ and $m=2\\ell+1$ for some $k,\\ell\\in\\mathbb Z$. So $n+m=2k+2\\ell+2=2(k+\\ell+1)$, which is even because $k+\\ell+1\\in\\mathbb Z$. Hence $n+m$ is not odd.",
+  "check": [
+   "You used different letters for the two integers."
+  ]
+ },
+ "8.3": {
+  "nudge": "The negation says $x+\\frac1x\\ge2$ for all $x>0$. Work backward to a square that is at least 0, then write the proof forward.",
+  "solution": "We prove the negation: for all $x\\in\\mathbb R_{>0}$, $x+\\frac1x\\ge2$.\n\nFix $x\\in\\mathbb R_{>0}$. Since squares are nonnegative, $(x-1)^2\\ge0$, so $x^2-2x+1\\ge0$ and $x^2+1\\ge2x$. Since $x>0$, $\\frac1x>0$, and multiplying both sides by $\\frac1x$ preserves the inequality:\n$$x+\\frac1x\\ge2.$$\nSince $x$ was arbitrary, there is no positive real number $x$ with $x+\\frac1x<2$.",
+  "check": [
+   "You fixed an arbitrary $x>0$.",
+   "Your proof starts from $(x-1)^2\\ge0$ and not from what you want to show.",
+   "You used $x>0$ when multiplying by $\\frac1x$."
+  ]
+ },
+ "8.4": {
+  "nudge": "You do not need to know whether $\\sqrt2^{\\sqrt2}$ is rational. Consider both possibilities.",
+  "solution": "The statement is true. The number $\\sqrt2$ is irrational. We consider two cases.\n\nCase 1: $\\sqrt2^{\\sqrt2}$ is rational. Let $\\alpha=\\beta=\\sqrt2$. Both are irrational and $\\alpha^\\beta$ is rational.\n\nCase 2: $\\sqrt2^{\\sqrt2}$ is irrational. Let $\\alpha=\\sqrt2^{\\sqrt2}$ and $\\beta=\\sqrt2$. Both are irrational, and\n$$\\alpha^\\beta=\\left(\\sqrt2^{\\sqrt2}\\right)^{\\sqrt2}=\\sqrt2^{\\,2}=2,$$\nwhich is rational.\n\nOne of the two cases must hold, and in each there are irrational $\\alpha$ and $\\beta$ with $\\alpha^\\beta$ rational.",
+  "check": [
+   "You covered both cases.",
+   "In each case you said why $\\alpha$ and $\\beta$ are irrational."
+  ]
+ },
+ "8.5": {
+  "nudge": "Prove that $x^2-3x+3>0$ for all $x$. Complete the square.",
+  "solution": "We prove that for all $x\\in\\mathbb R$, $x^2-3x+3>0$. Fix $x\\in\\mathbb R$. Completing the square,\n$$x^2-3x+3=\\left(x-\\frac32\\right)^2-\\frac94+3=\\left(x-\\frac32\\right)^2+\\frac34\\ge\\frac34>0.$$\nSince $x$ was arbitrary, there is no $x\\in\\mathbb R$ with $x^2-3x+3\\le0$.",
+  "check": [
+   "You wrote the negation with $>0$.",
+   "You fixed an arbitrary $x$."
+  ]
+ },
+ "8.6": {
+  "nudge": "Given a continuous $f$, build a function whose derivative is $f$. Which theorem does that?",
+  "solution": "The statement is false.\n\nNegation: For every $f\\in C^0(\\mathbb R)$ there exists a function $g:\\mathbb R\\to\\mathbb R$ with $g'=f$.\n\nProof of the negation: Fix $f\\in C^0(\\mathbb R)$. Define $g(x)=\\int_0^xf(t)\\,dt$. This makes sense for every $x\\in\\mathbb R$ because $f$ is continuous.\n\nFix $c\\in\\mathbb R$ and choose $b>0$ with $-b<c<b$. For $x\\in[-b,b]$,\n$$g(x)=\\int_{-b}^xf(t)\\,dt-\\int_{-b}^0f(t)\\,dt.$$\nThe second integral does not depend on $x$. By the Fundamental Theorem of Calculus on $[-b,b]$, the first is differentiable at $c$ with derivative $f(c)$. So $g'(c)=f(c)$. Since $c$ was arbitrary, $g'=f$.",
+  "check": [
+   "You stated the negation for every continuous $f$.",
+   "You defined $g$ by an integral and used the Fundamental Theorem of Calculus."
+  ]
+ },
+ "8.7": {
+  "nudge": "Show that $AB$ is always invertible by writing down its inverse. Watch the order.",
+  "solution": "We prove the negation: for all invertible $n\\times n$ matrices $A$ and $B$, the product $AB$ is invertible.\n\nFix invertible $n\\times n$ matrices $A$ and $B$, with inverses $A^{-1}$ and $B^{-1}$. Let $C=B^{-1}A^{-1}$. Then\n$$(AB)C=A(BB^{-1})A^{-1}=A\\,\\mathrm{Id}_n\\,A^{-1}=AA^{-1}=\\mathrm{Id}_n,$$\n$$C(AB)=B^{-1}(A^{-1}A)B=B^{-1}\\,\\mathrm{Id}_n\\,B=B^{-1}B=\\mathrm{Id}_n.$$\nSo $AB$ is invertible. Since $A$ and $B$ were arbitrary, no such pair with $AB$ not invertible exists.",
+  "check": [
+   "The inverse is $B^{-1}A^{-1}$, not $A^{-1}B^{-1}$.",
+   "You checked the product on both sides."
+  ]
+ },
+ "8.8a": {
+  "nudge": "You may choose both $y$ and $z$ after seeing $x$.",
+  "solution": "True. Fix $x\\in\\mathbb R$. Let $y=0$ and $z=x$. Then $x+y=x+0=x=z$. Since $x$ was arbitrary, the statement holds.",
+  "check": [
+   "You chose $y$ and $z$ after fixing $x$."
+  ]
+ },
+ "8.8b": {
+  "nudge": "One $x$ would have to work for every $y$ and every $z$. For any $x$, find $y$ and $z$ that break it.",
+  "solution": "False. We show that every $x$ fails. Fix $x\\in\\mathbb R$. Let $y=0$ and $z=x+1$. Then $x+y=x\\ne x+1=z$. So no $x\\in\\mathbb R$ has the property that $x+y=z$ for all $y$ and all $z$.",
+  "check": [
+   "Your $y$ and $z$ work against an arbitrary $x$, not only one value of $x$."
+  ]
+ },
+ "9.1a": {
+  "nudge": "Work from the left. Negate $\\forall x$ first, and then negate what remains.",
+  "solution": "$$\\exists x\\ \\forall y,\\ P(x,y)\\text{ is false.}$$\n\nIn words, there is some $x$ for which no $y$ makes $P(x,y)$ true.",
+  "check": [
+   "Both quantifiers changed, their order stayed the same, and $P$ was negated."
+  ]
+ },
+ "9.1b": {
+  "nudge": "The negation of “some $y$ works for every $x$” is “every $y$ fails for some $x$.”",
+  "solution": "$$\\forall y\\ \\exists x\\text{ such that }P(x,y)\\text{ is false.}$$\n\nIn words, every $y$ fails for at least one $x$.",
+  "check": [
+   "Both quantifiers changed, their order stayed the same, and $P$ was negated."
+  ]
+ },
+ "9.2a": {
+  "nudge": "Try $x=0$ or a negative $x$.",
+  "solution": "False.\n\nNegation: There exists $x\\in\\mathbb R$ such that for all $n\\in\\mathbb N$, $n\\ge x$.\n\nProof of the negation: Let $x=0$. Fix $n\\in\\mathbb N$. Then $n\\ge1>0=x$, so $n\\ge x$.",
+  "check": [
+   "You wrote $n\\ge x$ as the negation of $n<x$.",
+   "You fixed an arbitrary $n$."
+  ]
+ },
+ "9.2b": {
+  "nudge": "One integer $m$ must work for all $r$, even irrational ones.",
+  "solution": "True. Let $m=0$. Fix $r\\in\\mathbb R$. Then $rm=0\\in\\mathbb Q$. Since $r$ was arbitrary, $m=0$ has the required property.",
+  "check": [
+   "You chose $m$ before fixing $r$."
+  ]
+ },
+ "9.2c": {
+  "nudge": "Solve $x+y=42$ for $y$.",
+  "solution": "True. Fix $x\\in\\mathbb R$. Let $y=42-x$, which is a real number. Then $x+y=x+(42-x)=42$. Since $x$ was arbitrary, the statement holds.",
+  "check": [
+   "Your $y$ depends on $x$, which is allowed here."
+  ]
+ },
+ "9.2d": {
+  "nudge": "Compare with part (c). Now one $u$ must work for every $v$.",
+  "solution": "False.\n\nNegation: For all $u\\in\\mathbb R$ there exists $v\\in\\mathbb R$ such that $u+v\\ne42$.\n\nProof of the negation: Fix $u\\in\\mathbb R$. Let $v=43-u$. Then $u+v=43\\ne42$.",
+  "check": [
+   "You noticed that swapping the quantifiers changed the truth value."
+  ]
+ },
+ "9.2e": {
+  "nudge": "In other words, is there a continuous function that is not a derivative? Look back at Exercise 8.6.",
+  "solution": "False.\n\nNegation: For all $f\\in C^0(\\mathbb R)$ there exists a differentiable $g:\\mathbb R\\to\\mathbb R$ such that $g'-f=0$.\n\nProof of the negation: Fix $f\\in C^0(\\mathbb R)$. Define $g(x)=\\int_0^xf(t)\\,dt$. Since $f$ is continuous, the Fundamental Theorem of Calculus shows that $g$ is differentiable and $g'(x)=f(x)$ for all $x\\in\\mathbb R$. (Exercise 8.6 gives the details.) So $g'-f=0$.",
+  "check": [
+   "Your $g$ depends on $f$.",
+   "You named the Fundamental Theorem of Calculus."
+  ]
+ },
+ "9.2f": {
+  "nudge": "Think of a strictly increasing function whose graph never touches the $x$-axis.",
+  "solution": "False.\n\nNegation: There exists a continuous, strictly increasing function $g:\\mathbb R\\to\\mathbb R$ such that for all $c\\in\\mathbb R$, $g(c)\\ne0$.\n\nProof of the negation: Let $g(x)=e^x$. It is continuous, and it is strictly increasing because $g'(x)=e^x>0$. For every $c\\in\\mathbb R$, $e^c>0$, so $g(c)\\ne0$.",
+  "check": [
+   "You checked all three properties: continuous, strictly increasing and never zero."
+  ]
+ },
+ "9.3": {
+  "nudge": "Negate “bounded above” first. The Archimedean Property says that for every real number there is a larger natural number.",
+  "solution": "The Archimedean Property says that for every $x\\in\\mathbb R$ there is $n\\in\\mathbb N$ with $n>x$.\n\nTo show that $\\mathbb N$ is not bounded above, we must show that for all $M\\in\\mathbb R$ there exists $n\\in\\mathbb N$ with $n>M$. Fix $M\\in\\mathbb R$. By the Archimedean Property there is $n\\in\\mathbb N$ with $n>M$. So $M$ is not an upper bound for $\\mathbb N$. Since $M$ was arbitrary, $\\mathbb N$ is not bounded above in $\\mathbb R$.",
+  "check": [
+   "You wrote out what “not bounded above” means.",
+   "You fixed an arbitrary $M$ and then used the property."
+  ]
+ },
+ "9.4": {
+  "nudge": "For a given $n$, look at the prime factors of $n+1$.",
+  "solution": "Negation: For all $n\\in\\mathbb N$ there exists a prime $p$ such that $p$ does not divide $n$.\n\nProof: Fix $n\\in\\mathbb N$. Then $n+1>1$, so by the Fundamental Theorem of Arithmetic $n+1$ has a prime factor $p$. Suppose $p$ also divides $n$. Then $p$ divides $(n+1)-n=1$, which is impossible because $p\\ge2$. So $p$ does not divide $n$. Since $n$ was arbitrary, the negation is proved.",
+  "check": [
+   "You changed both quantifiers.",
+   "You found the prime for an arbitrary $n$."
+  ]
+ },
+ "9.5": {
+  "nudge": "Choose one even $n$ and show that every multiple of it is even.",
+  "solution": "Negation: There exists an even $n\\in\\mathbb N$ such that for all $m\\in\\mathbb N$, $nm$ is not odd.\n\nProof: Let $n=2$, which is even. Fix $m\\in\\mathbb N$. Then $nm=2m$ is even, so it is not odd. Since $m$ was arbitrary, the negation is proved.",
+  "check": [
+   "You chose $n$ first and then fixed an arbitrary $m$."
+  ]
+ },
+ "9.6a": {
+  "nudge": "Read $\\varepsilon$ as “how close you want to be” and $N$ as “how far out you have to go.”",
+  "solution": "It means that the terms of the sequence get as close to $L$ as you like and stay that close. Whatever tolerance $\\varepsilon>0$ someone picks, there is a point $N$ in the sequence after which every term is within $\\varepsilon$ of $L$.\n\nGeometrically, plot the points $(m,a_m)$ and draw the horizontal band between the heights $L-\\varepsilon$ and $L+\\varepsilon$. However thin the band is, all the points to the right of some $N$ lie inside it. Only finitely many points can be outside.",
+  "check": [
+   "You said that $\\varepsilon$ is chosen first and that $N$ may depend on it.",
+   "You said that all later terms are close, not just some of them."
+  ]
+ },
+ "9.6b": {
+  "nudge": "You need $\\frac1m<\\varepsilon$ for $m>N$. How large must $N$ be compared with $\\frac1\\varepsilon$?",
+  "solution": "Fix $\\varepsilon>0$. By the Archimedean Property there is $N\\in\\mathbb N$ with $N>\\frac1\\varepsilon$. Since both sides are positive, $\\frac1N<\\varepsilon$.\n\nFix $m\\in\\mathbb N$ and suppose $m>N$. Then\n$$|a_m-0|=\\left|\\frac1m\\right|=\\frac1m<\\frac1N<\\varepsilon.$$\nSince $\\varepsilon>0$ was arbitrary, $(\\frac1n)$ converges to 0.",
+  "check": [
+   "You went in order: fix $\\varepsilon$, choose $N$, fix $m>N$.",
+   "You showed the inequality for every $m>N$."
+  ]
+ },
+ "9.6c": {
+  "nudge": "Negate the definition. How far are $1$ and $-1$ from $\\frac12$? Choose $\\varepsilon$ no larger than both distances.",
+  "solution": "We must show that there exists $\\varepsilon>0$ such that for all $N\\in\\mathbb N$ there exists $m\\in\\mathbb N$ with $m>N$ and $|a_m-\\frac12|\\ge\\varepsilon$.\n\nLet $\\varepsilon=\\frac12$. Fix $N\\in\\mathbb N$ and let $m=N+1$, so $m>N$. Either $a_m=1$ or $a_m=-1$. In the first case $|a_m-\\frac12|=\\frac12$. In the second case $|a_m-\\frac12|=\\frac32$. In both cases $|a_m-\\frac12|\\ge\\frac12=\\varepsilon$.\n\nSince $N$ was arbitrary, the sequence does not converge to $\\frac12$.",
+  "check": [
+   "You negated the definition correctly: $\\exists\\varepsilon$, $\\forall N$, $\\exists m$.",
+   "You gave a specific $\\varepsilon$."
+  ]
+ },
+ "9.7": {
+  "nudge": "Write out $c_1(1,0,1)+c_2(1,2,-1)$ and look for an equation that its coordinates always satisfy.",
+  "solution": "We must show that some $\\vec w\\in\\mathbb R^3$ is not a combination of the two vectors. Let $\\vec w=(1,0,0)$. Suppose, for contradiction, that there are $c_1,c_2\\in\\mathbb R$ with\n$$(1,0,0)=c_1(1,0,1)+c_2(1,2,-1)=(c_1+c_2,\\ 2c_2,\\ c_1-c_2).$$\nThe second coordinate gives $c_2=0$. The third gives $c_1=c_2=0$. Then the first coordinate is $c_1+c_2=0\\ne1$, a contradiction.\n\nSo $\\vec w$ is not a combination of $(1,0,1)$ and $(1,2,-1)$, and these vectors do not span $\\mathbb R^3$.",
+  "check": [
+   "You gave one specific vector and proved that no coefficients work."
+  ]
+ },
+ "9.8a": {
+  "nudge": "Every natural number is a nonnegative real number.",
+  "solution": "True. Fix $x\\in\\mathbb N$. Then $x$ is a positive real number, so it has a real square root. Let $y=\\sqrt x$. Then $y\\in\\mathbb R$ and $y^2=x$. Since $x$ was arbitrary, the statement holds.",
+  "check": [
+   "You let $y$ be a real number. It does not have to be an integer."
+  ]
+ },
+ "9.8b": {
+  "nudge": "One natural number would have to equal every square. Try $y=0$.",
+  "solution": "False. Fix any $x\\in\\mathbb N$. Let $y=0$. Then $y^2=0\\ne x$, because $x\\ge1$. So no $x\\in\\mathbb N$ satisfies $y^2=x$ for all $y\\in\\mathbb R$.",
+  "check": [
+   "You ruled out every $x$, not just one."
+  ]
+ },
+ "9.8c": {
+  "nudge": "Which number stays the same when raised to any power?",
+  "solution": "True. Fix $n\\in\\mathbb N$. Let $m=1$. Then $m^n=1^n=1$. Since $n$ was arbitrary, the statement holds.",
+  "check": [
+   "You gave $m$ and checked it for arbitrary $n$."
+  ]
+ },
+ "9.8d": {
+  "nudge": "The exponent $n$ can be any integer, not just a natural number.",
+  "solution": "True. Let $n=0$, which is an integer. Fix $m\\in\\mathbb N$. Then $m\\ne0$ and $m^0=1$. Since $m$ was arbitrary, $n=0$ works for every $m$.",
+  "check": [
+   "You chose $n$ before $m$."
+  ]
+ },
+ "9.8e": {
+  "nudge": "Let $g$ undo $f$ on outputs of $f$. What can $g$ do to numbers that are not outputs?",
+  "solution": "True. Let $f:\\mathbb R\\to\\mathbb R$ be injective. If $y\\in f[\\mathbb R]$, then $y=f(x)$ for some $x\\in\\mathbb R$, and this $x$ is unique because $f$ is injective. So we can define $g:\\mathbb R\\to\\mathbb R$ by\n$$g(y)=\\begin{cases}\\text{the unique }x\\text{ with }f(x)=y&\\text{if }y\\in f[\\mathbb R];\\\\0&\\text{if }y\\notin f[\\mathbb R].\\end{cases}$$\n\nFix $x\\in\\mathbb R$. Then $g(f(x))=x$ by the definition of $g$. So $g\\circ f=\\mathrm{Id}_{\\mathbb R}$.\n\nThe function $g$ is surjective: for any $x\\in\\mathbb R$, the number $f(x)$ is an input with $g(f(x))=x$.",
+  "check": [
+   "You said where injectivity of $f$ is used.",
+   "You defined $g$ on all of $\\mathbb R$.",
+   "You showed that $g$ is surjective."
+  ]
+ },
+ "9.9a": {
+  "nudge": "Let the domain include a number and its negative. Let the codomain include a negative number.",
+  "solution": "Let $A=\\mathbb R$ and $B=\\mathbb R$. It is not injective, since $s(1)=s(-1)$ and $1\\ne-1$. It is not surjective, since $x^2\\ge0>-1$ for all $x\\in A$, so $-1\\in B$ is never an output.",
+  "check": [
+   "You justified both “not injective” and “not surjective.”"
+  ]
+ },
+ "9.9b": {
+  "nudge": "Remove the negative inputs, but keep an output that cannot be reached.",
+  "solution": "Let $A=[0,\\infty)$ and $B=\\mathbb R$.\n\nInjective: Let $a,b\\in[0,\\infty)$ with $a^2=b^2$. Then $(a-b)(a+b)=0$. If $a-b=0$, then $a=b$. If $a+b=0$, then $a=b=0$, since neither is negative. In both cases $a=b$.\n\nNot surjective: $-1\\in B$ is not the square of a real number.",
+  "check": [
+   "You proved injectivity on your domain $A$."
+  ]
+ },
+ "9.9c": {
+  "nudge": "Keep all inputs, and shrink $B$ to exactly the outputs that occur.",
+  "solution": "Let $A=\\mathbb R$ and $B=[0,\\infty)$. This makes sense because $x^2\\ge0$ for all $x\\in\\mathbb R$.\n\nSurjective: Fix $b\\in[0,\\infty)$. Then $\\sqrt b\\in\\mathbb R$ and $s(\\sqrt b)=b$.\n\nNot injective: $s(1)=s(-1)$ and $1\\ne-1$.",
+  "check": [
+   "Your $B$ contains every output of $s$."
+  ]
+ },
+ "9.9d": {
+  "nudge": "Combine the domain from (b) with the codomain from (c).",
+  "solution": "Let $A=[0,\\infty)$ and $B=[0,\\infty)$. By the argument in part (b), $s$ is injective on $[0,\\infty)$. It is surjective because for each $b\\in[0,\\infty)$ the number $\\sqrt b$ is in $[0,\\infty)$ and $s(\\sqrt b)=b$. So $s$ is bijective.",
+  "check": [
+   "You checked that $\\sqrt b$ lies in your domain $A$."
+  ]
+ },
+ "10.1": {
+  "nudge": "List subsets by size: 0, 1, 2 and 3 elements. There should be $2^3$ of them.",
+  "solution": "The power set is the set of all subsets:\n$$\\bigl\\{\\varnothing,\\ \\{☺\\},\\ \\{\\bowtie\\},\\ \\{☹\\},\\ \\{☺,\\bowtie\\},\\ \\{☺,☹\\},\\ \\{\\bowtie,☹\\},\\ \\{☺,\\bowtie,☹\\}\\bigr\\}.$$\nIt has $2^3=8$ elements.",
+  "check": [
+   "You included $\\varnothing$ and the whole set.",
+   "The elements of your answer are sets: $\\{☺\\}$, not $☺$."
+  ]
+ },
+ "10.2": {
+  "nudge": "Find the absolute values of numbers in each piece of $A$. Is 1 one of them?",
+  "solution": "We claim $g[A]=[1,\\infty)$.\n\n$g[A]\\subseteq[1,\\infty)$: Let $y\\in g[A]$. Then $y=|x|$ for some $x\\in A$.\nCase 1: $x\\in(-\\infty,-1]$. Then $x\\le-1$, so $y=|x|=-x\\ge1$.\nCase 2: $x\\in(1,\\infty)$. Then $y=|x|=x>1$.\nIn both cases $y\\in[1,\\infty)$.\n\n$[1,\\infty)\\subseteq g[A]$: Let $y\\in[1,\\infty)$. Let $x=-y$. Then $x\\le-1$, so $x\\in A$, and $g(x)=|-y|=y$. So $y\\in g[A]$.\n\nTherefore $g[A]=[1,\\infty)$.",
+  "check": [
+   "Your answer includes 1, because $-1\\in A$.",
+   "You proved both containments and gave a specific $x$ for each $y$."
+  ]
+ },
+ "10.3": {
+  "nudge": "What is the smallest value of $x^2+3$? Is every larger number reached?",
+  "solution": "We claim $h[\\mathbb R]=[3,\\infty)$.\n\n$h[\\mathbb R]\\subseteq[3,\\infty)$: Let $y\\in h[\\mathbb R]$. Then $y=x^2+3$ for some $x\\in\\mathbb R$. Since $x^2\\ge0$, $y\\ge3$.\n\n$[3,\\infty)\\subseteq h[\\mathbb R]$: Let $y\\in[3,\\infty)$. Then $y-3\\ge0$, so $x=\\sqrt{y-3}$ is a real number, and $h(x)=(y-3)+3=y$. So $y\\in h[\\mathbb R]$.\n\nTherefore $h[\\mathbb R]=[3,\\infty)$.",
+  "check": [
+   "You proved both containments.",
+   "You said why $\\sqrt{y-3}$ makes sense."
+  ]
+ },
+ "10.4": {
+  "nudge": "By definition, $x$ is in the preimage exactly when $-3\\le2x+1\\le5$.",
+  "solution": "We claim $\\ell^{-1}\\bigl[[-3,5]\\bigr]=[-2,2]$.\n\nLet $x\\in\\mathbb R$. By the definition of preimage, $x\\in\\ell^{-1}\\bigl[[-3,5]\\bigr]$ if and only if $-3\\le2x+1\\le5$. Subtracting 1 gives the equivalent statement $-4\\le2x\\le4$, and dividing by 2 gives the equivalent statement $-2\\le x\\le2$. So $x\\in\\ell^{-1}\\bigl[[-3,5]\\bigr]$ if and only if $x\\in[-2,2]$. The two sets are equal.",
+  "check": [
+   "Each step works in both directions, or you proved the two containments separately.",
+   "You used the definition of preimage and did not need an inverse function."
+  ]
+ },
+ "10.5": {
+  "nudge": "The point $p(\\theta)$ is at distance $|\\theta|$ from the origin. So compare $\\theta$ and $-\\theta$.",
+  "solution": "The function is not injective. We have\n$$p\\left(\\tfrac\\pi2\\right)=\\left(\\tfrac\\pi2\\cos\\tfrac\\pi2,\\ \\tfrac\\pi2\\sin\\tfrac\\pi2\\right)=\\left(0,\\tfrac\\pi2\\right),$$\n$$p\\left(-\\tfrac\\pi2\\right)=\\left(-\\tfrac\\pi2\\cos\\left(-\\tfrac\\pi2\\right),\\ -\\tfrac\\pi2\\sin\\left(-\\tfrac\\pi2\\right)\\right)=\\left(0,\\tfrac\\pi2\\right),$$\nbut $\\frac\\pi2\\ne-\\frac\\pi2$.\n\nThe image is $p[\\mathbb R]=\\{(\\theta\\cos\\theta,\\theta\\sin\\theta)\\mid\\theta\\in\\mathbb R\\}$. For $\\theta\\ge0$ the point is at distance $\\theta$ from the origin at angle $\\theta$, so these points form a counterclockwise spiral starting at the origin. Since $p(-\\theta)=(-\\theta\\cos\\theta,\\ \\theta\\sin\\theta)$, the points for $\\theta\\le0$ form the mirror image of that spiral in the $y$-axis. So $p[\\mathbb R]$ is the union of these two spirals.\n\nThe preimage is $p^{-1}[\\mathbb R^2]=\\{\\theta\\in\\mathbb R\\mid p(\\theta)\\in\\mathbb R^2\\}=\\mathbb R$, since every output is in $\\mathbb R^2$.",
+  "check": [
+   "You gave two different angles with the same output.",
+   "You described the image as a curve, not all of $\\mathbb R^2$.",
+   "You answered $\\mathbb R$ for the preimage."
+  ]
+ },
+ "10.6a": {
+  "nudge": "Take $y\\in f[f^{-1}[B]]$. It is $f(x)$ for some $x$ in what set?",
+  "solution": "Let $y\\in f[f^{-1}[B]]$ be arbitrary. By the definition of direct image, $y=f(x)$ for some $x\\in f^{-1}[B]$. By the definition of preimage, $f(x)\\in B$. So $y=f(x)\\in B$. Since $y$ was arbitrary, $f[f^{-1}[B]]\\subset B$.",
+  "check": [
+   "You used the two definitions one at a time."
+  ]
+ },
+ "10.6b": {
+  "nudge": "Put something in $B$ that $f$ never reaches.",
+  "solution": "No. Let $s:\\mathbb R\\to\\mathbb R$ be given by $s(x)=x^2$, and let $B=\\{-1\\}$. No real number has square $-1$, so $s^{-1}[B]=\\varnothing$ and $s[s^{-1}[B]]=\\varnothing\\ne B$.",
+  "check": [
+   "You gave a specific function and a specific $B$, and computed both sets."
+  ]
+ },
+ "10.6c": {
+  "nudge": "Start with $a\\in A$. To show $a\\in f^{-1}[f[A]]$ you must show that $f(a)$ is in which set?",
+  "solution": "Let $a\\in A$ be arbitrary. Then $a\\in X$ and $f(a)\\in f[A]$ by the definition of direct image. By the definition of preimage, this means $a\\in f^{-1}[f[A]]$. Since $a$ was arbitrary, $A\\subset f^{-1}[f[A]]$.",
+  "check": [
+   "You began with an element of $A$ and used the definition of preimage at the end."
+  ]
+ },
+ "10.6d": {
+  "nudge": "Choose $A$ so that something outside $A$ has the same output as something in $A$.",
+  "solution": "No. Let $s:\\mathbb R\\to\\mathbb R$ be given by $s(x)=x^2$, and let $A=\\{1\\}$. Then $s[A]=\\{1\\}$ and $s^{-1}[s[A]]=s^{-1}[\\{1\\}]=\\{-1,1\\}\\ne A$.",
+  "check": [
+   "Your example uses a function that is not injective."
+  ]
+ },
+ "10.7": {
+  "nudge": "Use the examples from Exercise 10.6 (b) and (d).",
+  "solution": "Not in general. If $f^{-1}:\\mathcal P(Y)\\to\\mathcal P(X)$ were the inverse of $f:\\mathcal P(X)\\to\\mathcal P(Y)$, then $f^{-1}[f[A]]=A$ for all $A\\subseteq X$ and $f[f^{-1}[B]]=B$ for all $B\\subseteq Y$.\n\nBoth can fail. Let $s:\\mathbb R\\to\\mathbb R$ be given by $s(x)=x^2$. Then $s^{-1}[s[\\{1\\}]]=\\{-1,1\\}\\ne\\{1\\}$, and $s[s^{-1}[\\{-1\\}]]=\\varnothing\\ne\\{-1\\}$. So here the preimage function is not an inverse of the direct image function.\n\n(It is an inverse exactly when $f:X\\to Y$ is bijective.)",
+  "check": [
+   "You used the definition of inverse for functions between power sets.",
+   "One failing example is enough for “not in general.”"
+  ]
+ },
+ "10.8a": {
+  "nudge": "Write “$x$ is in the preimage” as a statement about $f(x)$, then use the definition of intersection.",
+  "solution": "Yes, the two sets are always equal, so each contains the other. Let $x\\in X$. Then\n$x\\in f^{-1}[B\\cap D]$\nif and only if $f(x)\\in B\\cap D$,\nif and only if $f(x)\\in B$ and $f(x)\\in D$,\nif and only if $x\\in f^{-1}[B]$ and $x\\in f^{-1}[D]$,\nif and only if $x\\in f^{-1}[B]\\cap f^{-1}[D]$.\n\nTherefore $f^{-1}[B\\cap D]=f^{-1}[B]\\cap f^{-1}[D]$.",
+  "check": [
+   "Every step works in both directions."
+  ]
+ },
+ "10.8b": {
+  "nudge": "A point in $f[A]\\cap f[C]$ may come from two different inputs. Try $x^2$ with $A=\\{-1\\}$ and $C=\\{1\\}$.",
+  "solution": "Not always equal, but $f[A\\cap C]\\subset f[A]\\cap f[C]$ always holds.\n\nProof of the containment: Let $y\\in f[A\\cap C]$. Then $y=f(x)$ for some $x\\in A\\cap C$. Since $x\\in A$, $y\\in f[A]$. Since $x\\in C$, $y\\in f[C]$. So $y\\in f[A]\\cap f[C]$.\n\nThe other containment can fail: Let $s:\\mathbb R\\to\\mathbb R$ be $s(x)=x^2$, $A=\\{-1\\}$ and $C=\\{1\\}$. Then $A\\cap C=\\varnothing$, so $s[A\\cap C]=\\varnothing$. But $s[A]\\cap s[C]=\\{1\\}\\cap\\{1\\}=\\{1\\}$.",
+  "check": [
+   "You proved the containment that always holds.",
+   "You gave a counterexample for the other one."
+  ]
+ },
+ "10.9a": {
+  "nudge": "If $y=f(x)$ with $x\\in A\\cup C$, there are two cases for $x$.",
+  "solution": "Yes, the two sets are always equal, so each contains the other.\n\n$f[A\\cup C]\\subseteq f[A]\\cup f[C]$: Let $y\\in f[A\\cup C]$. Then $y=f(x)$ for some $x\\in A\\cup C$. If $x\\in A$, then $y\\in f[A]$. If $x\\in C$, then $y\\in f[C]$. In both cases $y\\in f[A]\\cup f[C]$.\n\n$f[A]\\cup f[C]\\subseteq f[A\\cup C]$: Let $y\\in f[A]\\cup f[C]$. Then $y=f(x)$ for some $x\\in A$ or for some $x\\in C$. In both cases $x\\in A\\cup C$, so $y\\in f[A\\cup C]$.",
+  "check": [
+   "You proved both containments with cases."
+  ]
+ },
+ "10.9b": {
+  "nudge": "Use the same chain of “if and only if” as in 10.8(a), with “or” in place of “and.”",
+  "solution": "Yes, the two sets are always equal, so each contains the other. Let $x\\in X$. Then\n$x\\in f^{-1}[B\\cup D]$\nif and only if $f(x)\\in B\\cup D$,\nif and only if $f(x)\\in B$ or $f(x)\\in D$,\nif and only if $x\\in f^{-1}[B]$ or $x\\in f^{-1}[D]$,\nif and only if $x\\in f^{-1}[B]\\cup f^{-1}[D]$.\n\nTherefore $f^{-1}[B\\cup D]=f^{-1}[B]\\cup f^{-1}[D]$.",
+  "check": [
+   "Every step works in both directions."
+  ]
+ },
+ "10.10a": {
+  "nudge": "An element removed from $A$ may have the same output as one that stays. Try $x^2$ with $A=\\{1\\}$ and $C=\\{-1\\}$.",
+  "solution": "Not always equal, but $f[A]\\setminus f[C]\\subset f[A\\setminus C]$ always holds.\n\nProof of the containment: Let $y\\in f[A]\\setminus f[C]$. Then $y=f(x)$ for some $x\\in A$, and $y\\notin f[C]$. If $x$ were in $C$, then $y=f(x)$ would be in $f[C]$, which is false. So $x\\notin C$. Thus $x\\in A\\setminus C$ and $y\\in f[A\\setminus C]$.\n\nThe other containment can fail: Let $s:\\mathbb R\\to\\mathbb R$ be $s(x)=x^2$, $A=\\{1\\}$ and $C=\\{-1\\}$. Then $A\\setminus C=\\{1\\}$, so $s[A\\setminus C]=\\{1\\}$. But $s[A]\\setminus s[C]=\\{1\\}\\setminus\\{1\\}=\\varnothing$.",
+  "check": [
+   "You got the direction right: $f[A]\\setminus f[C]$ is the smaller set.",
+   "You gave a counterexample for the other direction."
+  ]
+ },
+ "10.10b": {
+  "nudge": "Translate into statements about $f(x)$ again.",
+  "solution": "Yes, the two sets are always equal, so each contains the other. Let $x\\in X$. Then\n$x\\in f^{-1}[B\\setminus D]$\nif and only if $f(x)\\in B\\setminus D$,\nif and only if $f(x)\\in B$ and $f(x)\\notin D$,\nif and only if $x\\in f^{-1}[B]$ and $x\\notin f^{-1}[D]$,\nif and only if $x\\in f^{-1}[B]\\setminus f^{-1}[D]$.\n\nTherefore $f^{-1}[B\\setminus D]=f^{-1}[B]\\setminus f^{-1}[D]$.",
+  "check": [
+   "Every step works in both directions.",
+   "You noticed the pattern: preimages respect all of these operations, but direct images do not."
+  ]
+ },
+ "11.1": {
+  "nudge": "Move the parentheses. What is $\\bigstar+\\bowtie$?",
+  "solution": "Suppose $\\bowtie,\\bowtie'\\in\\mathbb R$ are both additive inverses of $\\bigstar$. Then\n$$\\bowtie\\,=0+\\bowtie\\,=(\\bowtie'+\\bigstar)+\\bowtie\\,=\\bowtie'+(\\bigstar+\\bowtie)=\\bowtie'+0=\\bowtie'.$$\n\nThe second equality uses that $\\bowtie'$ is an additive inverse of $\\bigstar$. The third is associativity of addition. The fourth uses that $\\bowtie$ is an additive inverse of $\\bigstar$. Hence if an additive inverse of $\\bigstar$ exists, it is unique.",
+  "check": [
+   "You used associativity and both inverse properties.",
+   "You did not write $-\\bigstar$."
+  ]
+ },
+ "11.2": {
+  "nudge": "Copy the pattern of 11.1, with multiplication in place of addition and 1 in place of 0.",
+  "solution": "Let $r\\in\\mathbb R$ be nonzero, and suppose $s,s'\\in\\mathbb R$ are both multiplicative inverses of $r$. So $rs=sr=1$ and $rs'=s'r=1$. Then\n$$s=1\\cdot s=(s'r)s=s'(rs)=s'\\cdot1=s'.$$\nHence the multiplicative inverse of $r$ is unique.",
+  "check": [
+   "You stated that both $s$ and $s'$ are inverses of $r$.",
+   "You did not write $1/r$ or $r^{-1}$."
+  ]
+ },
+ "11.3": {
+  "nudge": "Fix $b\\in B$ and write $b=h(f(b))$. Then apply $g$.",
+  "solution": "Since $h$ is invertible, it has an inverse. Suppose $f:B\\to A$ and $g:B\\to A$ are both inverses of $h$. Then $h(f(b))=b$ and $h(g(b))=b$ for all $b\\in B$, and $f(h(a))=a$ and $g(h(a))=a$ for all $a\\in A$.\n\nFix $b\\in B$. Since $b=h(f(b))$,\n$$g(b)=g\\bigl(h(f(b))\\bigr)=f(b).$$\nThe last step uses $g(h(a))=a$ with $a=f(b)$. Since $b\\in B$ was arbitrary and $f$ and $g$ have the same domain and codomain, $f=g$. So $h$ has a unique inverse function.",
+  "check": [
+   "You showed $g(b)=f(b)$ for an arbitrary $b\\in B$.",
+   "You supposed that two inverses exist and said what each satisfies."
+  ]
+ },
+ "11.4a": {
+  "nudge": "Find all square roots of 4.",
+  "solution": "Not unique. For example, 4 has two square roots, 2 and $-2$, since $2^2=4=(-2)^2$.",
+  "check": [
+   "You gave a specific number with two square roots."
+  ]
+ },
+ "11.4b": {
+  "nudge": "Which complex numbers square to $-1$?",
+  "solution": "Not unique. For example, $-1$ has two complex square roots, $i$ and $-i$, since $i^2=-1=(-i)^2$.\n\n(The only real number with exactly one complex square root is 0.)",
+  "check": [
+   "You gave a specific real number with two complex square roots."
+  ]
+ },
+ "11.4c": {
+  "nudge": "A positive number has two real square roots. How many of them are positive?",
+  "solution": "Unique. A positive real number has exactly one positive square root. The proof is Exercise 11.5.",
+  "check": [
+   "You chose this one, and only this one, as unique."
+  ]
+ },
+ "11.5": {
+  "nudge": "Suppose $y$ and $z$ are both positive with $y^2=x=z^2$. Factor $y^2-z^2$.",
+  "solution": "The unique object is the positive square root of a positive real number.\n\nLet $x\\in\\mathbb R$ with $x>0$. Suppose $y$ and $z$ are both positive square roots of $x$. So $y>0$, $z>0$, $y^2=x$ and $z^2=x$. Then\n$$0=y^2-z^2=(y-z)(y+z).$$\nSince $y>0$ and $z>0$, we have $y+z>0$, so $y+z\\ne0$. Therefore $y-z=0$, and $y=z$. So the positive square root of $x$ is unique.",
+  "check": [
+   "You supposed that there are two and showed that they are equal.",
+   "You used that both are positive and said where."
+  ]
+ },
+ "11.6": {
+  "nudge": "For existence, use an integral. For uniqueness, look at the difference of two such functions. What is its derivative?",
+  "solution": "Existence: For $s\\in\\mathbb R_{>0}$ let $\\mathrm{ellen}(s)=\\int_1^s\\frac1t\\,dt$. Since $\\frac1t$ is continuous on $\\mathbb R_{>0}$, the Fundamental Theorem of Calculus gives $\\mathrm{ellen}'(s)=\\frac1s$ for all $s>0$. Also $\\mathrm{ellen}(1)=\\int_1^1\\frac1t\\,dt=0$.\n\nUniqueness: Suppose $f$ and $g$ are both differentiable functions from $\\mathbb R_{>0}$ to $\\mathbb R$ with $f'(s)=g'(s)=\\frac1s$ for all $s>0$ and $f(1)=g(1)=0$. Let $h=f-g$. Then $h'(s)=0$ for all $s>0$. Since $\\mathbb R_{>0}$ is an interval, the Mean Value Theorem shows that $h$ is constant. So for all $s>0$, $h(s)=h(1)=0-0=0$, which means $f(s)=g(s)$. Hence $f=g$.\n\nSo there is exactly one such function. (It is the natural logarithm, $\\ln$.)",
+  "check": [
+   "You proved existence and uniqueness.",
+   "You said why a function with derivative 0 is constant here."
+  ]
+ },
+ "11.7": {
+  "nudge": "First give a solution. Then suppose $a^3=1$ and $b^3=1$, and factor $a^3-b^3$.",
+  "solution": "Existence: $1\\in\\mathbb R$ and $1^3=1$, so 1 is a solution.\n\nUniqueness: Suppose $a,b\\in\\mathbb R$ are both solutions, so $a^3=1$ and $b^3=1$. Then\n$$0=a^3-b^3=(a-b)(a^2+ab+b^2).$$\nSo $a-b=0$ or $a^2+ab+b^2=0$. If $a-b=0$, then $a=b$. If $a^2+ab+b^2=0$, then $a=b=0$ by the given fact, so again $a=b$. (In fact the second case cannot happen, since $0^3\\ne1$.) Therefore the solution is unique.",
+  "check": [
+   "You showed that a solution exists.",
+   "You did not just take a cube root of both sides."
+  ]
+ },
+ "11.8": {
+  "nudge": "Take ☺ to be $\\frac{b}{2a}$. What does $b^2-4ac=0$ say about $\\frac ca-\\frac{b^2}{4a^2}$?",
+  "solution": "Since the polynomial has degree two, $a\\ne0$. Completing the square,\n$$ax^2+bx+c=a\\left[\\left(x+\\frac{b}{2a}\\right)^2+\\left(\\frac ca-\\frac{b^2}{4a^2}\\right)\\right].$$\nSince $b^2-4ac=0$,\n$$\\frac ca-\\frac{b^2}{4a^2}=\\frac{4ac-b^2}{4a^2}=0.$$\nSo $ax^2+bx+c=a\\left(x+\\frac{b}{2a}\\right)^2$ for all $x$.\n\nExistence: For $x=-\\frac{b}{2a}$ this equals $a\\cdot0^2=0$, so $-\\frac b{2a}$ is a solution.\n\nUniqueness: Suppose $x$ is a solution. Then $a\\left(x+\\frac b{2a}\\right)^2=0$. Since $a\\ne0$, $\\left(x+\\frac b{2a}\\right)^2=0$, so $x+\\frac b{2a}=0$ and $x=-\\frac b{2a}$. So every solution equals $-\\frac b{2a}$, and the solution is unique.",
+  "check": [
+   "You used $a\\ne0$ when dividing.",
+   "You showed both existence and uniqueness."
+  ]
+ },
+ "11.9": {
+  "nudge": "Suppose $z$ also has the property of zero. Compute $z+0$ in two ways.",
+  "solution": "Zero: We know $s+0=0+s=s$ for all $s\\in\\mathbb R$. Suppose $z\\in\\mathbb R$ also satisfies $s+z=z+s=s$ for all $s\\in\\mathbb R$. Taking $s=0$ gives $0+z=0$. The property of 0 with $s=z$ gives $0+z=z$. So $z=0+z=0$, and 0 is unique.\n\nOne: We know $s\\cdot1=1\\cdot s=s$ for all $s\\in\\mathbb R$. Suppose $u\\in\\mathbb R$ also satisfies $s\\cdot u=u\\cdot s=s$ for all $s\\in\\mathbb R$. Taking $s=1$ gives $1\\cdot u=1$. The property of 1 with $s=u$ gives $1\\cdot u=u$. So $u=1\\cdot u=1$, and 1 is unique.",
+  "check": [
+   "You used each property with the right value of $s$.",
+   "You proved both statements."
+  ]
+ },
+ "11.10": {
+  "nudge": "If $A^2=A$ and $A$ has an inverse $B$, multiply both sides by $B$.",
+  "solution": "Yes. The unique such matrix is $\\mathrm{Id}_n$.\n\nExistence: $\\mathrm{Id}_n$ is invertible (it is its own inverse), and $\\mathrm{Id}_n^2=\\mathrm{Id}_n$.\n\nUniqueness: Suppose $A$ is an invertible $n\\times n$ matrix with $A^2=A$. Let $B$ satisfy $AB=BA=\\mathrm{Id}_n$. Then\n$$A=A\\,\\mathrm{Id}_n=A(AB)=A^2B=AB=\\mathrm{Id}_n.$$\nSo every such matrix equals $\\mathrm{Id}_n$.",
+  "check": [
+   "You checked that $\\mathrm{Id}_n$ has both properties.",
+   "You used that $A$ is invertible. Without this there are others, such as the zero matrix."
+  ]
+ },
+ "12.1": {
+  "nudge": "There are only three values, so check each one as its own case.",
+  "solution": "Case 1: $x=1$. Then $x^2+x+12=1+1+12=14=7\\cdot2$.\n\nCase 2: $x=5$. Then $x^2+x+12=25+5+12=42=7\\cdot6$.\n\nCase 3: $x=8$. Then $x^2+x+12=64+8+12=84=7\\cdot12$.\n\nIn every case 7 divides $x^2+x+12$, so the claim holds for all $x\\in\\{1,5,8\\}$.",
+  "check": [
+   "You labeled all three cases.",
+   "You wrote each value as 7 times an integer."
+  ]
+ },
+ "12.2": {
+  "nudge": "List the small squares $0,1,4,9,16,25$ and look for pairs.",
+  "solution": "Case 1: $5=1+4=1^2+2^2$.\n\nCase 2: $13=4+9=2^2+3^2$.\n\nCase 3: $25=9+16=3^2+4^2$.\n\nSo each of 5, 13 and 25 is the sum of two squares of integers.",
+  "check": [
+   "You showed the integers being squared, not only the squares."
+  ]
+ },
+ "12.3": {
+  "nudge": "A non-horizontal line is either vertical or has nonzero slope. The $x$-axis is where $y=0$.",
+  "solution": "Fix a non-horizontal line $L$ in $\\mathbb R^2$.\n\nCase 1: $L$ is vertical. Then $L$ has equation $x=c$ for some $c\\in\\mathbb R$. The point $(c,0)$ is on $L$ and on the $x$-axis.\n\nCase 2: $L$ is not vertical. Then $L$ has equation $y=mx+b$ for some $m,b\\in\\mathbb R$. Since $L$ is not horizontal, $m\\ne0$. Let $x=-\\frac bm$. Then $mx+b=-b+b=0$, so the point $\\left(-\\frac bm,0\\right)$ is on $L$ and on the $x$-axis.\n\nIn both cases $L$ intersects the $x$-axis.",
+  "check": [
+   "You included vertical lines.",
+   "You used $m\\ne0$ and gave the point of intersection."
+  ]
+ },
+ "12.4": {
+  "nudge": "Every integer has the form $3k$, $3k+1$ or $3k-1$. Cube each one.",
+  "solution": "Fix a perfect cube $n^3$ with $n\\in\\mathbb Z$. Then $n$ has one of the forms $3k$, $3k+1$ or $3k-1$ for some $k\\in\\mathbb Z$.\n\nCase 1: $n=3k$. Then $n^3=27k^3=9(3k^3)$, a multiple of 9.\n\nCase 2: $n=3k+1$. Then $n^3=27k^3+27k^2+9k+1=9(3k^3+3k^2+k)+1$, which has the form $9m+1$ with $m\\in\\mathbb Z$.\n\nCase 3: $n=3k-1$. Then $n^3=27k^3-27k^2+9k-1=9(3k^3-3k^2+k)-1$, which has the form $9m-1$ with $m\\in\\mathbb Z$.\n\nThese cases cover all integers $n$, so the claim holds.",
+  "check": [
+   "Your three cases cover every integer, including negative ones.",
+   "You factored out 9 and said that $m$ is an integer."
+  ]
+ },
+ "12.5": {
+  "nudge": "One of $n$, $n+2$ and $n+4$ is always divisible by 3. When can a multiple of 3 be prime?",
+  "solution": "Suppose $n$, $n+2$ and $n+4$ are all prime. A multiple of 3 is prime only if it equals 3. Divide $n$ by 3 and consider the remainder. In each case $k$ is an integer with $k\\ge0$.\n\nCase 1: $n=3k$. Then $n$ is a prime multiple of 3, so $n=3$.\n\nCase 2: $n=3k+1$. Then $n+2=3k+3=3(k+1)$ is a prime multiple of 3, so $n+2=3$ and $n=1$. But 1 is not prime, so this case cannot happen.\n\nCase 3: $n=3k+2$. Then $n+4=3k+6=3(k+2)$ is a prime multiple of 3, so $n+4=3$ and $n=-1$. But $n\\in\\mathbb N$, so this case cannot happen.\n\nOnly Case 1 is possible, so $n=3$. (And 3, 5 and 7 are indeed prime.)",
+  "check": [
+   "You covered all three remainders.",
+   "You explained why cases 2 and 3 are impossible."
+  ]
+ },
+ "12.6": {
+  "nudge": "One direction is quick. For the other, use the identity in the book hint: a sum of squares is 0 only when each square is 0.",
+  "solution": "($\\Leftarrow$) Suppose $a=b=0$. Then $a^2+ab+b^2=0+0+0=0$.\n\n($\\Rightarrow$) Suppose $a^2+ab+b^2=0$. Expanding shows\n$$(a+b)^2+a^2+b^2=2a^2+2ab+2b^2=2(a^2+ab+b^2)=0.$$\nEach of $(a+b)^2$, $a^2$ and $b^2$ is nonnegative, and their sum is 0, so each of them is 0. From $a^2=0$ we get $a=0$, and from $b^2=0$ we get $b=0$.\n\nTherefore $a^2+ab+b^2=0$ if and only if $a=b=0$.",
+  "check": [
+   "You proved both directions.",
+   "You said why each square must be 0."
+  ]
+ },
+ "12.7": {
+  "nudge": "Mark one of the $n+1$ objects. Count the choices that include it, and the choices that do not.",
+  "solution": "Line up $n+1$ objects and call the first one $x$. By definition there are $\\binom{n+1}k$ ways to pick $k$ of them. Every choice either includes $x$ or does not, and never both.\n\nCase 1: the choice includes $x$. The other $k-1$ objects come from the remaining $n$ objects. There are $\\binom n{k-1}$ ways to pick them.\n\nCase 2: the choice does not include $x$. All $k$ objects come from the remaining $n$ objects. There are $\\binom nk$ ways to pick them.\n\nAdding the two cases gives\n$$\\binom{n+1}k=\\binom n{k-1}+\\binom nk.$$",
+  "check": [
+   "You said that the two cases cover everything and do not overlap.",
+   "You did not use the factorial formula."
+  ]
+ },
+ "12.8": {
+  "nudge": "If the first digit is $a$ and the third is $c$, the second must be $\\frac{a+c}2$. When is that an integer?",
+  "solution": "Write the string as $abc$ with $a,b,c\\in\\{0,1,\\dots,9\\}$. The condition is $b=\\frac{a+c}2$. So $a$ and $c$ determine $b$, and $b$ is an integer exactly when $a+c$ is even, that is, when $a$ and $c$ are both even or both odd. In that case $0\\le\\frac{a+c}2\\le9$, so $b$ is a valid digit.\n\nCase 1: $a$ and $c$ are both even. Each is one of $0,2,4,6,8$, so there are $5\\cdot5=25$ strings.\n\nCase 2: $a$ and $c$ are both odd. Each is one of $1,3,5,7,9$, so there are $5\\cdot5=25$ strings.\n\nIn total there are $25+25=50$ such strings.",
+  "check": [
+   "You explained why $a$ and $c$ must both be even or both be odd.",
+   "Your answer is 50."
+  ]
+ },
+ "12.9": {
+  "nudge": "There are 6 matrices. List them and square each one.",
+  "solution": "There are $\\binom42=6$ such matrices. We square each one.\n\nCase 1: $\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}^2=\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}$, so $A^2=A$.\n\nCase 2: $\\begin{pmatrix}0&0\\\\1&1\\end{pmatrix}^2=\\begin{pmatrix}0&0\\\\1&1\\end{pmatrix}$, so $A^2=A$.\n\nCase 3: $\\begin{pmatrix}1&0\\\\1&0\\end{pmatrix}^2=\\begin{pmatrix}1&0\\\\1&0\\end{pmatrix}$, so $A^2=A$.\n\nCase 4: $\\begin{pmatrix}0&1\\\\0&1\\end{pmatrix}^2=\\begin{pmatrix}0&1\\\\0&1\\end{pmatrix}$, so $A^2=A$.\n\nCase 5: $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}^2=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$, so $A^2=A$.\n\nCase 6: $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}^2=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\\ne\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$, so $A^2\\ne A$.\n\nSo all of them satisfy $A^2=A$ except $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$.",
+  "check": [
+   "You checked all 6 matrices.",
+   "Exactly five of them work."
+  ]
+ },
+ "12.10": {
+  "nudge": "An element of $\\mathcal P(A)$ is a set. Call it $S$. What does $S\\in\\mathcal P(A)$ mean?",
+  "solution": "Suppose $A\\subset B$. Let $S\\in\\mathcal P(A)$ be arbitrary. By the definition of power set, $S\\subseteq A$.\n\nWe show $S\\subseteq B$. Let $s\\in S$. Then $s\\in A$, and since $A\\subset B$, $s\\in B$. So $S\\subseteq B$, which means $S\\in\\mathcal P(B)$.\n\nSince $S$ was arbitrary, $\\mathcal P(A)\\subset\\mathcal P(B)$.",
+  "check": [
+   "You started with a set $S\\in\\mathcal P(A)$, not with an element of $A$.",
+   "You translated between “element of the power set” and “subset.”"
+  ]
+ },
+ "12.11": {
+  "nudge": "Write each sentence with $\\forall$ and $\\exists$. Do the same two people have to read everything?",
+  "solution": "The first statement is better for you.\n\nThe first says: for every file there exist at least two members who read it. The two readers may be different for each file, so the committee can share the work.\n\nThe second says: there exist at least two members such that for every file, they read it. So at least two people must each read all 500 files, and you may be one of them.\n\nThe second statement implies the first, but the first does not imply the second.",
+  "check": [
+   "You explained the difference by the order of the quantifiers."
+  ]
+ },
+ "12.12": {
+  "nudge": "The converse is: if $\\mathcal P(A)\\subset\\mathcal P(B)$, then $A\\subset B$. Is $A$ itself an element of $\\mathcal P(A)$?",
+  "solution": "The converse says: if $\\mathcal P(A)\\subset\\mathcal P(B)$, then $A\\subset B$.\n\nSuppose $\\mathcal P(A)\\subset\\mathcal P(B)$. Since $A\\subseteq A$, we have $A\\in\\mathcal P(A)$. By our assumption, $A\\in\\mathcal P(B)$. By the definition of power set, $A\\subseteq B$.",
+  "check": [
+   "You stated the converse correctly.",
+   "You used $A\\in\\mathcal P(A)$, or used $\\{a\\}$ for each $a\\in A$."
+  ]
+ },
+ "13.1": {
+  "nudge": "Suppose a positive integer $d$ divides both. Since $p$ is prime, there are only two possible values for $d$.",
+  "solution": "Let $p$ be prime and let $b$ be an integer that $p$ does not divide. The integer 1 divides both $p$ and $b$.\n\nNow let $d$ be any positive integer that divides both $p$ and $b$. Since $p$ is prime and $d$ divides $p$, either $d=1$ or $d=p$. If $d=p$, then $p$ divides $b$, which contradicts our assumption. So $d=1$.\n\nTherefore 1 is the only positive integer that divides both $p$ and $b$.",
+  "check": [
+   "You used the definition of prime to get “$d=1$ or $d=p$.”",
+   "You ruled out $d=p$ using the assumption about $b$."
+  ]
+ },
+ "13.2": {
+  "nudge": "If both entries were zero, the first column of $A$ would be zero. What would the first column of $A^2$ be?",
+  "solution": "Write $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ with $A^2=\\mathrm{Id}_2$. We must show that $a\\ne0$ or $c\\ne0$. Suppose $a=0$. We show $c\\ne0$.\n\nThe top left entry of $A^2$ is $a^2+bc$, and it equals 1. Since $a=0$, we have $bc=1$. If $c$ were 0, then $bc$ would be 0, not 1. So $c\\ne0$.\n\nTherefore $a\\ne0$ or $c\\ne0$.",
+  "check": [
+   "You assumed that one entry is zero and proved that the other is not, or showed that both cannot be zero."
+  ]
+ },
+ "13.3": {
+  "nudge": "To prove “$P$ or $Q$,” assume $P$ is false and prove $Q$. If $a\\ne0$, what can you multiply by?",
+  "solution": "Suppose $ab=0$. We must show $a=0$ or $b=0$. If $a=0$, we are done. So suppose $a\\ne0$. We show $b=0$.\n\nSince $a\\ne0$, $a$ has a multiplicative inverse $a^{-1}$. Then\n$$b=1\\cdot b=(a^{-1}a)b=a^{-1}(ab)=a^{-1}\\cdot0=0.$$\nThe last step uses $r\\cdot0=0$. So $b=0$.\n\nTherefore $a=0$ or $b=0$.",
+  "check": [
+   "You did not use the fact you are proving.",
+   "You used $a\\ne0$ to get an inverse."
+  ]
+ },
+ "13.4": {
+  "nudge": "Suppose $M$ and $M'$ are both maximums. Use “$M'\\in B$” with “$M\\ge b$ for all $b\\in B$,” and then swap them.",
+  "solution": "Maximum: Suppose $M$ and $M'$ are both maximums of $B$. Since $M$ is a maximum and $M'\\in B$, $M\\ge M'$. Since $M'$ is a maximum and $M\\in B$, $M'\\ge M$. So $M=M'$. Thus $B$ has at most one maximum.\n\nMinimum: Suppose $m$ and $m'$ are both minimums of $B$. Since $m$ is a minimum and $m'\\in B$, $m\\le m'$. Since $m'$ is a minimum and $m\\in B$, $m'\\le m$. So $m=m'$. Thus $B$ has at most one minimum.",
+  "check": [
+   "You used both parts of the definition: being in $B$ and being at least (or at most) every element.",
+   "You covered the minimum too."
+  ]
+ },
+ "13.5": {
+  "nudge": "Try $\\mathbb R$ itself, or an open interval.",
+  "solution": "No to both. The set $\\mathbb R$ is a subset of itself. For any $M\\in\\mathbb R$, the number $M+1$ is in $\\mathbb R$ and $M+1>M$, so $M$ is not a maximum. For any $m\\in\\mathbb R$, the number $m-1$ is in $\\mathbb R$ and $m-1<m$, so $m$ is not a minimum. So $\\mathbb R$ has neither a maximum nor a minimum.",
+  "check": [
+   "You gave a specific set and proved that it has no maximum and no minimum."
+  ]
+ },
+ "13.6a": {
+  "nudge": "Compare $\\sqrt2$ with $e$. Does the extra condition remove anything?",
+  "solution": "Since $\\sqrt2<2<e$, every $x\\in[e,\\pi]$ satisfies $x\\ge\\sqrt2$. So the set is $[e,\\pi]$. Its maximum is $\\pi$ and its minimum is $e$, because both numbers are in the set and $e\\le x\\le\\pi$ for all $x$ in it.",
+  "check": [
+   "You noticed that the set is all of $[e,\\pi]$."
+  ]
+ },
+ "13.6b": {
+  "nudge": "Is 3 in the set? Is there a smallest number greater than 3?",
+  "solution": "The maximum is 5, since $5\\in(3,5]$ and $x\\le5$ for all $x\\in(3,5]$.\n\nThere is no minimum. Let $m\\in(3,5]$ and let $x=\\frac{3+m}2$. Then $3<x<m\\le5$, so $x$ is in the set and is smaller than $m$. So no element of the set is a minimum.",
+  "check": [
+   "You did not give 3 as the minimum, since 3 is not in the set."
+  ]
+ },
+ "13.6c": {
+  "nudge": "The number $\\sqrt2$ is not in this set. Can you always find a rational number a bit closer to $\\sqrt2$?",
+  "solution": "There is no maximum and no minimum.\n\nCall the set $A$. A rational $q$ is in $A$ exactly when $-\\sqrt2\\le q\\le\\sqrt2$. Since $\\sqrt2$ and $-\\sqrt2$ are irrational, every $q\\in A$ satisfies $-\\sqrt2<q<\\sqrt2$.\n\nNo maximum: Let $q\\in A$. Since $\\mathbb Q$ is dense in $\\mathbb R$, there is $r\\in\\mathbb Q$ with $q<r<\\sqrt2$. Then $r\\in A$ and $r>q$, so $q$ is not a maximum.\n\nNo minimum: Let $q\\in A$. There is $r\\in\\mathbb Q$ with $-\\sqrt2<r<q$. Then $r\\in A$ and $r<q$, so $q$ is not a minimum.",
+  "check": [
+   "You used that $\\pm\\sqrt2$ are not rational, so they are not in the set."
+  ]
+ },
+ "13.6d": {
+  "nudge": "A maximum must be an element of the set.",
+  "solution": "There is no maximum and no minimum. A maximum or minimum of a set must be an element of the set, and $\\varnothing$ has no elements.",
+  "check": [
+   "You used the requirement $M\\in A$ from the definition."
+  ]
+ },
+ "13.7a": {
+  "nudge": "If the largest element is at most $x$, what about the others?",
+  "solution": "$$\\forall s\\in S,\\ s\\le x.$$",
+  "check": [
+   "You wrote $\\forall$: every element of $S$ is at most $x$."
+  ]
+ },
+ "13.7b": {
+  "nudge": "How many elements of $S$ need to be at least $x$?",
+  "solution": "$$\\exists s\\in S\\text{ such that }s\\ge x.$$",
+  "check": [
+   "You wrote $\\exists$: one element is enough."
+  ]
+ },
+ "13.7c": {
+  "nudge": "For each $t\\in T$, there must be an element of $S$ that is at least as small.",
+  "solution": "$$\\forall t\\in T\\ \\exists s\\in S\\text{ such that }s\\le t.$$\n\n(The form $\\exists s\\in S$ such that $\\forall t\\in T$, $s\\le t$ is also correct, since $s=\\min S$ works for all $t$.)",
+  "check": [
+   "The quantifier on $T$ is $\\forall$ and the one on $S$ is $\\exists$."
+  ]
+ },
+ "13.7d": {
+  "nudge": "Swap the roles of $S$ and $T$ in part (c).",
+  "solution": "$$\\forall s\\in S\\ \\exists t\\in T\\text{ such that }t\\le s.$$\n\n(The form $\\exists t\\in T$ such that $\\forall s\\in S$, $t\\le s$ is also correct.)",
+  "check": [
+   "The quantifier on $S$ is $\\forall$ and the one on $T$ is $\\exists$."
+  ]
+ },
+ "13.8": {
+  "nudge": "A maximum is at least as large as every element. Find an $x$ that gives $\\frac14$.",
+  "solution": "Let $A=\\{-x(x-1)\\mid x\\in\\mathbb R\\}$. Taking $x=\\frac12$ gives $-\\frac12\\left(\\frac12-1\\right)=\\frac14$, so $\\frac14\\in A$. A maximum is greater than or equal to every element of the set, so $\\max A\\ge\\frac14$.\n\nThe maximum does exist: for every $x\\in\\mathbb R$, $-x(x-1)=\\frac14-\\left(x-\\frac12\\right)^2\\le\\frac14$. Since $\\frac14\\in A$, in fact $\\max A=\\frac14$.",
+  "check": [
+   "You showed that $\\frac14$ is in the set by giving $x$.",
+   "You used that a maximum is at least every element."
+  ]
+ },
+ "13.9": {
+  "nudge": "Show that $T$ contains a quite negative number, and that every element of $S$ is larger than it.",
+  "solution": "Taking $x=3$ gives $(3-1)(3-5)=-4$, so $-4\\in T$. Hence $\\min T\\le-4$.\n\nFor every $x\\in\\mathbb R$, completing the square gives\n$$(x-2)(x-3)=x^2-5x+6=\\left(x-\\frac52\\right)^2-\\frac14\\ge-\\frac14.$$\nSo every element of $S$ is at least $-\\frac14$. Since $\\min S$ is an element of $S$, $\\min S\\ge-\\frac14$.\n\nTherefore $\\min T\\le-4<-\\frac14\\le\\min S$, and so $\\min T\\le\\min S$.",
+  "check": [
+   "You compared the minimums themselves, not values at the same $x$.",
+   "You justified the bound for every element of $S$."
+  ]
+ },
+ "14.1a": {
+  "nudge": "One bird that cannot fly is enough.",
+  "solution": "False. Penguins are birds and cannot fly.",
+  "check": [
+   "You answered False."
+  ]
+ },
+ "14.1b": {
+  "nudge": "Check the smallest prime.",
+  "solution": "False. The number 2 is prime and even.",
+  "check": [
+   "You answered False."
+  ]
+ },
+ "14.1c": {
+  "nudge": "The book hint gives four numbers. Put them into both sides.",
+  "solution": "False. The equation has a solution with $a=18$, $b=23$, $c=27$ and $d=146$. Exercise 14.2 shows the calculation.",
+  "check": [
+   "You answered False: a solution does exist."
+  ]
+ },
+ "14.1d": {
+  "nudge": "Compare $1-0$ and $0-1$.",
+  "solution": "False. For example, $1-0=1$ but $0-1=-1$.",
+  "check": [
+   "You answered False."
+  ]
+ },
+ "14.1e": {
+  "nudge": "Subtract the left side from the right side and look for a sum of squares.",
+  "solution": "True. The difference of the two sides is $(a-b)^2+(a-c)^2+(b-c)^2$, which is never negative.",
+  "check": [
+   "You answered True."
+  ]
+ },
+ "14.1f": {
+  "nudge": "What if $y$ is negative?",
+  "solution": "False. Take $x=0$ and $y=-1$. Then $x+y=-1<0=x$.",
+  "check": [
+   "You answered False."
+  ]
+ },
+ "14.1g": {
+  "nudge": "Try a number between 0 and 1.",
+  "solution": "False. Take $x=\\frac14$. Then $\\sqrt x=\\frac12>\\frac14$.",
+  "check": [
+   "You answered False."
+  ]
+ },
+ "14.1h": {
+  "nudge": "It works for $p=2,3,5,7$. Try the next prime.",
+  "solution": "False. The number 11 is prime, but $2^{11}-1=2047=23\\cdot89$.",
+  "check": [
+   "You answered False."
+  ]
+ },
+ "14.1i": {
+  "nudge": "Check the smallest example that includes 7, namely $5\\cdot6\\cdot7$.",
+  "solution": "False. Take $n=5\\cdot6\\cdot7=210$. It is divisible by 7, 6 and 42, but $210=28\\cdot7+14$, so 28 does not divide it.",
+  "check": [
+   "You answered False. The numbers 6 and 42 always divide $n$, but 28 may not."
+  ]
+ },
+ "14.1j": {
+  "nudge": "Is there another number equal to its own square?",
+  "solution": "False. Zero also satisfies $r^2=r$.",
+  "check": [
+   "You answered False."
+  ]
+ },
+ "14.2": {
+  "nudge": "For a false “for all” statement, give one counterexample and check it. For the true statement, start with arbitrary numbers.",
+  "solution": "(a) False. A penguin is a bird, and penguins cannot fly.\n\n(b) False. The number 2 is prime, and $2=2\\cdot1$ is even, so it is not odd.\n\n(c) False. Let $a=18$, $b=23$, $c=27$, $d=146$. Then $(a+b+c+d)^2=214^2=45796$. Also $a^2+b^2+c^2+d^2=324+529+729+21316=22898$, and $2\\cdot22898=45796$. So this is a natural number solution.\n\n(d) False. $1-0=1$ and $0-1=-1$, and $1\\ne-1$.\n\n(e) True. Fix $a,b,c\\in\\mathbb R$. Expanding shows\n$$3(a^2+b^2+c^2)-(a+b+c)^2=2a^2+2b^2+2c^2-2ab-2ac-2bc$$\n$$=(a-b)^2+(a-c)^2+(b-c)^2\\ge0.$$\nSo $(a+b+c)^2\\le3(a^2+b^2+c^2)$.\n\n(f) False. Let $x=0$ and $y=-1$. Then $x+y=-1$, which is less than $x=0$.\n\n(g) False. Let $x=\\frac14$. Then $\\sqrt x=\\frac12$ and $\\frac12>\\frac14$.\n\n(h) False. The number 11 is prime, but $2^{11}-1=2047=23\\cdot89$ is not prime.\n\n(i) False. Let $n=5\\cdot6\\cdot7=210$. This is a product of three consecutive integers and 7 divides it. But $210=28\\cdot7+14$, so 28 does not divide 210.\n\n(j) False. The real number 0 satisfies $0^2=0$, and $0\\ne1$.",
+  "check": [
+   "Only (e) is true, and your proof of (e) uses arbitrary $a,b,c$.",
+   "Every counterexample has a calculation showing that it works."
+  ]
+ },
+ "14.3a": {
+  "nudge": "A subspace must contain the zero vector. What is the zero vector here?",
+  "solution": "False. The zero vector of $\\mathbb R^{2\\times2}$ is the zero matrix $0$. It is not invertible, because $0\\cdot B=0\\ne\\mathrm{Id}_2$ for every $2\\times2$ matrix $B$. So the set of invertible matrices does not contain the zero vector, and it is not a subspace.",
+  "check": [
+   "You named one property of a subspace that fails."
+  ]
+ },
+ "14.3b": {
+  "nudge": "Trace is the sum of the diagonal entries. How does it behave with sums and scalar multiples?",
+  "solution": "True. Let $W=\\{A\\in\\mathbb R^{3\\times3}\\mid\\mathrm{tr}(A)=0\\}$. The trace is the sum of the diagonal entries, so $\\mathrm{tr}(A+B)=\\mathrm{tr}(A)+\\mathrm{tr}(B)$ and $\\mathrm{tr}(kA)=k\\,\\mathrm{tr}(A)$.\n\n(i) The zero matrix has trace $0+0+0=0$, so it is in $W$.\n\n(ii) Let $A,B\\in W$. Then $\\mathrm{tr}(A+B)=0+0=0$, so $A+B\\in W$.\n\n(iii) Let $A\\in W$ and let $k$ be a scalar. Then $\\mathrm{tr}(kA)=k\\cdot0=0$, so $kA\\in W$.\n\nTherefore $W$ is a subspace of $\\mathbb R^{3\\times3}$.",
+  "check": [
+   "You checked all three conditions."
+  ]
+ },
+ "14.3c": {
+  "nudge": "The entries of $QQ^T$ are dot products of the rows of $Q$. What must the two rows satisfy?",
+  "solution": "True. Let $Q=\\begin{bmatrix}1&1&-2\\\\1&1&1\\end{bmatrix}$. The entries of $QQ^T$ are the dot products of the rows of $Q$:\n$(1,1,-2)\\cdot(1,1,-2)=1+1+4=6$,\n$(1,1,1)\\cdot(1,1,1)=1+1+1=3$,\n$(1,1,-2)\\cdot(1,1,1)=1+1-2=0$.\nSo $QQ^T=\\begin{bmatrix}6&0\\\\0&3\\end{bmatrix}$.",
+  "check": [
+   "You gave a specific $2\\times3$ matrix and checked the product."
+  ]
+ },
+ "15.1a": {
+  "nudge": "When is “$A$ or $B$” false?",
+  "solution": "$\\neg A$ and $\\neg B$. In other words, neither $A$ nor $B$ is true.",
+  "check": [
+   "“Or” became “and.”"
+  ]
+ },
+ "15.1b": {
+  "nudge": "How many of the two must fail?",
+  "solution": "$\\neg A$ or $\\neg B$. In other words, at least one of $A$ and $B$ is false.",
+  "check": [
+   "“And” became “or.”"
+  ]
+ },
+ "15.1c": {
+  "nudge": "Use the rule from (b), and remember that $\\neg(\\neg B)$ is $B$.",
+  "solution": "$\\neg A$ or $B$.\n\n(This is logically equivalent to $A\\implies B$.)",
+  "check": [
+   "The double negative became $B$."
+  ]
+ },
+ "15.1d": {
+  "nudge": "Use the rule from (b) again.",
+  "solution": "$A$ or $B$.",
+  "check": [
+   "You simplified both double negatives."
+  ]
+ },
+ "15.2": {
+  "nudge": "Make one row for each of the four combinations of true and false. Compare the columns of the two sides.",
+  "solution": "In each line below, the two sides have the same truth value.\n\nFirst law. We compare $\\neg(P\\lor Q)$ with $(\\neg P)\\land(\\neg Q)$.\n$P$ true, $Q$ true: $P\\lor Q$ is true, so the left side is false. $\\neg P$ is false, so the right side is false.\n$P$ true, $Q$ false: $P\\lor Q$ is true, so the left side is false. $\\neg P$ is false, so the right side is false.\n$P$ false, $Q$ true: $P\\lor Q$ is true, so the left side is false. $\\neg Q$ is false, so the right side is false.\n$P$ false, $Q$ false: $P\\lor Q$ is false, so the left side is true. $\\neg P$ and $\\neg Q$ are true, so the right side is true.\n\nSecond law. We compare $\\neg(P\\land Q)$ with $(\\neg P)\\lor(\\neg Q)$.\n$P$ true, $Q$ true: $P\\land Q$ is true, so the left side is false. $\\neg P$ and $\\neg Q$ are false, so the right side is false.\n$P$ true, $Q$ false: $P\\land Q$ is false, so the left side is true. $\\neg Q$ is true, so the right side is true.\n$P$ false, $Q$ true: $P\\land Q$ is false, so the left side is true. $\\neg P$ is true, so the right side is true.\n$P$ false, $Q$ false: $P\\land Q$ is false, so the left side is true. $\\neg P$ is true, so the right side is true.\n\nThe two sides agree in all four cases, so both laws hold.",
+  "check": [
+   "You covered all four combinations for each law.",
+   "You showed the truth values of both sides."
+  ]
+ },
+ "15.3": {
+  "nudge": "Fix $x\\in X$. Let $P$ be “$x\\in A$” and $Q$ be “$x\\in B$,” and use De Morgan's laws.",
+  "solution": "First equality. Let $x\\in X$. Then\n$x\\in X\\setminus(A\\cup B)$\nif and only if it is not true that ($x\\in A$ or $x\\in B$),\nif and only if $x\\notin A$ and $x\\notin B$ (De Morgan),\nif and only if $x\\in X\\setminus A$ and $x\\in X\\setminus B$,\nif and only if $x\\in(X\\setminus A)\\cap(X\\setminus B)$.\n\nSecond equality. Let $x\\in X$. Then\n$x\\in X\\setminus(A\\cap B)$\nif and only if it is not true that ($x\\in A$ and $x\\in B$),\nif and only if $x\\notin A$ or $x\\notin B$ (De Morgan),\nif and only if $x\\in X\\setminus A$ or $x\\in X\\setminus B$,\nif and only if $x\\in(X\\setminus A)\\cup(X\\setminus B)$.\n\nAll the sets are subsets of $X$, so both equalities hold.",
+  "check": [
+   "You said where you used De Morgan's laws.",
+   "Each step works in both directions, or you proved two containments."
+  ]
+ },
+ "15.4a": {
+  "nudge": "Swap the two parts and negate each. What is the opposite of odd for an integer?",
+  "solution": "Suppose $n\\in\\mathbb Z$. If $n$ is even, then $n^2+3n-7$ is odd.",
+  "check": [
+   "You swapped and negated, and left “Suppose $n\\in\\mathbb Z$” as it was."
+  ]
+ },
+ "15.4b": {
+  "nudge": "A remainder upon dividing by 4 is 0, 1, 2 or 3. Which are left when 2 and 3 are excluded?",
+  "solution": "Suppose $m\\in\\mathbb N$. If $m$ is a perfect square, then the remainder of $m$ upon dividing by 4 is 0 or 1.",
+  "check": [
+   "“Not (2 or 3)” became “0 or 1.”"
+  ]
+ },
+ "15.4c": {
+  "nudge": "Negate “$a=0$ or $b=0$” with De Morgan's law.",
+  "solution": "Suppose $a,b\\in\\mathbb R$. If $a\\ne0$ and $b\\ne0$, then $(a+b)^2\\ne a^2+b^2$.",
+  "check": [
+   "“Or” became “and.”"
+  ]
+ },
+ "15.5": {
+  "nudge": "The contrapositive starts with “if $x=1$.” What is left to do?",
+  "solution": "We prove the contrapositive: if $x=1$, then $x^{79}-x^7+x^2=1$.\n\nSuppose $x=1$. Then $x^{79}-x^7+x^2=1-1+1=1$. This proves the contrapositive, so the original statement is true.",
+  "check": [
+   "You said that this is a proof by contraposition and stated the contrapositive."
+  ]
+ },
+ "15.6": {
+  "nudge": "Write $n=2k$ and put the expression in the form $2(\\dots)+1$.",
+  "solution": "We prove the contrapositive: if $n\\in\\mathbb Z$ is even, then $n^2+3n-7$ is odd.\n\nSuppose $n$ is even. Then $n=2k$ for some $k\\in\\mathbb Z$, so\n$$n^2+3n-7=4k^2+6k-7=2(2k^2+3k-4)+1.$$\nSince $2k^2+3k-4\\in\\mathbb Z$, $n^2+3n-7$ is odd. This proves the contrapositive, so if $n^2+3n-7$ is even, then $n$ is odd.",
+  "check": [
+   "You stated the contrapositive first.",
+   "You wrote the expression as twice an integer plus 1."
+  ]
+ },
+ "15.7": {
+  "nudge": "Let $m=k^2$ and split into the cases $k$ even and $k$ odd.",
+  "solution": "We prove the contrapositive: if $m\\in\\mathbb N$ is a perfect square, then its remainder upon dividing by 4 is 0 or 1.\n\nSuppose $m=k^2$ with $k\\in\\mathbb Z$.\n\nCase 1: $k$ is even. Then $k=2j$ for some $j\\in\\mathbb Z$, and $m=4j^2$. The remainder is 0.\n\nCase 2: $k$ is odd. Then $k=2j+1$ for some $j\\in\\mathbb Z$, and $m=4j^2+4j+1=4(j^2+j)+1$. The remainder is 1.\n\nIn both cases the remainder is 0 or 1, so it is neither 2 nor 3. This proves the contrapositive, and hence the original statement.",
+  "check": [
+   "You covered both $k$ even and $k$ odd."
+  ]
+ },
+ "15.8": {
+  "nudge": "Expand $(a+b)^2$. Which term is extra, and when is it zero?",
+  "solution": "We prove the contrapositive: if $a,b\\in\\mathbb R$ with $a\\ne0$ and $b\\ne0$, then $(a+b)^2\\ne a^2+b^2$.\n\nSuppose $a\\ne0$ and $b\\ne0$. By Exercise 13.3, $ab\\ne0$, so $2ab\\ne0$. Then\n$$(a+b)^2=a^2+2ab+b^2\\ne a^2+b^2,$$\nbecause the two sides differ by $2ab\\ne0$. This proves the contrapositive, and hence the original statement.",
+  "check": [
+   "You said why $2ab\\ne0$."
+  ]
+ },
+ "15.9": {
+  "nudge": "The negation of “3 does not divide $a$ and 3 does not divide $b$” uses “or.”",
+  "solution": "We prove the contrapositive: if 3 divides $a$ or 3 divides $b$, then 3 divides $ab$.\n\nCase 1: 3 divides $a$. Then $a=3k$ for some $k\\in\\mathbb Z$, so $ab=3(kb)$ and $kb\\in\\mathbb Z$. So 3 divides $ab$.\n\nCase 2: 3 divides $b$. Then $b=3k$ for some $k\\in\\mathbb Z$, so $ab=3(ak)$ and $ak\\in\\mathbb Z$. So 3 divides $ab$.\n\nThis proves the contrapositive, and hence the original statement.",
+  "check": [
+   "You changed “and” to “or” in the negation.",
+   "You handled both cases."
+  ]
+ },
+ "15.10": {
+  "nudge": "Start with a solution of the second equation. Factor out 5.",
+  "solution": "We prove the contrapositive: if $5ax^2+5bx+5c=0$ has a solution, then $ax^2+bx+c=0$ has a solution.\n\nSuppose $r$ is a solution of $5ax^2+5bx+5c=0$. Then $5(ar^2+br+c)=0$. Dividing by 5 gives $ar^2+br+c=0$. So $r$ is a solution of $ax^2+bx+c=0$. This proves the contrapositive, and hence the original statement.",
+  "check": [
+   "You gave the solution a name and used it in the other equation."
+  ]
+ },
+ "15.11": {
+  "nudge": "What does it mean that no container has two or more items? How many items can there be then?",
+  "solution": "We prove the contrapositive: if every container contains at most one item, then $n\\le m$.\n\nSuppose each of the $m$ containers contains at most one item. The total number of items is the sum of the numbers of items in the containers. This is a sum of $m$ numbers that are each at most 1, so $n\\le m\\cdot1=m$. This proves the contrapositive, and hence the pigeonhole principle.",
+  "check": [
+   "You negated “at least one container has two or more” as “every container has at most one.”"
+  ]
+ },
+ "15.12": {
+  "nudge": "Suppose every chicken weighs less than $\\frac pc$. What can you say about the total weight?",
+  "solution": "We prove the contrapositive: if every one of $c$ chickens weighs less than $p/c$ pounds, then the chickens do not weigh $p$ pounds in total.\n\nLet the weights be $w_1,\\dots,w_c$ and suppose $w_i<\\frac pc$ for each $i$. Adding these $c$ inequalities gives\n$$w_1+\\cdots+w_c<c\\cdot\\frac pc=p.$$\nSo the total weight is less than $p$, and in particular it is not $p$. This proves the contrapositive, and hence the additive chicken principle.",
+  "check": [
+   "You negated “there is a chicken that weighs at least $p/c$” correctly.",
+   "You added $c$ inequalities."
+  ]
+ },
+ "15.13": {
+  "nudge": "Use hedgehogs as items and numbers of spines as containers. How many whole numbers are there from 3,000 to 5,000?",
+  "solution": "The number of spines is an integer from 3,000 to 5,000, so there are at most $5000-3000+1=2001$ possible values. Think of each value as a container, and put each hedgehog into the container for its number of spines. There are at least 140,000 hedgehogs and only 2,001 containers. Since $140{,}000>2{,}001$, the pigeonhole principle says that some container has at least two hedgehogs. These have the same number of spines.\n\nBonus: Some number of spines is shared by at least 70 hedgehogs. If every container had at most 69 hedgehogs, there would be at most $69\\cdot2001=138{,}069$ hedgehogs, which is less than 140,000. So some container has at least 70.",
+  "check": [
+   "You counted 2,001 possible values, not 2,000.",
+   "You used the low estimate, 140,000, to be safe."
+  ]
+ },
+ "15.14": {
+  "nudge": "Suppose a nontrivial combination of $\\vec u+\\vec v$ and $\\vec u-\\vec v$ is $\\vec0$. Regroup it in terms of $\\vec u$ and $\\vec v$.",
+  "solution": "We prove the contrapositive: if $\\vec u+\\vec v$ and $\\vec u-\\vec v$ are linearly dependent, then $\\vec u$ and $\\vec v$ are linearly dependent.\n\nSuppose $\\vec u+\\vec v$ and $\\vec u-\\vec v$ are linearly dependent. Then there are $a,b\\in\\mathbb R$, not both zero, with $a(\\vec u+\\vec v)+b(\\vec u-\\vec v)=\\vec0$. Regrouping gives\n$$(a+b)\\vec u+(a-b)\\vec v=\\vec0.$$\nSuppose both coefficients were zero. Then $a+b=0$ and $a-b=0$. Adding gives $2a=0$, so $a=0$ and then $b=0$, which is false. So $a+b$ and $a-b$ are not both zero, and $\\vec u$ and $\\vec v$ are linearly dependent.\n\nThis proves the contrapositive, and hence the original statement.",
+  "check": [
+   "You showed that the new coefficients are not both zero."
+  ]
+ },
+ "16.1": {
+  "nudge": "Follow the proof that $\\sqrt2$ is irrational. First show that if 3 divides $a^2$, then 3 divides $a$.",
+  "solution": "This is a proof by contradiction. Suppose $s^2=3$ and $s\\in\\mathbb Q$. Write $s=\\frac ab$ in lowest terms with $a\\in\\mathbb Z$ and $b\\in\\mathbb N$. Then $a^2=3b^2$, so 3 divides $a^2$.\n\nWe claim that 3 divides $a$. If not, then $a=3k+1$ or $a=3k-1$ for some $k\\in\\mathbb Z$, so $a^2=9k^2\\pm6k+1=3(3k^2\\pm2k)+1$, which is not a multiple of 3. This is false, so 3 divides $a$.\n\nWrite $a=3k$ with $k\\in\\mathbb Z$. Then $9k^2=3b^2$, so $b^2=3k^2$, and 3 divides $b^2$. By the same argument, 3 divides $b$. So 3 divides both $a$ and $b$, which contradicts that $\\frac ab$ is in lowest terms.\n\nTherefore, if $s^2=3$, then $s\\notin\\mathbb Q$.",
+  "check": [
+   "You assumed lowest terms and contradicted it.",
+   "You justified the step from “3 divides $a^2$” to “3 divides $a$.”"
+  ]
+ },
+ "16.2": {
+  "nudge": "Assume $a^3$ is even and $a$ is odd. Cube $2k+1$.",
+  "solution": "This is a proof by contradiction. Suppose $a\\in\\mathbb N$, $a^3$ is even, and $a$ is not even. Then $a$ is odd, so $a=2k+1$ for some $k\\in\\mathbb Z$. Then\n$$a^3=8k^3+12k^2+6k+1=2(4k^3+6k^2+3k)+1,$$\nso $a^3$ is odd. This contradicts that $a^3$ is even. Therefore, if $a^3$ is even, then $a$ is even.",
+  "check": [
+   "You wrote down both assumptions.",
+   "You named the contradiction."
+  ]
+ },
+ "16.3": {
+  "nudge": "If $\\alpha-q$ were rational, what could you say about $(\\alpha-q)+q$?",
+  "solution": "This is a proof by contradiction. Suppose $\\alpha\\in\\mathbb R\\setminus\\mathbb Q$, $q\\in\\mathbb Q$, and $\\alpha-q$ is not in $\\mathbb R\\setminus\\mathbb Q$. Since $\\alpha-q$ is a real number, $\\alpha-q\\in\\mathbb Q$.\n\nThe sum of two rational numbers is rational, so $\\alpha=(\\alpha-q)+q\\in\\mathbb Q$. This contradicts that $\\alpha$ is irrational. Therefore $\\alpha-q\\in\\mathbb R\\setminus\\mathbb Q$.",
+  "check": [
+   "You used that the sum of two rational numbers is rational."
+  ]
+ },
+ "16.4": {
+  "nudge": "Suppose $\\sin t+\\cos t<1$ for some $t$ and square both sides. Why is squaring allowed?",
+  "solution": "This is a proof by contradiction. Suppose there is $t\\in[0,\\pi/2]$ with $\\sin t+\\cos t<1$. Both $\\sin t$ and $\\cos t$ are nonnegative on $[0,\\pi/2]$, so $0\\le\\sin t+\\cos t<1$. By the fact in the book hint, $(\\sin t+\\cos t)^2<1$. Expanding and using $\\sin^2t+\\cos^2t=1$,\n$$1+2\\sin t\\cos t<1.$$\nSo $2\\sin t\\cos t<0$. But $\\sin t\\ge0$ and $\\cos t\\ge0$, so $2\\sin t\\cos t\\ge0$. This is a contradiction.\n\nTherefore $\\sin(t)+\\cos(t)\\ge1$ for every $t\\in[0,\\pi/2]$.",
+  "check": [
+   "You negated “for every $t$” as “there is a $t$.”",
+   "You said why the sum is nonnegative before squaring."
+  ]
+ },
+ "16.5": {
+  "nudge": "Suppose there are two roots $a<b$. Apply Rolle's Theorem and look at the sign of $f'$.",
+  "solution": "This is a proof by contradiction. Suppose $f$ has more than one real root. Then there are $a<b$ with $f(a)=0=f(b)$. Since $f$ is a polynomial, it is continuous on $[a,b]$ and differentiable on $(a,b)$. By Rolle's Theorem there is $d\\in(a,b)$ with $f'(d)=0$.\n\nBut $f'(x)=27x^8+12x^2+42$. Since $x^8\\ge0$ and $x^2\\ge0$, $f'(x)\\ge42>0$ for all $x\\in\\mathbb R$. So $f'(d)\\ne0$, a contradiction.\n\nTherefore $f$ cannot have more than one real root.",
+  "check": [
+   "You checked the conditions of Rolle's Theorem.",
+   "You showed that $f'$ is never zero."
+  ]
+ },
+ "16.6": {
+  "nudge": "Which number divides both 21 and 35?",
+  "solution": "This is a proof by contradiction. Suppose there are integers $a,b$ with $21a+35b=1$. Then $7(3a+5b)=1$. Since $3a+5b\\in\\mathbb Z$, this says that 7 divides 1. But the only positive integer that divides 1 is 1 itself. This is a contradiction.\n\nTherefore there are no integers $a,b$ with $21a+35b=1$.",
+  "check": [
+   "You factored out 7 and said that $3a+5b$ is an integer."
+  ]
+ },
+ "16.7": {
+  "nudge": "Suppose $a$ and $b$ are not both zero and the combination is $\\vec0$. Solve the two equations.",
+  "solution": "This is a proof by contradiction. Suppose the vectors are linearly dependent. Then there are $a,b\\in\\mathbb R$, not both zero, with\n$$a\\begin{bmatrix}3\\\\2\\end{bmatrix}+b\\begin{bmatrix}2\\\\-2\\end{bmatrix}=\\begin{bmatrix}0\\\\0\\end{bmatrix}.$$\nSo $3a+2b=0$ and $2a-2b=0$. Adding these gives $5a=0$, so $a=0$. Then $2b=0$, so $b=0$. This contradicts that $a$ and $b$ are not both zero.\n\nTherefore the vectors are linearly independent.",
+  "check": [
+   "You assumed that the coefficients are not both zero and contradicted it."
+  ]
+ },
+ "16.8": {
+  "nudge": "Suppose $a$ and $b$ are both odd. What are the remainders of $a^2+b^2$ and of $c^2$ when divided by 4?",
+  "solution": "This is a proof by contradiction. Suppose there are integers $a,b,c$ with $a^2+b^2=c^2$ and with $a$ and $b$ both odd.\n\nThe square of an odd integer $2k+1$ is $4(k^2+k)+1$, and the square of an even integer $2k$ is $4k^2$. So every square has remainder 0 or 1 when divided by 4, and odd squares have remainder 1.\n\nSince $a$ and $b$ are odd, $a^2=4m+1$ and $b^2=4n+1$ for some $m,n\\in\\mathbb Z$. So $c^2=a^2+b^2=4(m+n)+2$ has remainder 2 when divided by 4. But a square has remainder 0 or 1. This is a contradiction.\n\nTherefore, if $a^2+b^2=c^2$, then $a$ is even or $b$ is even.",
+  "check": [
+   "You negated “$a$ is even or $b$ is even” as “both are odd.”",
+   "You showed which remainders squares can have."
+  ]
+ },
+ "17.1": {
+  "nudge": "Add $r^{n+1}$ to both sides of the statement for $n$, and put the right side over the denominator $1-r$.",
+  "solution": "Fix $r\\in\\mathbb R\\setminus\\{1\\}$. We prove by induction that the formula holds for all integers $n\\ge0$, and so in particular for all $n\\in\\mathbb N$.\n\nBase case ($n=0$): The left side is 1. The right side is $\\frac{1-r}{1-r}=1$.\n\nInductive step: Suppose the formula holds for some $n\\ge0$. Then, using the inductive hypothesis in the first step,\n$$1+r+\\cdots+r^n+r^{n+1}=\\frac{1-r^{n+1}}{1-r}+r^{n+1}$$\n$$=\\frac{1-r^{n+1}+r^{n+1}-r^{n+2}}{1-r}=\\frac{1-r^{n+2}}{1-r}.$$\nThis is the formula for $n+1$.\n\nTherefore the statement holds for all $n$ by induction.",
+  "check": [
+   "You showed where you used the inductive hypothesis.",
+   "You noted that $r\\ne1$ makes the denominator nonzero."
+  ]
+ },
+ "17.2": {
+  "nudge": "What is the next odd number after $2j-1$? Add it to $j^2$.",
+  "solution": "We use induction on $j$.\n\nBase case ($j=1$): The left side is 1, and $1^2=1$.\n\nInductive step: Suppose $1+3+\\cdots+(2j-1)=j^2$ for some $j\\in\\mathbb N$. The next term is $2(j+1)-1=2j+1$. By the inductive hypothesis,\n$$1+3+\\cdots+(2j-1)+(2j+1)=j^2+2j+1=(j+1)^2.$$\nThis is the statement for $j+1$.\n\nTherefore the statement holds for all $j\\in\\mathbb N$ by induction.",
+  "check": [
+   "You added $2j+1$, not $2j$.",
+   "You ended with $(j+1)^2$."
+  ]
+ },
+ "17.3a": {
+  "nudge": "Is there a “next” rational number after $r$?",
+  "solution": "Not applicable. The statement is about all nonnegative rational numbers $r$, not about natural numbers. There is no “next” rational number after $r$, so a step from $r$ to $r+1$ would miss most of them. A direct proof works (Exercise 17.4).",
+  "check": [
+   "You explained that the step from one case to the next does not reach every $r$."
+  ]
+ },
+ "17.3b": {
+  "nudge": "Which set does $n$ range over?",
+  "solution": "Applicable. The statement is about all $n\\in\\mathbb N$, and the sum for $n+1$ is the sum for $n$ plus one more term, $2^{n+1}$.",
+  "check": [
+   "You noticed “$\\forall n\\in\\mathbb N$.”"
+  ]
+ },
+ "17.3c": {
+  "nudge": "This asks for one $m$, not for all $m$.",
+  "solution": "Not applicable. It is an existence statement, so one example proves it. For instance, $m=1$ gives $1+1-2=0$, and 7 divides 0.",
+  "check": [
+   "You noticed the quantifier $\\exists$."
+  ]
+ },
+ "17.3d": {
+  "nudge": "Which set does $k$ range over?",
+  "solution": "Applicable. The statement is about all $k\\in\\mathbb N$, and $(k+1)!=(k+1)\\cdot k!$ connects one case with the next.",
+  "check": [
+   "You noticed “$\\forall k\\in\\mathbb N$.”"
+  ]
+ },
+ "17.3e": {
+  "nudge": "There are three variables. Which one is a natural number?",
+  "solution": "Applicable. Fix $a$ and $c$, and use induction on $n\\in\\mathbb N$. The step works because $a^{n+1}=a^n\\cdot a$.",
+  "check": [
+   "You said that the induction is on $n$, with $a$ and $c$ fixed."
+  ]
+ },
+ "17.4": {
+  "nudge": "For (a), solve $s^2-1=r$ for $s$. For (e), multiply inequalities between positive numbers.",
+  "solution": "Statement (a), direct proof: Fix $r\\in\\mathbb Q_{\\ge0}$. Then $r+1\\ge1>0$, so $s=\\sqrt{r+1}$ is a real number, and $s^2-1=(r+1)-1=r$. Since $r$ was arbitrary, the statement holds.\n\nStatement (e), by induction on $n$: Fix $a,c\\in\\mathbb R_{>0}$ with $a<c$.\n\nBase case ($n=1$): $a^1=a<c=c^1$.\n\nInductive step: Suppose $a^n<c^n$ for some $n\\in\\mathbb N$. Since $a>0$, multiplying by $a$ gives $a^{n+1}<a\\,c^n$. Since $a<c$ and $c^n>0$, we have $a\\,c^n<c\\cdot c^n=c^{n+1}$. So $a^{n+1}<c^{n+1}$.\n\nTherefore $a^n<c^n$ for all $n\\in\\mathbb N$ by induction.",
+  "check": [
+   "You proved both statements.",
+   "You used that $a$ and $c^n$ are positive."
+  ]
+ },
+ "17.5": {
+  "nudge": "Compare $\\int_n^{n+1}\\frac1t\\,dt$ with the area of a rectangle of width 1 and height $\\frac1{n+1}$.",
+  "solution": "We use induction on $n\\ge2$.\n\nFirst, a fact. For $m\\in\\mathbb N$ and $t\\in[m,m+1]$ we have $\\frac1t\\ge\\frac1{m+1}$, so\n$$\\int_m^{m+1}\\frac1t\\,dt\\ge\\frac1{m+1}.$$\n\nBase case ($n=2$): By the fact with $m=1$, $\\ln(2)=\\int_1^2\\frac1t\\,dt\\ge\\frac12$.\n\nInductive step: Suppose $\\ln(n)\\ge\\frac12+\\cdots+\\frac1n$ for some $n\\ge2$. By the inductive hypothesis and the fact with $m=n$,\n$$\\ln(n+1)=\\ln(n)+\\int_n^{n+1}\\frac1t\\,dt\\ge\\left(\\frac12+\\cdots+\\frac1n\\right)+\\frac1{n+1}.$$\nThis is the statement for $n+1$.\n\nTherefore the statement holds for all $n\\ge2$ by induction.",
+  "check": [
+   "Your base case is $n=2$.",
+   "You justified the lower bound for the integral."
+  ]
+ },
+ "17.6": {
+  "nudge": "Differentiate the formula for $f^{(m)}$ once. What is $m\\cdot(m-1)!$?",
+  "solution": "We use induction on $m$. Throughout, $x>-1$.\n\nBase case ($m=1$): $f'(x)=\\frac1{1+x}$. The formula gives $(-1)^2\\frac{0!}{(1+x)^1}=\\frac1{1+x}$.\n\nInductive step: Suppose $f^{(m)}(x)=(-1)^{m+1}\\frac{(m-1)!}{(1+x)^m}$ for some $m\\in\\mathbb N$ and all $x>-1$. Differentiating and using the inductive hypothesis,\n$$f^{(m+1)}(x)=(-1)^{m+1}(m-1)!\\cdot(-m)(1+x)^{-m-1}=(-1)^{m+2}\\frac{m!}{(1+x)^{m+1}}.$$\nThis is the formula for $m+1$.\n\nTherefore the statement holds for all $m\\in\\mathbb N$ by induction.",
+  "check": [
+   "You used $m\\cdot(m-1)!=m!$.",
+   "The extra minus sign changed $(-1)^{m+1}$ to $(-1)^{m+2}$."
+  ]
+ },
+ "17.7": {
+  "nudge": "Integrate by parts on $[0,b]$ with $u=x^{n+1}$, then let $b\\to\\infty$.",
+  "solution": "We prove by induction that the formula holds for all integers $n\\ge0$, and so in particular for all $n\\in\\mathbb N$.\n\nBase case ($n=0$): $\\int_0^\\infty e^{-x}\\,dx=\\lim_{b\\to\\infty}(1-e^{-b})=1=0!$.\n\nInductive step: Suppose $\\int_0^\\infty x^ne^{-x}\\,dx=n!$ for some $n\\ge0$. For $b>0$, integrate by parts with $u=x^{n+1}$ and $v=-e^{-x}$:\n$$\\int_0^bx^{n+1}e^{-x}\\,dx=-b^{n+1}e^{-b}+(n+1)\\int_0^bx^ne^{-x}\\,dx.$$\nAs $b\\to\\infty$, $b^{n+1}e^{-b}\\to0$, because the exponential grows faster than any power. By the inductive hypothesis the last integral approaches $n!$. So\n$$\\int_0^\\infty x^{n+1}e^{-x}\\,dx=0+(n+1)\\,n!=(n+1)!.$$\n\nTherefore the statement holds for all $n\\in\\mathbb N$ by induction.",
+  "check": [
+   "You treated the improper integral as a limit.",
+   "You said why the boundary term goes to 0."
+  ]
+ },
+ "17.8": {
+  "nudge": "Multiply the inequality for $\\ell$ by $1+x$. Why does its direction stay the same?",
+  "solution": "Fix $x\\ge-1$. We use induction on $\\ell\\ge0$.\n\nBase case ($\\ell=0$): $(1+x)^0=1$ and $1+0\\cdot x=1$, so the inequality holds.\n\nInductive step: Suppose $(1+x)^\\ell\\ge1+\\ell x$ for some $\\ell\\ge0$. Since $x\\ge-1$, $1+x\\ge0$, so multiplying by $1+x$ preserves the inequality:\n$$(1+x)^{\\ell+1}\\ge(1+\\ell x)(1+x)=1+(\\ell+1)x+\\ell x^2\\ge1+(\\ell+1)x.$$\nThe last step uses $\\ell x^2\\ge0$. This is the statement for $\\ell+1$.\n\nTherefore the statement holds for all integers $\\ell\\ge0$ by induction. Since $x\\ge-1$ was arbitrary, the result follows.",
+  "check": [
+   "You used $x\\ge-1$ and said where.",
+   "You dropped $\\ell x^2$ because it is nonnegative."
+  ]
+ },
+ "17.9": {
+  "nudge": "Fix one element $y_0$. Each subset either contains $y_0$ or does not. How do the two kinds match up?",
+  "solution": "We use induction on $n\\ge0$.\n\nBase case ($n=0$): Then $Y=\\varnothing$. Its only subset is $\\varnothing$, so $\\mathcal P(Y)$ has $1=2^0$ element.\n\nInductive step: Suppose that for some $n\\ge0$ every set with $n$ elements has a power set with $2^n$ elements. Let $Y$ have $n+1$ elements. Then $Y\\ne\\varnothing$, so fix $y_0\\in Y$ and let $Y'=Y\\setminus\\{y_0\\}$, which has $n$ elements.\n\nEvery subset of $Y$ either does not contain $y_0$ or contains it, and never both. The subsets that do not contain $y_0$ are exactly the subsets of $Y'$, and by the inductive hypothesis there are $2^n$ of them. The subsets that contain $y_0$ are exactly the sets $S\\cup\\{y_0\\}$ with $S\\subseteq Y'$. Different $S$ give different sets, since removing $y_0$ gives back $S$. So there are also $2^n$ of these.\n\nTherefore $\\mathcal P(Y)$ has $2^n+2^n=2^{n+1}$ elements. The statement holds for all $n\\ge0$ by induction.",
+  "check": [
+   "Your base case is the empty set.",
+   "You explained why the two kinds of subsets are equal in number."
+  ]
+ },
+ "17.10": {
+  "nudge": "During one more year the balance grows by the factor $1+I$, and then you add $P$.",
+  "solution": "In the last year, the balance $F(n)$ grows by the factor $1+I$, and then a payment of $P$ is made. So\n$$F(n+1)=(1+I)F(n)+P.$$\nAt the end of the first year there is just one payment, so $F(1)=P$.\n\nSuppose $I\\ne0$. We use induction on $n$.\n\nBase case ($n=1$): $P\\cdot\\frac{(1+I)^1-1}I=P\\cdot\\frac II=P=F(1)$.\n\nInductive step: Suppose $F(n)=P\\cdot\\frac{(1+I)^n-1}I$ for some $n\\in\\mathbb N$. By the inductive hypothesis,\n$$F(n+1)=(1+I)\\cdot P\\cdot\\frac{(1+I)^n-1}I+P=P\\cdot\\frac{(1+I)^{n+1}-(1+I)+I}I=P\\cdot\\frac{(1+I)^{n+1}-1}I.$$\n\nTherefore the formula holds for all $n\\in\\mathbb N$ by induction.\n\nIf $I=0$, the money does not grow, so the balance is just the sum of the $n$ payments: $F(n)=nP$.",
+  "check": [
+   "You explained the rule $F(n+1)=(1+I)F(n)+P$.",
+   "You answered the case $I=0$."
+  ]
+ },
+ "17.11": {
+  "nudge": "Expand the determinant along the first column. What does the smaller matrix look like?",
+  "solution": "We use induction on $n$.\n\nBase case ($n=1$): The determinant of the $1\\times1$ matrix $(a_{11})$ is $a_{11}$, its only diagonal entry.\n\nInductive step: Suppose the statement holds for all upper triangular $n\\times n$ matrices, for some $n\\in\\mathbb N$. Let $A$ be an upper triangular $(n+1)\\times(n+1)$ matrix with diagonal entries $a_{11},\\dots,a_{n+1,n+1}$. Below $a_{11}$, every entry of the first column is 0. Expanding along the first column gives\n$$\\det(A)=a_{11}\\det(A'),$$\nwhere $A'$ is $A$ with its first row and first column removed. The matrix $A'$ is an upper triangular $n\\times n$ matrix with diagonal entries $a_{22},\\dots,a_{n+1,n+1}$. By the inductive hypothesis, $\\det(A')=a_{22}\\cdots a_{n+1,n+1}$. So\n$$\\det(A)=a_{11}a_{22}\\cdots a_{n+1,n+1}.$$\n\nTherefore the statement holds for all $n\\in\\mathbb N$ by induction.",
+  "check": [
+   "You said why only one term of the expansion remains.",
+   "You noted that the smaller matrix is again upper triangular."
+  ]
+ },
+ "18.1": {
+  "nudge": "Write the area as $\\frac12xy$, and use the Pythagorean Theorem to replace $z^2$.",
+  "solution": "Since $x$ and $y$ are the legs of a right triangle, the area of $A$ is $\\frac12xy$. By assumption, $\\frac12xy=\\frac{z^2}4$, so $2xy=z^2$. By the Pythagorean Theorem, $z^2=x^2+y^2$. So $2xy=x^2+y^2$, and\n$$0=x^2-2xy+y^2=(x-y)^2.$$\nTherefore $x-y=0$, so $x=y$, and $A$ is isosceles.",
+  "check": [
+   "You named the Pythagorean Theorem.",
+   "You started from the given area and did not assume $x=y$."
+  ]
+ },
+ "18.2": {
+  "nudge": "Multiply $\\frac1{a+bi}$ on top and bottom by $a-bi$. Then check your answer.",
+  "solution": "Since $a+bi\\ne0$, $a$ and $b$ are not both zero, so $a^2+b^2>0$. Let\n$$c=\\frac a{a^2+b^2},\\qquad d=\\frac{-b}{a^2+b^2},$$\nwhich are real numbers. Then\n$$(a+bi)(c+di)=\\frac{(a+bi)(a-bi)}{a^2+b^2}=\\frac{a^2+b^2}{a^2+b^2}=1.$$\nSo the multiplicative inverse of $a+bi$ is\n$$\\frac a{a^2+b^2}-\\frac b{a^2+b^2}\\,i.$$",
+  "check": [
+   "You said why $a^2+b^2\\ne0$.",
+   "You checked the product.",
+   "Your answer is in the form $c+di$."
+  ]
+ },
+ "18.3": {
+  "nudge": "Compare the triangles $ABE$ and $CBD$. Which angle do they share?",
+  "solution": "Here $\\angle A$ means $\\angle BAE$, the angle at $A$ in triangle $ABE$, and $\\angle C$ means $\\angle BCD$, the angle at $C$ in triangle $CBD$. (If they meant the whole angles of triangle $ABC$, the assumption would say nothing about where $D$ and $E$ are, and the claim could be false.)\n\nConsider triangles $ABE$ and $CBD$. We have:\n$\\angle BAE\\cong\\angle BCD$, by assumption;\n$\\overline{AB}\\cong\\overline{CB}$, by assumption;\n$\\angle ABE\\cong\\angle CBD$, since both are the angle at $B$.\n\nBy angle-side-angle, triangle $ABE$ is congruent to triangle $CBD$. So the corresponding sides $\\overline{BE}$ and $\\overline{BD}$ are congruent.\n\nSince $D$ lies on $\\overline{AB}$ and $E$ lies on $\\overline{BC}$, using lengths we get\n$$AD=AB-BD=BC-BE=EC.$$\nTherefore $\\overline{AD}\\cong\\overline{EC}$.",
+  "check": [
+   "You named the two triangles and the congruence rule (angle-side-angle).",
+   "You finished by subtracting lengths."
+  ]
+ },
+ "18.4a": {
+  "nudge": "Suppose $(g\\circ f)(a)=(g\\circ f)(b)$. Which function's injectivity can you use first?",
+  "solution": "Suppose $f$ and $g$ are injective. Let $a,b\\in S$ and suppose $(g\\circ f)(a)=(g\\circ f)(b)$. Then $g(f(a))=g(f(b))$. Since $g$ is injective, $f(a)=f(b)$. Since $f$ is injective, $a=b$. Therefore $g\\circ f$ is injective.",
+  "check": [
+   "You used $g$ first and then $f$."
+  ]
+ },
+ "18.4b": {
+  "nudge": "Start with $u\\in U$. Find an element of $T$ that maps to it, then an element of $S$.",
+  "solution": "Suppose $f$ and $g$ are surjective. Fix $u\\in U$. Since $g$ is surjective, there is $t\\in T$ with $g(t)=u$. Since $f$ is surjective, there is $s\\in S$ with $f(s)=t$. Then $(g\\circ f)(s)=g(f(s))=g(t)=u$. Since $u$ was arbitrary, $g\\circ f$ is surjective.",
+  "check": [
+   "You started with an arbitrary element of $U$.",
+   "You used $g$ first and then $f$."
+  ]
+ },
+ "18.5": {
+  "nudge": "Write $2^{ab}-1=(2^a)^b-1$ and use the geometric sum formula. Do not forget $n=1$.",
+  "solution": "Let $n\\in\\mathbb N$ and suppose $n$ is not prime.\n\nCase 1: $n=1$. Then $2^n-1=1$, which is not prime.\n\nCase 2: $n>1$. Since $n$ is not prime, $n=ab$ for some integers $a,b$ with $1<a<n$ and $1<b<n$. By the geometric sum formula (Exercise 17.1) with $r=2^a$,\n$$2^n-1=(2^a)^b-1=(2^a-1)\\left(1+2^a+2^{2a}+\\cdots+2^{(b-1)a}\\right).$$\nBoth factors are integers. Since $a>1$, $2^a-1\\ge3>1$. Since $b>1$, the second factor is at least $1+2^a>1$. So $2^n-1$ is a product of two integers greater than 1, and it is not prime.",
+  "check": [
+   "You handled $n=1$.",
+   "You showed that both factors are greater than 1."
+  ]
+ },
+ "18.6a": {
+  "nudge": "Write $a=dk$ and $b=d\\ell$.",
+  "solution": "Suppose $a+b=c$ and $d$ divides both $a$ and $b$. Then $a=dk$ and $b=d\\ell$ for some $k,\\ell\\in\\mathbb Z$. So $c=a+b=dk+d\\ell=d(k+\\ell)$. Since $k+\\ell\\in\\mathbb Z$, $d$ divides $c$.",
+  "check": [
+   "You used different letters $k$ and $\\ell$.",
+   "You noted that $k+\\ell$ is an integer."
+  ]
+ },
+ "18.6b": {
+  "nudge": "Write $b=ak$ and $c=b\\ell$, and then substitute.",
+  "solution": "Suppose $a$ divides $b$ and $b$ divides $c$. Then $b=ak$ and $c=b\\ell$ for some $k,\\ell\\in\\mathbb Z$. So $c=(ak)\\ell=a(k\\ell)$. Since $k\\ell\\in\\mathbb Z$, $a$ divides $c$.",
+  "check": [
+   "You used the definition of “divides,” not fractions."
+  ]
+ },
+ "18.7": {
+  "nudge": "Factor $2n^2-7n+6$. Which of the two solutions is an integer?",
+  "solution": "Suppose $n$ is an integer with $2n^2-7n+6=0$. Factoring gives $(2n-3)(n-2)=0$. So $2n-3=0$ or $n-2=0$. If $2n-3=0$, then $n=\\frac32$, which is not an integer. So $n-2=0$ and $n=2$. Then\n$$3n^2-5n=3\\cdot4-5\\cdot2=12-10=2.$$",
+  "check": [
+   "You used that $n$ is an integer to rule out $\\frac32$."
+  ]
+ },
+ "18.8": {
+  "nudge": "Write $c^n=c^{n-2}\\cdot c^2$ and use $c^2=a^2+b^2$.",
+  "solution": "Since the triangle is nondegenerate, $a,b>0$. By the Pythagorean Theorem, $c^2=a^2+b^2$. So $c^2>a^2$ and $c^2>b^2$, and since all are positive, $c>a$ and $c>b$.\n\nLet $n\\in\\mathbb Z_{>2}$. Then $n-2\\ge1$. By Exercise 17.3(e), $c^{n-2}>a^{n-2}$ and $c^{n-2}>b^{n-2}$. So\n$$c^n=c^{n-2}c^2=c^{n-2}a^2+c^{n-2}b^2>a^{n-2}a^2+b^{n-2}b^2=a^n+b^n.$$\n\nThe same result holds for $n\\in\\mathbb R_{>2}$. Then $n-2>0$, and for a positive exponent $s$ the function $t\\mapsto t^s$ is strictly increasing on $\\mathbb R_{>0}$. So again $c^{n-2}>a^{n-2}$ and $c^{n-2}>b^{n-2}$, and the same calculation works.",
+  "check": [
+   "You used $a^2>0$ and $b^2>0$ to keep the inequality strict.",
+   "You answered the question about real $n$."
+  ]
+ },
+ "18.9": {
+  "nudge": "Multiply out the right side and look for terms that cancel.",
+  "solution": "Fix $a,b\\in\\mathbb R$ and $n\\in\\mathbb N$. (Here $0^0=1$, as in Exercise 17.8.) Multiplying out,\n$$(b-a)\\sum_{j=1}^na^{j-1}b^{n-j}=\\sum_{j=1}^na^{j-1}b^{n-j+1}-\\sum_{j=1}^na^jb^{n-j}.$$\nIn the first sum, the $j=1$ term is $b^n$. In the second sum, the $j=n$ term is $a^n$. So this equals\n$$b^n+\\sum_{j=2}^na^{j-1}b^{n-j+1}-\\sum_{j=1}^{n-1}a^jb^{n-j}-a^n.$$\nReplacing $j$ by $j-1$ in the last sum turns it into $\\sum_{j=2}^na^{j-1}b^{n-j+1}$. So the two sums cancel, and we get $b^n-a^n$.\n\nHow it is related to the other exercises:\nExercises 6.12 and 11.7 use the case $n=3$, which is $b^3-a^3=(b-a)(b^2+ab+a^2)$. Exercise 12.6 shows when the second factor is 0.\nExercise 17.1 is the case with exponent $n+1$, $a=r$ and $b=1$, after dividing by $1-r$.\nExercise 17.3(b) is the special case $r=2$ of Exercise 17.1.\nExercise 18.5 uses the identity with $b$ replaced by $2^a$ and $a$ replaced by 1.",
+  "check": [
+   "You showed exactly which terms cancel.",
+   "You connected the identity to each of the listed exercises."
+  ]
+ },
+ "18.10": {
+  "nudge": "Take the determinant of both sides of $MM^{-1}=\\mathrm{Id}_n$.",
+  "solution": "Let $M$ be an invertible $n\\times n$ matrix. Then $MM^{-1}=\\mathrm{Id}_n$. Taking determinants and using the given fact,\n$$\\det(M)\\det(M^{-1})=\\det(MM^{-1})=\\det(\\mathrm{Id}_n)=1.$$\nSo $\\det(M)\\ne0$, since otherwise the left side would be 0. Dividing by $\\det(M)$ gives $\\det(M^{-1})=(\\det M)^{-1}$.",
+  "check": [
+   "You showed that $\\det(M)\\ne0$ before dividing."
+  ]
+ },
+ "18.11": {
+  "nudge": "For one direction, multiply by powers of 10 and subtract so that the repeating part cancels. For the other, how many different remainders can long division have?",
+  "solution": "We may assume $\\alpha\\ge0$, since changing the sign changes neither property. A terminating decimal is a repeating one that ends in repeating 0s.\n\n($\\Rightarrow$) Suppose the decimal expansion of $\\alpha$ is repeating. So after the first $k$ decimal places, a block of $p\\ge1$ digits repeats forever. Then $10^k\\alpha$ and $10^{k+p}\\alpha$ have the same digits after the decimal point, so their difference\n$$M=10^{k+p}\\alpha-10^k\\alpha$$\nis an integer. Since $10^{k+p}-10^k$ is a nonzero integer,\n$$\\alpha=\\frac M{10^{k+p}-10^k}\\in\\mathbb Q.$$\n\n($\\Leftarrow$) Suppose $\\alpha\\in\\mathbb Q$. Write $\\alpha=\\frac cd$ with $c,d\\in\\mathbb Z$, $c\\ge0$ and $d>0$. Compute the decimal expansion by long division. After the whole-number part, each step takes the current remainder $r$, divides $10r$ by $d$ to get the next digit, and leaves a new remainder. So each remainder determines all of the digits that follow it.\n\nEvery remainder is in $\\{0,1,\\dots,d-1\\}$. If some remainder is 0, every later digit is 0 and the expansion terminates. Otherwise, there are only $d-1$ possible remainders, so by the pigeonhole principle some remainder occurs twice among the first $d$ of them. From the second time on, the digits repeat those that followed the first time. So the expansion is repeating.\n\nTherefore $\\alpha$ has a terminating or repeating decimal expansion if and only if $\\alpha\\in\\mathbb Q$.",
+  "check": [
+   "You proved both directions.",
+   "You explained why a repeated remainder makes the digits repeat."
+  ]
+ }
+}
