@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demonstration workbook</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+[hidden]{display:none!important}
+img{max-width:100%}
+:root{color-scheme:light dark;--serif:"Iowan Old Style",Palatino,Georgia,serif;
+--bg:light-dark(#f4f1ea,#0e1622);--paper:light-dark(#fffdf8,#152033);--ink:light-dark(#14202e,#e7ebf1);--mute:light-dark(#5d6875,#9aa6b4);
+--line:light-dark(#e2ddd1,#26344a);--blue:#00274c;--maize:#ffcb05;--acc:light-dark(#00274c,#ffcb05);
+--done:light-dark(#1d7a4f,#4fc58b);--prog:light-dark(#b07800,#ffcb05);--rev:light-dark(#b3322b,#ff7a6e);--chip:light-dark(#efe9dc,#1c2a40)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--maize);outline-offset:2px}
+header{background:var(--blue);color:#fff;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+header h1{font:600 24px/1.1 var(--serif);margin:0;flex:1 1 220px}
+header h1 small{display:block;font:400 12px/1.4 system-ui,sans-serif;opacity:.75;margin-top:3px}
+.stats{display:flex;gap:16px;flex-wrap:wrap}
+.stat b{display:block;font:600 18px/1.1 system-ui;color:var(--maize)}.stat span{font-size:12px;opacity:.8}
+.sync{font-size:12px;opacity:.8;width:100%}
+.bar{height:6px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden;width:100%}.bar i{display:block;height:100%;background:var(--maize)}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0;min-height:calc(100% - 120px)}
+nav{border-right:1px solid var(--line);padding:14px 12px 40px max(12px,env(safe-area-inset-left,0px));background:var(--paper)}
+nav h3{font:600 11px/1 system-ui;color:var(--mute);margin:16px 8px 6px;letter-spacing:.02em}
+.ws{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:6px;width:100%;text-align:left;padding:8px;border-radius:8px;min-height:44px}
+.ws:hover{background:var(--chip)}.ws[aria-current=true]{background:var(--blue);color:#fff}
+.ws .num{font:600 12px system-ui;color:var(--mute)}.ws[aria-current=true] .num{color:var(--maize)}
+.ws .p{font-size:11px;color:var(--mute)}.ws[aria-current=true] .p{color:#cfd8e3}
+.ws .mini{grid-column:2/4;height:3px;background:var(--line);border-radius:2px;overflow:hidden}.ws .mini i{display:block;height:100%;background:var(--done)}
+.tools{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.tools input,.tools select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.mobilepick{display:none}
+main{padding:20px max(4vw,16px,env(safe-area-inset-right,0px)) 60px max(4vw,16px);max-width:980px}
+.wshead h2{font:600 32px/1.05 var(--serif);margin:0 0 4px}
+.wshead .meta{color:var(--mute);font-size:13px}
+.note{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--maize);background:var(--paper);border-radius:0 8px 8px 0;font:17px/1.5 var(--serif)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.gx{position:relative;min-width:54px;height:44px;padding:0 10px;border-radius:8px;background:var(--chip);font:600 13px system-ui;border:2px solid transparent}
+.gx[data-s=progress]{background:color-mix(in srgb,var(--prog) 22%,var(--chip))}
+.gx[data-s=done]{background:var(--done);color:#fff}
+.gx[data-s=review]{background:color-mix(in srgb,var(--rev) 25%,var(--chip))}
+.gx[aria-current=true]{border-color:var(--acc)}
+.gx .fl{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--rev);border:2px solid var(--bg)}
+.gx .run{position:absolute;bottom:3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--prog);animation:pulse 1s infinite alternate}
+.gx.dim{opacity:.35}
+@keyframes pulse{to{opacity:.2}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);box-shadow:0 1px 0 var(--line)}
+.ctop{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.exn{font:600 30px/1 var(--serif);color:var(--acc)}
+.tag{font:600 11px system-ui;padding:3px 8px;border-radius:99px;background:var(--chip);color:var(--mute)}
+.tag.Bonus{background:color-mix(in srgb,var(--maize) 35%,var(--chip));color:var(--ink)}
+.spacer{flex:1}
+.stmt{font:19px/1.55 var(--serif)}
+.stmt ol{margin:10px 0 0;padding-left:2em}.stmt ol li{margin:6px 0;list-style:lower-alpha;padding-left:4px}
+.stmt ol li::marker{content:"(" counter(list-item,lower-alpha) ")  ";color:var(--mute)}
+.stmt blockquote{margin:10px 0;padding-left:14px;border-left:2px solid var(--line);font-style:italic}
+.katex{font-size:1.08em}.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+.hint{margin-top:14px}
+.hint summary{cursor:pointer;color:var(--acc);font:600 13px system-ui;min-height:32px;display:flex;align-items:center}
+.hint div{font:17px/1.5 var(--serif);padding:8px 12px;background:var(--bg);border-radius:8px;margin-top:4px}
+.fig{margin-top:12px;max-width:260px}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:6px 6px 6px 12px}
+.clock{font:600 20px/1 system-ui;font-variant-numeric:tabular-nums;min-width:74px}
+.clock.on{color:var(--prog)}
+.btn{min-height:40px;padding:0 14px;border-radius:8px;background:var(--chip);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri{background:light-dark(var(--blue),var(--maize));color:light-dark(#fff,#00274c)}
+.btn[aria-pressed=true]{background:var(--rev);color:#fff}
+.btn svg{width:16px;height:16px}
+.status{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px}
+.status button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);font-size:13px;font-weight:600}
+.status button[aria-pressed=true][data-v=progress]{background:var(--prog);border-color:var(--prog);color:#14202e}
+.status button[aria-pressed=true][data-v=done]{background:var(--done);border-color:var(--done);color:#fff}
+.status button[aria-pressed=true][data-v=review]{background:var(--rev);border-color:var(--rev);color:#fff}
+.status button[aria-pressed=true][data-v=""]{background:var(--chip)}
+.ans label{display:flex;justify-content:space-between;align-items:center;font:600 13px system-ui;color:var(--mute);margin-bottom:6px;gap:8px;flex-wrap:wrap}
+textarea{width:100%;min-height:220px;resize:vertical;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font:16px/1.55 ui-monospace,Menlo,monospace}
+.preview{min-height:80px;padding:12px 14px;border-radius:10px;border:1px dashed var(--line);font:18px/1.55 var(--serif);white-space:pre-wrap;overflow-x:auto}
+.saved{font-weight:400;font-size:12px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.keys{color:var(--mute);font-size:12px;margin-top:14px}
+kbd{font:11px ui-monospace,monospace;background:var(--chip);padding:1px 5px;border-radius:4px}
+.empty{padding:40px 0;color:var(--mute)}
+.stem{color:var(--mute);font-size:17px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.part{font-size:20px}.pl{font-weight:600;color:var(--acc)}
+.timer.over{background:color-mix(in srgb,var(--rev) 18%,var(--bg))}.timer.over .clock{color:var(--rev)}
+.lim{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mute);padding:0 6px}
+.lim input,.set input[type=number]{width:62px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-size:16px}
+.timesup{margin-top:12px;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--rev) 14%,var(--paper));color:var(--rev);font-weight:600;font-size:14px}
+.help{margin-top:14px;display:grid;gap:10px}
+.aibtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.aist{font-size:13px;color:var(--mute)}
+.aiout{margin-top:8px;padding:10px 14px;border-radius:8px;background:var(--bg);font:17px/1.55 var(--serif);white-space:pre-wrap;overflow-x:auto}
+.aiout.sol{border-left:3px solid var(--done)}
+.ltx{margin-bottom:8px}.ltx summary{cursor:pointer;color:var(--acc);font:600 13px system-ui;min-height:32px;display:flex;align-items:center}
+#ltxBody{max-height:360px;overflow:auto;padding:4px 10px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#ltxBody h4{font:600 12px system-ui;color:var(--mute);margin:12px 0 6px}#ltxBody p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.lx{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px;border-radius:8px;background:var(--paper);border:1px solid var(--line);text-align:left;min-height:44px}
+.lx:hover{border-color:var(--acc)}.lx .lr{font-size:16px;overflow-x:auto;max-width:100%}.lx code{font:11px ui-monospace,monospace;color:var(--mute);overflow-wrap:anywhere}
+.ltip{margin-top:10px!important}
+.chkrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.fb{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.fb #fbtxt{font:17px/1.55 var(--serif);white-space:pre-wrap;margin-top:8px;overflow-x:auto}
+.verdict{display:inline-block;font:700 13px system-ui;padding:4px 10px;border-radius:99px;background:var(--prog);color:#14202e}
+.verdict[data-v=good]{background:var(--done);color:#fff}.verdict[data-v=bad]{background:var(--rev);color:#fff}
+.set{display:grid;gap:6px;font-size:13px;color:var(--mute);margin-top:4px}.set span{display:flex;align-items:center;gap:6px}
+.chk{display:flex;align-items:center;gap:8px;min-height:32px}.chk input{width:18px;height:18px}
+.mset{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.mset input[type=number]{padding:6px 8px!important}
+@media(max-width:760px){.mobilepick .mset input[type=checkbox]{width:18px}.app{grid-template-columns:minmax(0,1fr)}nav{display:none}.mobilepick{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:14px}.mobilepick select,.mobilepick input{grid-column:1/-1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:16px}main{padding-top:14px}.wshead h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.gx .run{animation:none}}
+.ask{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;gap:10px;font-size:14px}
+.ans .ask label{display:block;font:inherit;color:inherit;margin:0}.ask b{font-weight:600}.ask textarea{min-height:96px;background:var(--paper);font-size:14px}
+.outhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:600 13px system-ui,sans-serif;color:var(--mute);margin-bottom:6px}
+.outhead .btn{min-height:32px;font-size:13px}
+footer{max-width:980px;margin-top:28px;color:var(--mute);font-size:12px}footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>Demonstration workbook<small>U(M) Mathematics · Proof Beyond the Possibility of Doubt · all 18 worksheets</small></h1>
+  <div class="stats">
+    <div class="stat"><b id="sDone">0</b><span>done</span></div>
+    <div class="stat"><b id="sTime">0:00</b><span>time logged</span></div>
+    <div class="stat"><b id="sFlag">0</b><span>flagged</span></div>
+    <div class="stat"><b id="sRev">0</b><span>to review</span></div>
+  </div>
+  <div class="bar"><i id="pBar" style="width:0"></i></div>
+  <div class="sync" id="sync">Loading your progress…</div>
+</header>
+
+<div class="app">
+  <nav>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search exercises" aria-label="Search exercises">
+      <select id="filt" aria-label="Filter">
+        <option value="all">All exercises</option><option value="open">Not done</option><option value="flag">Flagged</option><option value="review">Needs review</option><option value="core">Hide bonus</option>
+      </select>
+      <div class="set"><label for="defLim">Default time per question</label><span><input id="defLim" type="number" min="0.25" max="180" step="0.25" value="1" inputmode="decimal"> min</span>
+      <label class="chk"><input type="checkbox" id="auto" checked> Start timer when I open a question</label></div>
+    </div>
+    <div id="wsList"></div>
+  </nav>
+  <main>
+    <div class="mobilepick">
+      <select id="mWs" aria-label="Worksheet"></select>
+      <input id="mq" type="search" placeholder="Search" aria-label="Search exercises">
+      <select id="mFilt" aria-label="Filter"><option value="all">All exercises</option><option value="open">Not done</option><option value="flag">Flagged</option><option value="review">Needs review</option><option value="core">Hide bonus</option></select>
+      <div class="set mset"><label for="mDefLim">Default time</label><span><input id="mDefLim" type="number" min="0.25" max="180" step="0.25" value="1" inputmode="decimal"> min</span><label class="chk"><input type="checkbox" id="mAuto" checked> Auto-start</label></div>
+    </div>
+    <div id="view"><p class="empty">Loading worksheets…</p></div>
+    <footer>Exercises and book hints are from <a href="https://websites.umich.edu/~smdbackr/MATH/Mathematical_Writing_A_Primer.pdf" target="_blank" rel="noopener noreferrer">Demonstration: Proof Beyond the Possibility of Doubt</a> (PDF, 2023), © 2023 University of Michigan, adapted here under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. This is an unofficial study tool. The workbook follows a slightly different edition from the one online, so a few exercises and numbers don’t match it.</footer>
+  </main>
+</div>
+<script src="katex/katex.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
